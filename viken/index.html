@@ -356,13 +356,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 function card(p,i){return `<button class="plan" data-id="${p.id}">${p.fav?'<span class="tag">Anbefalt</span>':''}
  <span class="gb">${p.n}</span><span class="sub">${p.sp}</span>
  <span class="price">${kr(p.c)}<small> /mnd</small></span><span class="sub">${p.c<p.o?`Deretter ${kr(p.o)}/mnd (veiledende)`:'Veiledende pris'}</span>
- <span class="pills"><span class="pill r fri">Fri etablering</span><span class="pill r egen">Ingen egeninnsats</span>${p.c<p.o?'<span class="pill">12 mnd kampanje</span>':''}<span class="pill">12 mnd binding</span></span></button>`}
+ <span class="pills"><span class="pill r fri">Fri etablering</span><span class="pill r egen">Ingen egeninnsats</span>${estAmt()?`<span class="pill nofri-only">Etablering ${kr(estAmt())}</span>`:''}${p.c<p.o?'<span class="pill">12 mnd kampanje</span>':''}<span class="pill">12 mnd binding</span></span></button>`}
 function drawCards(){const L=kind==='tv'?TV:BB;$('cards').innerHTML=L.map(card).join('');
  document.querySelectorAll('#cards .plan').forEach(b=>b.onclick=()=>pkSheet(b.dataset.id))}
 function pkSheet(id){const p=ALL.find(x=>x.id===id);
  open(`<h1>${p.n}</h1><div class="big" style="margin:10px 0">${kr(p.c)}<span class="sub" style="font-size:18px"> /mnd</span></div>
  <p class="sub">${p.c<p.o?`Kampanjepris i 12 måneder (12 mnd binding). Deretter veiledende pris ${kr(p.o)}/mnd. Du sparer ${kr((p.o-p.c)*12)} det første året.`:'Veiledende pris (12 mnd binding).'}</p>
- <ul class="chk" style="margin:18px 0;grid-template-columns:1fr">${p.d.map(x=>`<li>${x}</li>`).join('')}<li class="fri">Fri etablering</li><li class="egen">Ingen egeninnsats – vi graver til husveggen og monterer</li></ul>
+ <ul class="chk" style="margin:18px 0;grid-template-columns:1fr">${p.d.map(x=>`<li>${x}</li>`).join('')}<li class="fri">Fri etablering${estVal()?` – ordinært ${kr(estVal())}`:''}</li><li class="egen">Ingen egeninnsats – vi graver til husveggen og monterer</li>${estAmt()?`<li class="nofri-only">Etablering ${kr(estAmt())} engangs</li>`:''}</ul>
  <button class="btn alt s" id="addsheet" style="margin-top:12px">Bruk i tilbud</button>`);
  const a=$('addsheet');if(a)a.onclick=()=>{$('opk').value=id;shut();drawSum();location.hash='tilbud'}}
 document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.k;drawCards()});
@@ -373,9 +373,12 @@ const ADD=[['dek','Ekstra dekoder m/fjernkontroll','299,– oppstart + 69,–/mn
 const Q={dek:0,fj:0,wifi:0,trygg:0};
 function drawAdd(){$('oadd').innerHTML=ADD.map(a=>`<div class="addon"><span>${a[1]}<br><small class="sub">${a[2]}</small></span><button data-a="${a[0]}" data-s="-1" aria-label="Færre">−</button><b>${Q[a[0]]}</b><button data-a="${a[0]}" data-s="1" aria-label="Flere">+</button></div>`).join('');
  document.querySelectorAll('#oadd button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;Q[a]=Math.max(0,Math.min(a==='trygg'?1:a==='wifi'?4:6,Q[a]+ +b.dataset.s));drawAdd();drawSum()})}
+const EST={ft:1990,ns:9990};
+function estVal(){try{return EST[SEG.s]||0}catch(e){return 0}}
+function estAmt(){try{return SEG.fri?0:estVal()}catch(e){return 0}}
 function calc(){const p=ALL.find(x=>x.id===$('opk').value),isTV=!!TV.find(x=>x.id===p.id);
- const dek=isTV?Q.dek:0,fj=isTV?Q.fj:0,wifi=Q.wifi,tr=Q.trygg?1:0,xp=isTV?+$('oxp').value:0,xpp=xp?(+$('oxpp').value||0):0,mnd=p.c+69*dek+49*wifi+149*tr+xpp,once=299*dek+149*fj+(wifi?299:0),y1=mnd*12+once,t=+$('otoday').value||0;
- return{p,dek,fj,wifi,tr,xp,xpp,mnd,once,y1,t,them:t*12,isTV}}
+ const dek=isTV?Q.dek:0,fj=isTV?Q.fj:0,wifi=Q.wifi,tr=Q.trygg?1:0,xp=isTV?+$('oxp').value:0,xpp=xp?(+$('oxpp').value||0):0,mnd=p.c+69*dek+49*wifi+149*tr+xpp,once=299*dek+149*fj+(wifi?299:0),est=estAmt(),y1=mnd*12+once+est,t=+$('otoday').value||0;
+ return{p,dek,fj,wifi,tr,xp,xpp,mnd,once,est,y1,t,them:t*12,isTV}}
 function drawSum(){if(typeof xpHint==='function')xpHint();const c=calc(),nm=$('oname').value.trim();$('otitle').textContent=nm?'Tilbud til '+nm:'Ditt tilbud';
  const sav=c.them-c.y1;
  $('osum').innerHTML=`<div class="mut">${c.p.c<c.p.o?'Per måned de første 12 månedene':'Per måned'}</div><div class="big">${kr(c.mnd)}</div>
@@ -386,7 +389,7 @@ function drawSum(){if(typeof xpHint==='function')xpHint();const c=calc(),nm=$('o
  ${c.tr?`<li><span>Altibox Trygg <span class="mut">· hele familien, 10 enheter</span></span><b>149,–/mnd</b></li>`:''}
  ${c.xp?`<li><span>Ekstrapoeng +${c.xp} <span class="mut">· totalt ${c.p.pts+c.xp} poeng</span></span><b>${c.xpp?kr(c.xpp)+'/mnd':'pris avklares'}</b></li>`:''}
  ${c.isTV&&SEL.size?`<li><span>Valgt TV-innhold <span class="mut">· ${esc(selNames())}</span></span><b>${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng</b></li>${selPts(c.p.id)>c.p.pts+c.xp?`<li><span class="mut">${selPts(c.p.id)-c.p.pts-c.xp} poeng mer enn pakken – velg Extra eller kjøp ekstrapoeng</span><b></b></li>`:''}`:''}
- <li class="fri"><span>Etablering</span><b>0,–</b></li><li class="nofri-only"><span>Etablering</span><b>etter område</b></li><li class="egen"><span>Graving, installasjon og montering</span><b>inkludert</b></li>
+ <li class="fri"><span>Etablering${estVal()?` <span class="mut">· ordinært ${kr(estVal())}</span>`:''}</span><b>0,–</b></li><li class="nofri-only"><span>Etablering</span><b>${c.est?kr(c.est):'etter område'}</b></li><li class="egen"><span>Graving, installasjon og montering</span><b>inkludert</b></li>
  ${c.once?`<li><span>Engangskostnad utstyr</span><b>${kr(c.once)}</b></li>`:''}</ul>
  ${c.t?(sav>0?`<div class="sv">Du sparer ca. ${kr(sav)} det første året</div>`:`<div class="mut">Første år: i dag ca. ${kr(c.them)} · Viken Fiber ${kr(c.y1)}. Du får fiber like raskt opp som ned${c.isTV?' og Altibox TV':''}.</div>`):''}
  
@@ -402,7 +405,7 @@ $('opk').addEventListener('change',xpHint);
 $('oclear').onclick=()=>{$('oxp').value='0';$('oxpp').value='';Q.dek=0;Q.fj=0;$('oname').value='';$('otoday').value='';$('opk').selectedIndex=0;drawAdd();drawSum()};
 function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2c2c2c;color:#fff;padding:12px 20px;border-radius:12px;font-weight:500;z-index:30';document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
 $('ocopy').onclick=async()=>{const c=calc(),nm=$('oname').value.trim();
- const txt=[`Tilbud fra Viken Fiber${nm?' til '+nm:''}`,'',(c.p.c<c.p.o?`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd i 12 mnd (deretter veiledende ${kr(c.p.o)}/mnd)`:`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd`),c.dek?`• Ekstra dekoder × ${c.dek}: ${kr(69*c.dek)}/mnd + ${kr(299*c.dek)} oppstart`:'',c.fj?`• Ekstra fjernkontroll × ${c.fj}: ${kr(149*c.fj)}`:'',c.wifi?`• Altibox Wifi Overalt × ${c.wifi}: ${kr(49*c.wifi)}/mnd + 299,– oppstart`:'',c.tr?'• Altibox Trygg: 149,–/mnd':'',c.xp?`• Ekstrapoeng +${c.xp}${c.xpp?': '+kr(c.xpp)+'/mnd':''}`:'',c.isTV&&SEL.size?`• Valgt TV-innhold: ${selNames()} (${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng)`:'',(SEG.fri?'• Etablering: 0,–':''),(SEG.egen?'• Ingen egeninnsats: vi graver til husveggen, installerer og monterer':''),'• Oppstart kan utsettes inntil 12 måneder fra bestilling','',`Totalt per måned: ${kr(c.mnd)}`,c.t&&c.them>c.y1?`Du sparer ca. ${kr(c.them-c.y1)} det første året.`:'',(c.p.c<c.p.o?'Kampanjepris i 12 måneder med 12':'12')+' måneders binding. Priser per desember 2026, med forbehold om endringer.'].filter(Boolean).join('\n');
+ const txt=[`Tilbud fra Viken Fiber${nm?' til '+nm:''}`,'',(c.p.c<c.p.o?`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd i 12 mnd (deretter veiledende ${kr(c.p.o)}/mnd)`:`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd`),c.dek?`• Ekstra dekoder × ${c.dek}: ${kr(69*c.dek)}/mnd + ${kr(299*c.dek)} oppstart`:'',c.fj?`• Ekstra fjernkontroll × ${c.fj}: ${kr(149*c.fj)}`:'',c.wifi?`• Altibox Wifi Overalt × ${c.wifi}: ${kr(49*c.wifi)}/mnd + 299,– oppstart`:'',c.tr?'• Altibox Trygg: 149,–/mnd':'',c.xp?`• Ekstrapoeng +${c.xp}${c.xpp?': '+kr(c.xpp)+'/mnd':''}`:'',c.isTV&&SEL.size?`• Valgt TV-innhold: ${selNames()} (${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng)`:'',(SEG.fri?'• Etablering: 0,–'+(estVal()?' (ordinært '+kr(estVal())+')':''):(c.est?'• Etablering: '+kr(c.est)+' engangs':'')),(SEG.egen?'• Ingen egeninnsats: vi graver til husveggen, installerer og monterer':''),'• Oppstart kan utsettes inntil 12 måneder fra bestilling','',`Totalt per måned: ${kr(c.mnd)}`,c.t&&c.them>c.y1?`Du sparer ca. ${kr(c.them-c.y1)} det første året.`:'',(c.p.c<c.p.o?'Kampanjepris i 12 måneder med 12':'12')+' måneders binding. Priser per desember 2026, med forbehold om endringer.'].filter(Boolean).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('Tilbudet er kopiert')}catch(e){open(`<h1>Kopier tilbudet</h1><p class="sub">Merk teksten og kopier den.</p><textarea style="width:100%;height:280px;font:16px Roboto;border-radius:10px;padding:12px">${esc(txt)}</textarea>`)}};
 drawAdd();drawSum();
 
@@ -518,7 +521,7 @@ let SEG={s:'ft',fri:1,egen:1};try{const v=JSON.parse(st.get('vf-seg')||'null');i
 function applySeg(init){document.body.classList.toggle('nofri',!SEG.fri);document.body.classList.toggle('noegen',!SEG.egen);st.set('vf-seg',JSON.stringify(SEG));
  document.querySelectorAll('.segc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===SEG.s));
  document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-pressed',!!SEG[b.dataset.t]));
- if(!init)try{drawSum()}catch(e){}}
+ if(!init){try{drawSum()}catch(e){}try{drawCards()}catch(e){}}}
 document.querySelectorAll('.segc button').forEach(b=>b.onclick=()=>{SEG={s:b.dataset.s,...SEGP[b.dataset.s]};applySeg()});
 document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{SEG[b.dataset.t]=SEG[b.dataset.t]?0:1;applySeg()});
 applySeg(1);
