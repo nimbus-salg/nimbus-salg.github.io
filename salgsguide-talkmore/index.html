@@ -130,7 +130,6 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
     <button aria-pressed="true" data-r="0">Ordinær</button>
     <button aria-pressed="false" data-r="0.15">−15 %</button>
     <button aria-pressed="false" data-r="0.25">−25 %</button>
-    <button aria-pressed="false" data-r="0.3">U30 −30 %</button>
   </div><div class="seg"><button id="xgb" aria-pressed="false">+ ekstra GB</button></div></div></div>
   <div class="grid" id="plans"></div>
   <h2>Alltid inkludert</h2>
@@ -150,7 +149,6 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
       <div class="step"><button id="minus" aria-label="Færre">−</button><b id="cnt">2</b><button id="plus" aria-label="Flere">+</button></div>
       <div class="ctl s" style="margin:20px 0 0"><div class="lab">Selger: tilbud</div><div class="row" style="margin:0"><div class="seg" id="frab" role="group" aria-label="Familierabatt">
         <button aria-pressed="true" data-r="0">Ordinær</button>
-        <button aria-pressed="false" data-r="0.1">−10 %</button>
         <button aria-pressed="false" data-r="0.2">−20 %</button>
       </div><div class="seg"><button id="fxgb" aria-pressed="false">+ ekstra GB</button></div></div></div>
       <button class="btn alt s" id="faddo" style="margin-top:14px">Legg familien til i tilbud</button>
@@ -424,7 +422,7 @@ function drawPlans(){
 function planSheet(i){const p=plans[i];
  const pr=R(p.p,disc);
  open(`<h1>${p.n}${p.s?' – '+p.s:''}</h1><div class="big" style="margin:10px 0">${kr(pr)}<span class="sub" style="font-size:18px"> /mnd</span></div>
- ${disc?`<p class="sub">Ordinær pris ${kr(p.p)} – du sparer ${kr((p.p-pr)*12)} i året.</p>`:`<p class="sub s">−15 %: ${kr(R(p.p,.15))} · −25 %: ${kr(R(p.p,.25))} · U30: ${kr(R(p.p,.3))}</p>`}
+ ${disc?`<p class="sub">Ordinær pris ${kr(p.p)} – du sparer ${kr((p.p-pr)*12)} i året.</p>`:`<p class="sub s">−15 %: ${kr(R(p.p,.15))} · −25 %: ${kr(R(p.p,.25))}</p>`}
  <ul class="chk" style="margin:18px 0">${p.unl?`<li>100 GB på full fart, så 3 Mbit/s ut måneden</li><li>Hastighetsreload: 299,– ut fakturamåneden</li><li>Ingen Data Rollover eller Databoost</li>`:`<li>Databoost: 5 pakker à ${p.bp} = ${p.b} ekstra i året</li><li>Hver pakke varer 7 dager – dobbel data en uke</li><li>Data Rollover: spar opp til ${p.n} ekstra</li>`}
  <li>Med Trumf: ca. ${kr(pr*.04)} tilbake hver måned</li>${p.x?`<li class="s">Dørsalg: +${p.x} GB ekstra kan legges på</li>`+(xg?`<li class="k">+${p.x} GB ekstra hver måned</li>`:''):''}<li>Ingen bindingstid</li></ul>
  ${p.unl?'<div class="note s">Selg Maksimal bare når kunden deler data fra mobilen til andre enheter.</div>':''}<button class="btn alt s" style="margin-top:18px" id="addsheet">Legg til i tilbud</button>`);
@@ -473,7 +471,7 @@ $('packs').innerHTML=[['1 GB',79],['3 GB',149],['10 GB',299]].map(p=>`<div class
 $('why').innerHTML=[['99 %','Telenor-dekning','Av befolkningen med 4G og 5G – over 8 000 basestasjoner, flest i Norge'],['#1','På Bytt.no','Norges største sammenligningstjeneste'],['0 mnd','Binding','Og ingen pris som hopper opp etter 12 måneder'],['Topp','Kundeservice','EPSI rangerer Talkmore øverst på enkelhet'],['Inkl.','Sikkerhet fra Telenor','Nettvern, Nettslett, Svindel- og nummervarsel'],['Appen','Full kontroll','Se forbruk, bytt abonnement og kjøp data selv']].map(w=>`<div class="tile" style="cursor:default"><span class="v">${w[0]}</span><span class="n">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('');
 
 // ---------- TILBUD ----------
-const EL=[['Ordinær',0],['−15 %',.15],['−25 %',.25],['U30 −30 %',.3]],FL=[['Ordinær',0],['−10 %',.1],['−20 %',.2]];
+const EL=[['Ordinær',0],['−15 %',.15],['−25 %',.25]],FL=[['Ordinær',0],['−20 %',.2]];
 const ADD=[['dsim','Data-SIM',79],['tsim','Tvilling-SIM',79],['dt','Digital Trygghet',69],['eu','Ring til Europa',99]];
 let O={lines:[],add:{dsim:0,tsim:0,dt:0,eu:0}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
