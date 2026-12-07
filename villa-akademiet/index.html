@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa-akademiet – Nimbus</title>
+<meta name="theme-color" content="#00524B">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vennlig, motiverende opplæring – som Motimate, i Nimbus-drakt
+   IDEA: et kursbevis-hefte: pakker, kurs, kapitler, quiz, stempel når bestått
+   PICTURE: store fargefelt i Nimbus-teal med enkle ikoner på kortene
+   COLOUR+TYPE: Nimbus-teal #00524B, mint-aksent, lys grå grunn; Manrope (nær Nimbus' Certia)
+   LAYOUT: sidemeny – innhold – profilkort; mobil: bunnmeny */
+:root{--teal:#00524B;--teal2:#0b6e63;--mint:#3ccf9e;--mintbg:#e3f5ee;--bg:#f2f4f3;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--warn:#fff4d6;--warnink:#7a5a00;--bad:#c2410c;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:700;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:#e7eeec;color:var(--teal)}
+.btn.ghost:hover{background:#dbe6e3}
+.btn.small{padding:7px 14px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+.field input:focus,.field textarea:focus{border-color:var(--teal);outline:0}
+.err{color:var(--bad);font-weight:600;font-size:14px;min-height:20px}
+.muted{color:var(--mute)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- innlogging ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.login .hero{background:var(--teal);color:#fff;padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;gap:clamp(24px,8vh,90px);position:relative;overflow:hidden}
+.login .hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:24px 0 16px;text-wrap:balance;font-weight:800}
+.login .hero p{max-width:30em;opacity:.88;font-size:17px}
+.login .hero svg.art{position:absolute;right:-50px;bottom:-50px;width:min(320px,48%);opacity:.95;z-index:0}
+.login .pane{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.login form{width:100%;max-width:380px}
+.tabs{display:flex;gap:6px;background:#e7eeec;border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:10px;font-weight:700;color:var(--teal)}
+.tabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.btn svg{width:16px;height:16px;vertical-align:-3px}
+@media(max-width:780px){.login{grid-template-columns:1fr}.login .hero{min-height:auto;padding:28px 22px 120px}.login .hero h1{font-size:32px;margin-top:18px}.login .hero svg.art{width:240px;right:-30px;bottom:-40px}}
+</style>
+<div id="app"><div style="padding:40px;text-align:center" class="muted">Laster Villa-akademiet …</div></div>
+
+<style>
+/* ---------- skall ---------- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
+.side{padding:20px 16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.side .brand{background:#fff;border-radius:var(--r);padding:18px 16px}
+.side .brand .logo{color:var(--teal)}
+.side .brand small{display:block;color:var(--mute);font-weight:600;margin-top:2px}
+.nav{background:#fff;border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;background:#f3f5f4}
+.nav a.on{background:var(--teal);color:#fff}
+.nav a svg{width:20px;height:20px;flex:none}
+.side .who{margin-top:auto;background:#fff;border-radius:var(--r);padding:14px 16px;font-size:14px}
+.side .who b{display:block;font-size:15px}
+.main{padding:20px clamp(16px,3vw,32px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.main.wide{grid-template-columns:minmax(0,1fr)}
+.pagehead{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.pagehead h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0;font-weight:800}
+.back{width:40px;height:40px;border-radius:50%;border:0;background:#e7eeec;color:var(--teal);display:grid;place-items:center;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:#053d2f;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+.chip i{font-style:normal;background:#053d2f;color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+.mobtop{display:none}
+.bottomnav{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .main{grid-template-columns:1fr;padding:12px 14px 96px}
+  .mobtop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--teal);color:#fff}
+  .mobtop .logo{font-size:19px}
+  .mobtop button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);padding:6px 0;border-radius:10px}
+  .bottomnav a.on{color:var(--teal);background:var(--mintbg)}
+  .bottomnav svg{width:22px;height:22px}
+}
+/* ---------- profilkort ---------- */
+.profile{padding:20px;position:sticky;top:20px}
+.profile .top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.ring{position:relative;width:86px;height:86px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--teal)}
+.bar{height:8px;background:#e7eeec;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .6s}
+.pkgline{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.pkgline div{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+@media(max-width:900px){.profile{position:static;order:-1;padding:16px}.profile .pkgline{display:none}.profile .top{margin:0}}
+</style>
+
+<style>
+/* ---------- lister ---------- */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;width:100%;text-align:left;background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .15s}
+.row:hover{transform:translateY(-1px)}
+.row .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.row .ic svg{width:26px;height:26px}
+.row .tx{flex:1}
+.row .tx b{display:block;font-size:16px;line-height:1.3}
+.row .tx small{color:var(--mute);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.row .tx .bar{margin-top:8px;max-width:280px}
+.row .ok{color:var(--mint);flex:none}
+.row .ok svg{width:26px;height:26px}
+.pkg{padding:0;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);text-align:left;border:0;width:100%}
+.pkg .pic{display:grid;place-items:center;color:#fff}
+.pkg .pic svg{width:54px;height:54px}
+.pkg .body{padding:16px 18px}
+.pkg .body b{font-size:18px;display:block}
+.pkg .body p{margin:4px 0 10px;color:var(--mute);font-size:15px}
+.pkg .meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+@media(max-width:520px){.pkg{grid-template-columns:80px minmax(0,1fr)}.pkg .pic svg{width:36px;height:36px}}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.45);display:grid;place-items:center;padding:20px;z-index:50}
+.modal .box{background:#fff;border-radius:20px;max-width:440px;width:100%;overflow:hidden;text-align:center}
+.modal .head{padding:26px 22px 18px;position:relative}
+.modal .head .ic{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;color:#fff;border:4px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.modal .head .ic svg{width:36px;height:36px}
+.modal .head h3{margin:0;font-size:20px}
+.modal .desc{background:#f6f7f7;padding:16px 22px;text-align:left;font-size:15px}
+.modal .foot{padding:18px}
+.modal .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f3f2}
+</style>
+
+<style>
+/* ---------- kursvisning ---------- */
+.course{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.chap{padding:20px;position:sticky;top:20px}
+.chap .hd{text-align:center;margin-bottom:16px}
+.chap .hd .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--teal)}
+.chap .hd .ic svg{width:30px;height:30px}
+.chap .hd h2{font-size:19px;line-height:1.2;margin:0}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps li{position:relative;padding:0 0 14px 34px}
+.steps li::before{content:"";position:absolute;left:11px;top:22px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps button{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:14px;line-height:1.35;width:100%}
+.steps button[disabled]{color:var(--mute);cursor:not-allowed}
+.steps .dot{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:var(--mute)}
+.steps .dot svg{width:13px;height:13px}
+.steps li.done .dot{background:var(--mint);border-color:var(--mint);color:#053d2f}
+.steps li.cur .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps li.cur button{color:var(--teal)}
+.steps small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.stage{overflow:hidden}
+.stage .art{background:var(--teal);color:#fff;min-height:220px;display:grid;place-items:center;position:relative;overflow:hidden}
+.stage .art svg.big{width:120px;height:120px;opacity:.95;position:relative}
+.stage .art .num{position:absolute;left:18px;top:14px;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
+.stage .art .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.stage .txt{padding:22px clamp(18px,3vw,34px) 8px;max-width:760px}
+.stage .txt h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 12px}
+.stage .txt p{margin:0 0 12px}
+.stage .txt ul,.stage .txt ol{margin:0 0 12px;padding-left:22px}
+.stage .txt li{margin-bottom:4px}
+.tip{background:var(--mintbg);border-left:4px solid var(--mint);padding:10px 14px;border-radius:10px;margin:0 0 12px}
+.warnbox{background:#fdecea;border-left:4px solid var(--bad);padding:10px 14px;border-radius:10px;margin:0 0 12px}
+.todo{background:var(--warn);color:var(--warnink);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;margin:0 0 14px}
+.stage .ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(18px,3vw,34px) 22px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--teal);width:22px;border-radius:9px}
+.editbar{padding:0 clamp(18px,3vw,34px) 18px}
+@media(max-width:900px){.course{grid-template-columns:1fr}.chap{position:static;padding:14px}.chap .hd{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:10px}.chap .hd .ic{margin:0;width:44px;height:44px}.chap .hd .ic svg{width:22px;height:22px}.stage .art{min-height:150px}.stage .art svg.big{width:84px;height:84px}}
+/* ---------- quiz ---------- */
+.quiz{padding:24px clamp(18px,3vw,34px)}
+.quiz .qn{font-weight:800;color:var(--teal);font-size:14px;margin-bottom:6px}
+.quiz h2{font-size:clamp(20px,2.4vw,25px);line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-weight:600;min-height:52px;display:flex;gap:12px;align-items:center}
+.opt:hover:not([disabled]){border-color:var(--teal)}
+.opt .l{width:28px;height:28px;border-radius:50%;background:#eef2f1;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.opt.right{border-color:var(--mint);background:var(--mintbg)}
+.opt.wrong{border-color:var(--bad);background:#fdecea}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px}
+.explain.ok{background:var(--mintbg)}
+.explain.no{background:#fdecea}
+.result{padding:36px 24px;text-align:center}
+.result .ring{width:150px;height:150px;margin:0 auto 14px}
+.result .ring b{font-size:34px}
+.result h2{font-size:28px;margin:0 0 8px}
+.result p{max-width:30em;margin:0 auto 20px}
+.result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+
+<style>
+/* ---------- toppliste, kursbevis, admin ---------- */
+.lb{padding:8px}
+.lb .r{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px}
+.lb .r:nth-child(odd){background:#f7f9f8}
+.lb .r.me{background:var(--mintbg)}
+.lb .pos{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#e7eeec;color:var(--teal);flex:none}
+.lb .r:nth-child(1) .pos{background:#f5c542;color:#4a3500}
+.lb .r:nth-child(2) .pos{background:#d6dbe0;color:#333}
+.lb .r:nth-child(3) .pos{background:#e3a77a;color:#4a2400}
+.lb .nm{flex:1;font-weight:700}
+.lb .pt{font-weight:800;color:var(--teal);white-space:nowrap}
+.cert{background:#fff;border-radius:20px;padding:clamp(24px,5vw,56px);text-align:center;position:relative;overflow:hidden;border:2px solid var(--teal)}
+.cert::before{content:"";position:absolute;inset:10px;border:1px solid #cfe3dd;border-radius:14px;pointer-events:none}
+.cert .seal{width:110px;height:110px;margin:0 auto 14px}
+.cert h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:6px 0;color:var(--teal)}
+.cert .name{font-size:clamp(24px,3.4vw,36px);font-weight:800;margin:18px 0 4px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.badge{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.badge .ic{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;color:#fff}
+.badge .ic svg{width:26px;height:26px}
+.badge.off{opacity:.45}
+.badge b{display:block;font-size:14px;line-height:1.25}
+.badge small{color:var(--mute);font-weight:600;font-size:12px}
+.admin .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.admin .kpi{padding:16px}
+.admin .kpi b{display:block;font-size:30px;line-height:1;color:var(--teal);font-weight:800}
+.admin .kpi span{font-size:13px;font-weight:700;color:var(--mute)}
+.admin .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.admin .tools input{border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px;flex:1;max-width:320px;background:#fff}
+.seg{display:flex;gap:4px;background:#e7eeec;border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;color:var(--teal)}
+.seg button.on{background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;font-size:12px;color:var(--mute);font-weight:800;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr.u{cursor:pointer}
+.t tr.u:hover td{background:#f7f9f8}
+.t .pct{display:flex;align-items:center;gap:8px;min-width:96px}
+.t .pct .bar{flex:1;height:6px}
+.t .pct span{font-weight:700;width:36px;text-align:right}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.ok{background:var(--mintbg);color:#05624a}
+.pill.go{background:#e7eeec;color:var(--teal)}
+.pill.no{background:#f1f1f1;color:var(--mute)}
+.pill.off{background:#fdecea;color:var(--bad)}
+.detail{background:#f7f9f8;padding:14px 16px}
+.detail .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px;font-size:13px;margin-bottom:12px}
+.detail .grid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.detail .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.detail .acts input{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;min-height:36px;font-size:15px}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:20px;letter-spacing:.1em;background:#fff;border:1.5px dashed var(--teal);border-radius:10px;padding:6px 14px;color:var(--teal)}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:60}
+@media(max-width:600px){.t .hide-s{display:none}}
+@media print{.side,.bottomnav,.mobtop,.noprint{display:none!important}.main{display:block;padding:0}.cert{border-width:1px}body{background:#fff}}
+</style>
+
+<script>
+/* =====================================================================
+   VILLA-AKADEMIET – KURSINNHOLD
+   Pakke → kurs → kapitler → kort + quiz (5 spørsmål, 80 % = 4 av 5).
+   Kort: {t: tittel, b: tekst, todo: true hvis salgssjefen bør fylle inn}
+   Tekstformat: tom linje = nytt avsnitt, "- " = punkt, **fet**, "> " = tips, "! " = viktig.
+   Quiz: [spørsmål, [alternativer], indeks for riktig svar, forklaring]
+   Ikke endre kapittel-id-er etter at selgerne har startet (fremdriften lagres på id).
+   ===================================================================== */
+const PACKAGES = [
+/* ------------------------------------------------------------------ */
+{ id:'nimbus', title:'Introduksjon til Nimbus', icon:'building', color:'#00524B',
+  desc:'Hvem vi er, hvem vi selger for, og hvordan Villa jobber.',
+  courses:[
+  { id:'velkommen', title:'Velkommen til Nimbus', icon:'building',
+    desc:'Selskapet, eierne, partnerne og hva det betyr å stå på døra for dem.',
+    chapters:[
+    { id:'n-hvem', title:'Hvem er Nimbus',
+      cards:[
+        {t:'Velkommen!', b:'Du har startet på Villa-akademiet. Her lærer du alt du trenger før du står på døra: Nimbus, systemene, fiberen, produktene, rutinene og Cube.\n\nHvert kapittel avsluttes med en quiz på fem spørsmål. Du må ha **minst 4 av 5 riktige (80 %)** for å låse opp neste kapittel. Du kan prøve så mange ganger du vil.\n\n> Når alle kapitlene er bestått, er du **sertifisert Villa-selger** og får kursbevis.'},
+        {t:'Hva Nimbus gjør', b:'Nimbus er et salgs- og kundeserviceselskap. Bedrifter setter ut salget sitt til oss, og vi selger på deres vegne.\n\n- Feltsalg (det er oss på Villa)\n- B2B-salg og cold calling\n- Kundeservice og kundeforvaltning\n- Møtebooking\n\nNimbus har drevet med direktesalg siden 2010, og omtaler seg som Norges ledende direktesalgsselskap, med over 500 bedriftskunder.'},
+        {t:'Selskapene og eierne', b:'Nimbus består av flere selskaper:\n\n- **Nimbus Gruppen AS**\n- **Nimbus Direct AS**\n- **Nimbus Gotele AS**\n\nNimbus er en del av **Storskogen**, et konsern som eier mange norske og nordiske bedrifter.\n\nKontorene ligger i Fredrikstad (Rolvsøy) og Oslo (Sandakerveien).'},
+        {t:'Historien vår', todo:true, b:'Nimbus har drevet med direktesalg siden 2010, og har vokst til å bli en av de største aktørene i Norge innen feltsalg og outsourcet salg.'},
+        {t:'Partnerne vi selger for', b:'På Villa selger vi fiber og bredbånd til privatkunder på vegne av partnere. Blant partnerne er:\n\n- **Viken Fiber**\n- **Haugaland Kraft**\n- **Altibox** (leverer TV- og bredbåndstjenestene)\n- Bergen Fiber, Lyse, A Fiber, Istad og flere\n\nNimbus selger også for andre selskaper, for eksempel Talkmore.'},
+        {t:'Du representerer partneren', b:'Når du ringer på, møter kunden **både deg og partneren**. Det du sier, er det kunden tror at Viken Fiber eller Haugaland Kraft står for.\n\n- Vær ærlig og korrekt om pris, binding og levering\n- Snakk aldri ned andre leverandører\n- Lov aldri noe du ikke vet at partneren leverer\n\n! Ett feil løfte kan bli en angring, en klage til partneren og en tapt provisjon.'}
+      ],
+      quiz:[
+        ['Hvor mange riktige svar må du ha for å bestå en quiz på fem spørsmål?', ['3','4','5','Alle må være riktige'],1,'Kravet er 80 %, altså 4 av 5.'],
+        ['Hvilket konsern er Nimbus en del av?', ['Telenor','Storskogen','Altibox','Lyse'],1,'Nimbus er en del av Storskogen.'],
+        ['Siden hvilket år har Nimbus drevet med direktesalg?', ['2001','2010','2016','2020'],1,'Nimbus har drevet med direktesalg siden 2010.'],
+        ['Hva selger vi på Villa?', ['Strøm til bedrifter','Fiber og bredbånd til privatkunder','Mobilabonnement til bedrifter','Forsikring til bedrifter'],1,'Villa er dørsalg av fiber og bredbånd til privatkunder.'],
+        ['Hvem tror kunden at du står for når du ringer på?', ['Bare deg selv','Både deg og partneren du selger for','Bare Nimbus','Ingen'],1,'Kunden møter både deg og partneren. Det du lover, forbinder kunden med partneren.']
+      ]},
+    { id:'n-villa', title:'Slik jobber vi på Villa',
+      cards:[
+        {t:'Teamet rundt deg', b:'På Villa jobber du sammen med:\n\n- **Salgssjef og teamledere:** setter mål, fordeler felt og følger deg opp\n- **Backoffice:** behandler og bekrefter salgene dine etter at du har logget dem\n- **De andre selgerne:** del tips og erfaringer i Teams\n\nSpør heller én gang for mye enn å gjette.'},
+        {t:'Felt og adresser', b:'Du får tildelt et **felt**, et område med adresser som ligger som en liste i Cube.\n\n- En selger rekker omtrent **80 adresser i uka**\n- Omtrent 75–80 % av adressene i et felt får et svar til slutt (salg, nei eller tilbud)\n- Vi besøker minst 75 % av adressene i et felt før det åpnes nye\n\n> Jobb deg gjennom feltet ditt systematisk. De beste salgene ligger ofte på dørene du nesten hoppet over.'},
+        {t:'Tallene vi måler', b:'Vi snakker om **aktiviteter**, altså hver dør du logger.\n\n- **Aktiv arbeidsdag** = minst 5 logger i Cube\n- **Kontakt-hitrate** = salg ÷ (salg + nei + tilbud + oppfølging). Ikke hjemme teller ikke med. Snittet ligger rundt **25 %**: ett salg per fire kunder du snakker med\n- **Kvalifisert selger** = minst 5 salg i uka\n\n! Få logger og nesten perfekt hitrate er et faresignal, ikke noe å skryte av. Logg alle dører.'},
+        {t:'Ukedagene', b:'Erfaringen viser at ukedagene er ulike:\n\n- **Onsdag er gulldagen.** Folk er hjemme og har tid\n- **Fredag** gir færre salg, så her handler det mest om innsats\n- August er sterkest i året, mens mars, april og november er tyngre\n\n> Planlegg de lange dagene til der kundene er hjemme.'}
+      ],
+      quiz:[
+        ['Hva er en aktiv arbeidsdag?', ['Minst 1 salg','Minst 5 logger i Cube','Minst 8 timer i feltet','Minst 20 dører'],1,'En aktiv arbeidsdag er minst 5 logger.'],
+        ['Hvordan regnes kontakt-hitrate?', ['Salg ÷ alle dører','Salg ÷ (salg + nei)','Salg ÷ (salg + nei + tilbud + oppfølging)','Salg ÷ antall timer'],2,'Kontakt-hitrate = salg ÷ (salg + nei + tilbud + oppfølging). Ikke hjemme er ikke med.'],
+        ['Hvor mange adresser rekker en selger omtrent i uka?', ['20','40','80','200'],2,'Omtrent 80 adresser i uka.'],
+        ['Hvilken ukedag er gulldagen?', ['Mandag','Onsdag','Fredag','Lørdag'],1,'Onsdag er gulldagen.'],
+        ['En selger har få logger og nesten 100 % hitrate. Hva betyr det?', ['Toppselger, del ut premie','Faresignal: det logges for lite','Feltet er for bra','Ingenting'],1,'Få logger og perfekt hitrate er et faresignal. Alle dører skal logges.']
+      ]},
+    { id:'n-start', title:'Før første dag ute',
+      cards:[
+        {t:'Dette må være på plass', todo:true, b:'Før du går ut første gang må du ha:\n\n- Signert arbeidsavtalen og dokumentene du får tilsendt på e-post\n- Logget inn på Nimbus-e-posten din (Microsoft 365)\n- Fått tilgang til Teams, Cube og Closer\n- Fullført dette kurset\n\n> Mangler du noe, si fra til salgssjefen din før du drar ut.'},
+        {t:'Dokumenter som signeres på e-post', todo:true, b:'Du får dokumenter til signering på e-post. Signer dem så snart du kan, for du kan ikke starte før de er på plass.\n\nEr du usikker på hva du har fått, spør salgssjefen.'},
+        {t:'Selger du Altibox Trygg?', b:'Altibox Trygg er en **forsikring**. Alle som selger den, er forsikringsagenter og må ha:\n\n- **Forsikringsbekreftelse fra brreg.no** (Min side, logg inn med BankID)\n- Fullført kurset **«Altibox Trygg – Forsikringsagent»** på Altibox Akademiet\n\nNimbus samler inn bekreftelsene og har kontroll på hvem som får selge Trygg.\n\n! Uten disse to får du ikke selge Trygg.'},
+        {t:'Utstyr og fremtoning', todo:true, b:'Du representerer partneren på døra. Ha alltid med:\n\n- Nettbrett/telefon med Closer og Cube, fulladet\n- ID-kort eller legitimasjon\n- Klær etter vær, og et ryddig og hyggelig førsteinntrykk'}
+      ],
+      quiz:[
+        ['Hva må du ha for å selge Altibox Trygg?', ['Ingenting spesielt','Forsikringsbekreftelse fra brreg.no og fullført Forsikringsagent-kurset','Kun godkjenning fra teamleder','Førerkort'],1,'Trygg er en forsikring. Du må ha bekreftelse fra brreg.no og fullført Forsikringsagent-kurset.'],
+        ['Hvor henter du forsikringsbekreftelsen?', ['Altibox Mine sider','brreg.no, Min side med BankID','Cube','Teams'],1,'Bekreftelsen hentes på brreg.no, Min side, med BankID.'],
+        ['Hvem samler inn forsikringsbekreftelsene?', ['Altibox','Kunden','Nimbus','Ingen'],2,'Nimbus som partner samler inn bekreftelsene.'],
+        ['Hva gjør du hvis du mangler tilgang til et system før første dag?', ['Drar ut og håper det ordner seg','Sier fra til salgssjefen før du drar ut','Bruker en kollegas innlogging','Venter en uke'],1,'Si fra før du drar ut. Bruk aldri andres innlogging.'],
+        ['Når må dokumentene du får på e-post være signert?', ['Før du starter','Etter første måned','Når du har solgt noe','Aldri'],0,'Dokumentene må være signert før du starter.']
+      ]},
+    { id:'n-penger', title:'Får ikke Nimbus betalt, får ikke selger betalt',
+      cards:[
+        {t:'Grunnprinsippet', b:'Nimbus får betalt av partneren for **gyldige salg**: kunder som faktisk blir kunder og blir værende.\n\nDerfor gjelder én enkel regel:\n\n**Får ikke Nimbus betalt, får ikke selger betalt.**\n\nEt salg som blir angret, avbestilt eller ikke kan leveres, gir ingen provisjon.'},
+        {t:'Slik telles salgene dine', b:'Salgene telles per produkt:\n\n- **Ordinært salg** = 1\n- **Oppsalg** = 0,5\n- **Minusordre** = −1 (et salg som er trukket tilbake)\n- **Kreve salg** = 1, men bare når det er godkjent som eksternt\n- Utstyr, rabatter og etablering = 0\n\nSummen kaller vi **vektet salg**.'},
+        {t:'Angring koster', b:'Kunden har **14 dagers angrerett** fra dagen etter avtalen. Angrer kunden, faller salget bort, og det gjør provisjonen også.\n\nDe vanligste grunnene til angring:\n\n- Kunden forsto ikke prisen etter kampanjen eller bindingen\n- Kunden ble lovet noe som ikke stemte (montør, utstyr, oppstart)\n- Kunden følte seg presset\n\n> Et ærlig salg er et salg som blir stående.'},
+        {t:'Kvalitet foran kvantitet', b:'Det beste salget er kunden som er fornøyd et år etterpå.\n\n- Selg riktig produkt til riktig behov\n- Forklar kampanjepris, pris etter 12 måneder og binding tydelig\n- Fyll ut ordren riktig første gang\n- Logg riktig i Cube, ellers blir det feil i provisjonsgrunnlaget'}
+      ],
+      quiz:[
+        ['Hva er grunnregelen for provisjon?', ['Alle signerte avtaler gir provisjon','Får ikke Nimbus betalt, får ikke selger betalt','Provisjon betales per dør','Provisjon betales uansett angring'],1,'Får ikke Nimbus betalt, får ikke selger betalt.'],
+        ['Hvor mye teller et oppsalg?', ['0','0,5','1','2'],1,'Et oppsalg teller 0,5.'],
+        ['Hvor mye teller en minusordre?', ['0','+1','−1','−0,5'],2,'En minusordre trekker fra 1.'],
+        ['Hvor lang angrerett har kunden?', ['7 dager','14 dager','30 dager','Ingen'],1,'14 dager fra dagen etter avtaleinngåelsen.'],
+        ['Hva er den vanligste årsaken til angring?', ['Kunden fikk for god pris','Kunden forsto ikke prisen eller fikk løfter som ikke stemte','Selgeren logget for mye','Været'],1,'Uklar pris, feil løfter og press er de vanligste årsakene.']
+      ]}
+    ]}
+  ]},
+/* ------------------------------------------------------------------ */
+{ id:'systemer', title:'Systemer', icon:'laptop', color:'#0b6e63',
+  desc:'E-post, Teams, Cube og Closer: verktøyene du bruker hver dag.',
+  courses:[
+  { id:'m365', title:'E-post og Teams', icon:'mail',
+    desc:'Nimbus-kontoen din, Outlook, Teams og delte filer.',
+    chapters:[
+    { id:'s-konto', title:'Nimbus-kontoen din',
+      cards:[
+        {t:'Én konto til alt', b:'Du får en **Nimbus-konto i Microsoft 365**. Den gir deg:\n\n- **Outlook:** e-posten din (som regel fornavn.etternavn@nimbus.no)\n- **Teams:** chat, grupper og beskjeder fra ledelsen\n- **OneDrive og Excel:** delte lister og ark\n\nBruk Nimbus-kontoen til alt som har med jobben å gjøre, aldri privat e-post.'},
+        {t:'Første innlogging', todo:true, b:'Du får brukernavn og et midlertidig passord fra salgssjefen. Første gang du logger inn må du:\n\n- Bytte passord\n- Sette opp tofaktor (Microsoft Authenticator på telefonen)\n- Installere Outlook og Teams på telefonen'},
+        {t:'Sjekk e-posten hver mandag', b:'Hver mandag kommer det en e-post om **refordeling**: hvilke av tilbudene og oppfølgingene dine som er i siste uke, og hvilke som blir refordelt denne uken.\n\n> Les den og følg opp kundene før de går til en annen selger.'},
+        {t:'Kundedata er personopplysninger', b:'Navn, adresse og telefonnummer til kunder er personopplysninger.\n\n- Del dem bare i Nimbus sine systemer (Cube, Teams, OneDrive)\n- Aldri på privat SMS, Messenger eller privat e-post\n- Aldri skjermbilder av kundelister til folk utenfor Nimbus'}
+      ],
+      quiz:[
+        ['Hvilken e-post bruker du til jobb?', ['Privat Gmail','Nimbus-kontoen i Microsoft 365','Kundens e-post','Hvilken som helst'],1,'Bruk alltid Nimbus-kontoen.'],
+        ['Hva kommer på e-post hver mandag?', ['Lønnsslipp','Varsel om refordeling av tilbud og oppfølginger','Nye kampanjepriser','Ingenting'],1,'Mandag kommer varselet om refordeling.'],
+        ['Hvor kan du dele kundeopplysninger?', ['På Messenger','Bare i Nimbus sine systemer','På privat SMS','Hvor som helst'],1,'Kundedata deles bare i Nimbus sine systemer.'],
+        ['Hva er Teams?', ['Et TV-produkt','Chat og samarbeid i Microsoft 365','En konkurrent','En Cube-status'],1,'Teams er chat og samarbeid i Microsoft 365.'],
+        ['Er kundens navn og telefonnummer personopplysninger?', ['Ja','Nei','Bare telefonnummeret','Bare navnet'],0,'Ja, begge deler er personopplysninger.']
+      ]},
+    { id:'s-teams', title:'Teams og delte ark',
+      cards:[
+        {t:'Teams er arbeidsplassen', b:'I Teams finner du:\n\n- Beskjeder fra salgssjef og teamledere\n- Felles chat med de andre selgerne\n- Delte filer og ark\n\nSlå på varsler på telefonen, så du ikke går glipp av beskjeder om felt og rutiner.'},
+        {t:'Tilbudsarket', b:'Tilbud og oppfølginger som snart refordeles, ligger i arket **«Refordeling – TILBUD – Villa»**, som du åpner fra Teams eller Excel.\n\n- Filtrer på navnet ditt\n- I kolonnen **Status** skriver du ny status og dato når du har fulgt opp kunden\n\n! Arket redigeres av mange samtidig. Skriv bare i dine egne rader, og slett aldri rader.'},
+        {t:'Still spørsmål', b:'Står du fast ute? Skriv i Teams. Det er raskere enn å ringe, og svaret kan hjelpe flere.\n\n> Ingen spørsmål er dumme den første uka.'}
+      ],
+      quiz:[
+        ['Hvor skriver du ny status for et tilbud i tilbudsarket?', ['I kolonnen Status, med dato','I en ny fil','På en lapp','Ingen steder'],0,'Skriv ny status og dato i kolonnen Status.'],
+        ['Hva skal du aldri gjøre i det delte tilbudsarket?', ['Filtrere på navnet ditt','Skrive i dine egne rader','Slette rader','Lese det'],2,'Slett aldri rader i et delt ark.'],
+        ['Hvor finner du beskjeder fra salgssjefen?', ['Teams','Facebook','Closer','Ingen steder'],0,'Beskjeder kommer i Teams.'],
+        ['Hva bør du gjøre med Teams-varsler på telefonen?', ['Slå dem av','Slå dem på','Det spiller ingen rolle','Slette appen'],1,'Slå på varsler, så du ikke går glipp av beskjeder.'],
+        ['Hva heter arket med tilbud som refordeles?', ['Refordeling – TILBUD – Villa','Salgsliste 2020','Cube-eksport','Lønn'],0,'Arket heter «Refordeling – TILBUD – Villa».']
+      ]}
+    ]},
+  { id:'closer', title:'Closer – salgsverktøyet', icon:'tablet',
+    desc:'Slik registrerer du en bestilling eller et tilbud til Altibox.',
+    chapters:[
+    { id:'s-closer', title:'Bestilling i Closer',
+      cards:[
+        {t:'Hva er Closer?', b:'**Closer** (closer.altibox.net) er Altibox sitt salgsverktøy på nettbrett. Her registrerer du bestillingen eller tilbudet.\n\nMottoet er «Make a customer, not a sale».\n\nPå forsiden finner du **Nytt salg**, **Mine salg** (oversikt over salg og tilbud) og **Presentasjon** (salgspresentasjonen du kan vise kunden).'},
+        {t:'Flyten i et nytt salg', b:'1. **Velg partner** (for eksempel Viken Fiber)\n2. **Adresse:** velg riktig leveransepunkt hvis det er flere boenheter\n3. **Produkter:** Altibox Standard er forhåndsvalgt\n4. **Installasjon** og **Tilpass produkter** (utstyr og rabatter)\n5. **Faktura:** e-post er standard\n6. **Kundedata**\n7. **Oppsummering:** kunden huker av samtykker, og både du og kunden signerer\n8. Send som **bestilling** eller **tilbud**'},
+        {t:'Viktig i kundedata', b:'- **Tidligst oppstart** settes automatisk 14 dager frem (angrefristen). Det kan endres\n- Kunden kan utsette oppstart i inntil 12 måneder (avtales med kundeservice)\n- Sjekk mobilnummer og e-post to ganger: det er dit bekreftelse og tilbud sendes\n\n! Feil e-post eller nummer = kunden får aldri bekreftelsen, og salget kan falle bort.'},
+        {t:'Mine salg', b:'Under **Mine salg** ser du:\n\n- **Salg:** fullført bestilling eller godtatt tilbud\n- **Ubesvart:** kunden har ikke svart på tilbudet ennå\n- **Avslått**\n\n> Gå gjennom Ubesvart hver dag og følg opp kundene.'},
+        {t:'Samme sak i Cube', b:'Closer er bestillingen til Altibox. **Cube** er vårt eget system der du logger hva som skjedde på døra.\n\nEt salg i Closer skal **alltid** også logges som salg i Cube. Ellers kommer det ikke med i tallene og provisjonsgrunnlaget ditt.'}
+      ],
+      quiz:[
+        ['Hva bruker du Closer til?', ['Logge ikke hjemme','Registrere bestilling eller tilbud til Altibox','Chatte med kolleger','Se lønn'],1,'Closer er salgsverktøyet for bestilling og tilbud.'],
+        ['Hva settes «tidligst oppstart» automatisk til?', ['Samme dag','14 dager frem (angrefristen)','30 dager frem','12 måneder frem'],1,'Det settes automatisk 14 dager frem, til angrefristen er ute.'],
+        ['Hvem signerer i oppsummeringen?', ['Bare kunden','Bare selgeren','Både selger og kunde','Ingen'],2,'Både selger og kunde signerer.'],
+        ['Hva betyr «Ubesvart» i Mine salg?', ['Kunden har ikke svart på tilbudet','Salget er godkjent','Kunden har angret','Feil i systemet'],0,'Ubesvart = kunden har ikke svart på tilbudet ennå.'],
+        ['Du har registrert et salg i Closer. Hva mer må du gjøre?', ['Ingenting','Logge salget i Cube','Ringe Altibox','Sende SMS fra egen telefon'],1,'Et salg skal også logges i Cube, ellers kommer det ikke med i tallene dine.']
+      ]}
+    ]}
+  ]},
+/* ------------------------------------------------------------------ */
+{ id:'salg', title:'Salg', icon:'fiber', color:'#137a5b',
+  desc:'Fiberen, segmentene, Altibox-produktene, vilkårene og de interne rutinene.',
+  courses:[
+  { id:'fiber', title:'Fiber og infrastruktur', icon:'fiber',
+    desc:'Hva fiber er, hvem som eier nettet, og segmentene ILP, FT og NS.',
+    chapters:[
+    { id:'f-hva', title:'Hva er fiber',
+      cards:[
+        {t:'Lys i glass', b:'Fiber sender data som **lys** gjennom tynne tråder av glass. Det gir:\n\n- **Lik hastighet begge veier** (for eksempel 500/500): like raskt å sende som å laste ned\n- Stabil forbindelse som ikke blir dårligere med avstand eller vær\n- Kapasitet til mange brukere og skjermer samtidig'},
+        {t:'Fiber mot alternativene', b:'- **Hybridfiber (kabel-TV-nett):** ofte bra ned, men mye lavere opp (for eksempel bare 10–50 Mbit/s)\n- **Trådløst 5G:** avhenger av dekning, vær og hvor mange som bruker masten\n- **Starlink:** satellitt, typisk 80–200 Mbit/s\n\nSpør alltid kunden hva de har i dag. Mange vet ikke om de har fiber eller hybridfiber.'},
+        {t:'Hvem gjør hva', b:'- **Viken Fiber** (og andre netteiere som Haugaland Kraft) **eier og bygger nettet** i bakken\n- **Altibox** leverer tjenestene på nettet: bredbånd, TV og strømming\n- **Nimbus** selger på vegne av partneren\n\nAlle Viken-saker (ordre og leveranse) går via **partneransvarlig hos Nimbus**, ikke direkte til Viken Fiber.'},
+        {t:'Hastighet er utstyrsbetinget', b:'Hastigheten kunden kjøper, er linjehastigheten. Det kunden faktisk opplever, avhenger også av wifi, utstyr og hvor ruteren står.\n\n> Lov aldri en bestemt hastighet på wifi. Forklar at kablet tilkobling gir full fart, og at Wifi Overalt hjelper i store hus.'}
+      ],
+      quiz:[
+        ['Hva er en stor fordel med fiber?', ['Lik hastighet begge veier','Ingen binding','Gratis TV','Virker uten strøm'],0,'Fiber gir symmetrisk hastighet, like raskt opp som ned.'],
+        ['Hvem eier nettet i bakken i Viken-feltene?', ['Altibox','Viken Fiber','Nimbus','Telenor'],1,'Viken Fiber eier og bygger nettet. Altibox leverer tjenestene.'],
+        ['Hvor går Viken-saker om ordre og leveranse?', ['Direkte til Viken Fiber','Via partneransvarlig hos Nimbus','Til Altibox kundeservice','Til Telenor'],1,'Alle Viken-saker går via partneransvarlig hos Nimbus.'],
+        ['Hva er typisk svakheten med hybridfiber?', ['Lav hastighet opp','Krever satellitt','Er ulovlig','Har ikke TV'],0,'Hybridfiber har ofte mye lavere hastighet opp.'],
+        ['Kan du love kunden 1000 Mbit/s på wifi?', ['Ja, alltid','Nei, opplevd hastighet avhenger av utstyr og wifi','Bare i blokk','Bare om sommeren'],1,'Hastigheten er utstyrsbetinget. Lov aldri en bestemt wifi-hastighet.']
+      ]},
+    { id:'f-segment', title:'Segmentene: ILP, FT og NS',
+      cards:[
+        {t:'Tre typer felt', b:'Hver adresse i Cube tilhører et segment. Det avgjør hva du selger og hva du sier:\n\n- **ILP:** fiber er allerede installert\n- **FT (fortetting):** fibernettet ligger i området, men huset er ikke koblet til\n- **NS / BRF (nysalg):** nytt utbyggingsområde der nettet ikke er bygget ennå'},
+        {t:'ILP – fiberen ligger der', b:'Huset har fiber fra før. Kunden har ofte sagt opp hos Altibox eller byttet leverandør.\n\n- Aktivering på den eksisterende linjen, **fri etablering**\n- Status **Tilkoblet** i lista = montert og i strøm, som normalt gir umiddelbar aktivering\n- **Ikke tilkoblet** = ikke i strøm. **Mangler informasjon** = ikke oppdatert\n- ILP-kunder med gammel **Q22-dekoder** bør oppgradere (Q22 har ikke Netflix og kan ikke tas med)'},
+        {t:'FT – fortetting', b:'Nettet ligger i gata, men huset er ikke koblet til.\n\nInkludert i prisen:\n\n- Vi graver helt frem til husveggen\n- Installasjon og montering av fiber\n- Hjemmesentral med wifi der kunden ønsker\n- Fri etablering\n\nKunden bestemmer hvor hjemmesentralen skal stå, og gir tilgang til eiendommen.'},
+        {t:'NS / BRF – nysalg', b:'Nytt utbyggingsområde. **Nettet bygges når nok naboer har bestilt.**\n\n- Samme innhold som FT: graving, installasjon, montering og fri etablering\n- Vis «Status utbygging» på vikenfiber.no\n- Blir kunden ikke tilkoblet innen 9 måneder på grunn av Viken, kan kunden gå fra avtalen gratis\n\n> «Vi planlegger fiber i nabolaget ditt, og det blir bygget når nok naboer er med. Bestiller du nå, graver vi helt frem til huset og monterer alt – inkludert i prisen.»'},
+        {t:'Installasjonen steg for steg', b:'For FT og NS:\n\n1. Rør legges frem til husveggen\n2. Montøren fører røret inn i en utvendig grensesnittboks\n3. En tynn fiberkabel trekkes inn til ønsket plassering\n4. Hjemmesentralen med wifi kobles til\n\nGod plassering: sentralt, i etasjen med flest TV- og datapunkter, nær strømuttak, ikke fuktig eller kaldt, ikke bak TV-en eller i et skap.'}
+      ],
+      quiz:[
+        ['Hva betyr ILP?', ['Fiber er allerede installert i huset','Nytt utbyggingsområde','Nettet ligger i gata, men huset er ikke koblet til','Kun mobil'],0,'ILP = fiberen er allerede installert.'],
+        ['Hva er inkludert i prisen ved fortetting (FT)?', ['Ingenting','Graving til husvegg, installasjon, hjemmesentral og fri etablering','Bare hjemmesentral','Bare graving'],1,'Graving, installasjon, montering, hjemmesentral og fri etablering er inkludert.'],
+        ['Når bygges et NS/BRF-område?', ['Med en gang','Når nok naboer har bestilt','Aldri','Når kunden betaler ekstra'],1,'Utbyggingen avhenger av at nok naboer bestiller.'],
+        ['Hva kan en NS-kunde gjøre hvis de ikke er tilkoblet innen 9 måneder på grunn av Viken?', ['Ingenting','Gå fra avtalen gratis','Kreve 10 000 kr','Må betale gebyr'],1,'Kunden kan gå fra avtalen gratis.'],
+        ['Hva betyr status «Tilkoblet» på en ILP-adresse?', ['Kunden har bestilt','Montert og i strøm, normalt umiddelbar aktivering','Ikke montert','Feil i lista'],1,'Tilkoblet = montert og i strøm.']
+      ]},
+    { id:'f-utstyr', title:'Hjemmesentral og montør',
+      cards:[
+        {t:'Hovedregelen', b:'De fleste ILP-kunder har allerede en hjemmesentral som fungerer.\n\n- **EX5401, EX5601, VMG8825:** behold. Skal normalt ikke byttes\n- **FMG3542:** kunden kan bytte selv hvis innvendig FTU er registrert. Spør om innvendig grensesnittboks fortsatt er montert\n- **AGW, CPL4, CPL5, CPL7, Zyxel P2812, Zyxel P2812 AS** (har eller har hatt): nytt utstyr må installeres, og montør må bestilles'},
+        {t:'Montør – aldri lov det', b:'! Lov aldri kunden montørbesøk. Det er Leveranse som vurderer om det trengs.\n\n- Har kunden nyere utstyr eller kan koble opp selv, må montørbehovet **begrunnes tydelig i ordren**\n- Vil kunden ha ny hjemmesentral: avklar hvorfor den gamle ikke kan brukes\n\nEn bomtur for montøren koster kunden 750 kr. Montør Express (innen 3 timer) koster 2 990 kr og har ingen angrerett.'},
+        {t:'Wifi Overalt', b:'Mange kunder får for få wifi-punkter. Tommelfingerregel:\n\n- 80–170 m²: ett ekstra punkt\n- Over 170 m²: to ekstra punkter, omtrent ett per etasje\n- Fra 49 kr/mnd per punkt + 299 kr i oppstart, 60 dagers fornøyd-garanti\n- Har kunden eldre hjemmesentral, gis et ekstra punkt uten kostnad. Sjekk at det legges inn i ordren'}
+      ],
+      quiz:[
+        ['Kunden har EX5601. Hva gjør du?', ['Bestiller ny hjemmesentral','Beholder den, den byttes normalt ikke','Bestiller montør','Ber kunden kaste den'],1,'EX5401, EX5601 og VMG8825 beholdes.'],
+        ['Kunden har eller har hatt CPL5. Hva gjelder?', ['Ingenting må gjøres','Nytt utstyr må installeres, og montør må bestilles','Kunden bytter selv','Kunden må kjøpe egen router'],1,'CPL-modeller, AGW og P2812 krever nytt utstyr og montør.'],
+        ['Kan du love kunden montørbesøk?', ['Ja','Nei, Leveranse vurderer behovet','Bare på fredager','Bare hvis kunden spør to ganger'],1,'Lov aldri montør. Leveranse vurderer.'],
+        ['Hvor mange ekstra wifi-punkter anbefales over 170 m²?', ['Ingen','Ett','To','Fem'],2,'Over 170 m²: to ekstra punkter, omtrent ett per etasje.'],
+        ['Hva koster en bomtur for montøren?', ['Gratis','299 kr','750 kr','2 990 kr'],2,'En bomtur koster 750 kr.']
+      ]}
+    ]},
+  { id:'produkter', title:'Altibox-produktene', icon:'tv',
+    desc:'Pakker og priser, TV-poeng, strømming, Strømmebox og tilleggstjenester.',
+    chapters:[
+    { id:'p-pakker', title:'Pakker og priser',
+      cards:[
+        {t:'Kampanjen (desember 2026)', b:'- **Altibox Standard:** fiber 500/500, TV med 60 poeng, 500 timer opptak. **899 kr/mnd** i 12 mnd, deretter 1 389 kr\n- **Altibox Extra:** fiber 1000/1000, TV med 110 poeng, **Netflix inkludert**, 500 timer opptak. **1 519 kr/mnd** i 12 mnd, deretter 2 009 kr\n\n> Prisene her gjelder kampanjen per desember 2026. Sjekk alltid gjeldende kampanje før du går ut.'},
+        {t:'Kun bredbånd', b:'Kampanjepris de første 12 månedene → pris etter:\n\n- 150/150: 799 kr → 899 kr\n- 250/250: 899 kr → 999 kr\n- 500/500: 1 009 kr → 1 109 kr\n- 750/750: 1 059 kr → 1 159 kr\n- 1000/1000: 1 319 kr → 1 419 kr\n\n> Standard med TV (899 kr) er billigere enn kun bredbånd 500/500 (1 009 kr). Det er et sterkt argument.'},
+        {t:'Vilkårene i kampanjen', b:'- 12 måneders kampanjepris og **12 måneders binding**\n- **Fri etablering** (ellers en egenandel som varierer med område)\n- Oppstart kan utsettes i inntil 12 måneder fra bestilling\n- Begge pakkene har 7 dagers programarkiv, start forfra, Nettvern, Altibox-appen og Altibox Hjem'},
+        {t:'Netflix i pakkene', b:'- I **Extra** er Netflix inkludert, utenom de 110 poengene\n- I **Standard** er Netflix ikke inkludert. Det koster 60 poeng\n- Netflix Premium (4K, 4 skjermer) koster 60 kr/mnd ekstra\n- Netflix krever Strømmebox eller Modell A, og er låst i 30 dager første gang\n- Eksisterende Netflix-konto kan kobles til Altibox, slik at kunden beholder profilene og får én faktura'}
+      ],
+      quiz:[
+        ['Hva koster Altibox Standard i kampanjeperioden?', ['799 kr','899 kr','1 389 kr','1 519 kr'],1,'Standard koster 899 kr/mnd i 12 måneder.'],
+        ['Hva er inkludert i Extra som ikke er i Standard?', ['Opptak','Netflix og 1000/1000','Programarkiv','Altibox-appen'],1,'Extra har 1000/1000, 110 poeng og Netflix inkludert.'],
+        ['Hvor lang binding har kampanjen?', ['Ingen','6 måneder','12 måneder','24 måneder'],2,'12 måneders binding.'],
+        ['Hva er billigst: Standard med TV eller kun bredbånd 500/500?', ['Standard med TV (899 kr)','Kun bredbånd 500/500 (1 009 kr)','De koster det samme','Det varierer'],0,'Standard med TV er billigere enn kun bredbånd 500/500 i kampanjen.'],
+        ['Hvor mange poeng koster Netflix i Standard?', ['0','20','60','110'],2,'Netflix koster 60 poeng i Standard.']
+      ]},
+    { id:'p-tv', title:'TV, poeng og strømming',
+      cards:[
+        {t:'Slik fungerer poeng', b:'Kunden bruker poengene på kanaler og strømmetjenester. Noen eksempler:\n\n- Netflix 60 · Viaplay Standard 150 · HBO Max fra 20\n- TV 2 Play 10 · SkyShowtime 30 · V sport 40\n- Mange enkeltkanaler koster 1–3 poeng\n\nNRK1–3, TV 2 Direkte, TVNorge, TV3 og flere er **alltid med** uten poeng.'},
+        {t:'Ekstrapoeng', b:'Trenger kunden flere poeng, kan de kjøpe en poengpakke:\n\n- 10 poeng = 25 kr · 50 poeng = 99 kr · 100 poeng = 179 kr · 150 poeng = 269 kr\n- Én pakke om gangen, ingen binding'},
+        {t:'Samle strømmingen', b:'Kjøpt direkte koster de vanligste strømmetjenestene til sammen rundt **624 kr/mnd** (Netflix, Viaplay, TV 2 Play, HBO Max, SkyShowtime og Prime).\n\nMed Standard og 150 ekstrapoeng (269 kr) får kunden det meste samlet, og sparer rundt **276 kr/mnd**. I tillegg får de én faktura og én leverandør.\n\n> Spør: «Hvilke strømmetjenester betaler dere for i dag?» Regn sammen med kunden.'},
+        {t:'Strømmeboxen', b:'**Strømmebox** er den nye TV-boksen fra 2026: AndroidTV, Netflix, Google Play og Cast, wifi 6, Dolby Vision og Atmos.\n\n- Kan brukes på hytta og på reise i EU\n- Ekstra boks: 299 kr + 69 kr/mnd\n\n! Strømmeboxen har **ingen optisk lydutgang**. Har kunden et eldre lydanlegg med optisk kabel, må lyden kobles via TV-en eller HDMI. Spør før du lover et sømløst bytte.'}
+      ],
+      quiz:[
+        ['Hvor mange poeng koster Viaplay Standard?', ['10','60','150','0'],2,'Viaplay Standard koster 150 poeng.'],
+        ['Hvilke kanaler er alltid med uten poeng?', ['Viaplay og HBO','NRK1–3, TV 2 Direkte, TVNorge og flere','Bare sport','Ingen'],1,'NRK1–3, TV 2 Direkte, TVNorge, TV3 og flere er alltid med.'],
+        ['Hva mangler Strømmeboxen som Modell A har?', ['Netflix','Optisk lydutgang','Wifi','HDMI'],1,'Strømmeboxen har ikke optisk lydutgang.'],
+        ['Omtrent hvor mye kan kunden spare på å samle strømmingen hos Altibox?', ['Ingenting','Rundt 276 kr/mnd','Rundt 1 000 kr/mnd','10 kr/mnd'],1,'Rundt 276 kr/mnd sammenlignet med å kjøpe tjenestene direkte.'],
+        ['Hva koster en ekstra TV-boks?', ['Gratis','299 kr + 69 kr/mnd','149 kr','999 kr'],1,'Ekstra boks: 299 kr i oppstart og 69 kr/mnd.']
+      ]},
+    { id:'p-tillegg', title:'Tilleggstjenester',
+      cards:[
+        {t:'Altibox Hjem-appen', b:'Gratis for alle med Altibox bredbånd:\n\n- Se og blokker enheter, foreldrekontroll med tidsplaner\n- Del wifi med QR-kode, restart ruteren\n- Barnas nettfilter og Nettvern\n- Flere steder (hytta) i samme app\n\n! Har kunden egen ruter eller bromodus, mister appen det meste av verdien.'},
+        {t:'Altibox Trygg', b:'149 kr/mnd. Svindelbeskyttelse, ID-overvåking, VPN og passordhvelv på 10 enheter, pluss forsikring (HELP) for husstanden med juridisk hjelp ved svindel og ID-tyveri.\n\n**Regler for deg som selger:**\n\n- Informer om dekning, pris, oppsigelse og vilkår, men **gi ikke råd**\n- Aldri press, og aldri anbefal på grunn av provisjon\n- Vurder aldri om en sak er dekket: henvis til HELP (22 99 99 99)'},
+        {t:'Andre gebyrer kunden bør kjenne', b:'- Ekstra fjernkontroll: 149 kr\n- Fakturagebyr 9,58 kr (ikke med eFaktura, Digipost eller e-post)\n- Gjenåpning etter stenging: 500 kr\n- Bomtur for montør: 750 kr'}
+      ],
+      quiz:[
+        ['Hva koster Altibox Hjem-appen?', ['49 kr/mnd','Den er gratis','149 kr/mnd','299 kr'],1,'Hjem-appen er gratis for alle med Altibox bredbånd.'],
+        ['Hva koster Altibox Trygg?', ['49 kr/mnd','99 kr/mnd','149 kr/mnd','Gratis'],2,'Trygg koster 149 kr/mnd.'],
+        ['En kunde spør om skaden deres er dekket av Trygg. Hva gjør du?', ['Sier ja','Sier nei','Henviser til HELP','Gjetter'],2,'Vurder aldri dekning selv. Henvis til HELP.'],
+        ['Hva skjer med Hjem-appen hvis kunden bruker egen ruter?', ['Den blir bedre','Den mister det meste av verdien','Ingenting','Den blir dyrere'],1,'Med egen ruter eller bromodus mister appen det meste av funksjonen.'],
+        ['Når slipper kunden fakturagebyr?', ['Aldri','Med eFaktura, Digipost eller e-post','Bare i desember','Med papirfaktura'],1,'Fakturagebyret faller bort med eFaktura, Digipost eller e-postfaktura.']
+      ]}
+    ]},
+  { id:'vilkar', title:'Vilkår, etikk og konkurrenter', icon:'scale',
+    desc:'Angrerett, binding, de gylne reglene og hvordan du møter konkurrentene.',
+    chapters:[
+    { id:'v-vilkar', title:'Vilkårene kunden må kjenne',
+      cards:[
+        {t:'Angrerett og binding', b:'- **Angrerett:** 14 dager fra dagen etter avtalen. Kunden gir beskjed skriftlig\n- **Binding:** 12 måneder i kampanjen. Sier kunden opp i bindingstiden, betaler de et avbruddsgebyr som tilsvarer en forholdsmessig del av rabatten\n- Etter bindingen løper avtalen videre med 1 måneds oppsigelse'},
+        {t:'Levering og utstyr', b:'- Faktura starter når tjenesten kan tas i bruk\n- Ikke tilkoblet innen 9 måneder på grunn av leverandøren → kunden kan gå fra avtalen gratis\n- Utstyret tilhører leverandøren og må leveres tilbake ved oppsigelse (hjemmesentralen leveres ikke tilbake)\n- Innvendig kabling er kundens ansvar'},
+        {t:'Pris etter kampanjen', b:'! Fortell alltid kunden **både** kampanjeprisen og prisen etter 12 måneder.\n\nKunden som blir overrasket av fakturaen i måned 13, er kunden som klager og slutter. Kunden som visste det, blir værende.'}
+      ],
+      quiz:[
+        ['Hvordan må kunden gi beskjed om angring?', ['Muntlig til selgeren','Skriftlig','Trenger ikke gi beskjed','Via Facebook'],1,'Angring meldes skriftlig.'],
+        ['Hva skjer etter bindingstiden?', ['Avtalen stopper automatisk','Avtalen løper videre med 1 måneds oppsigelse','Ny binding på 12 måneder','Prisen blir 0'],1,'Avtalen fortsetter med 1 måneds oppsigelse.'],
+        ['Når starter faktureringen?', ['Når kunden signerer','Når tjenesten kan tas i bruk','Etter 12 måneder','Før installasjon'],1,'Faktura starter når tjenesten kan tas i bruk.'],
+        ['Hvilke to priser skal kunden alltid få vite?', ['Kampanjeprisen og prisen etter 12 måneder','Bare kampanjeprisen','Bare listeprisen','Konkurrentens pris'],0,'Fortell alltid både kampanjepris og pris etter kampanjen.'],
+        ['Hvem har ansvar for innvendig kabling?', ['Altibox','Kunden','Nimbus','Viken Fiber'],1,'Innvendig kabling er kundens ansvar.']
+      ]},
+    { id:'v-etikk', title:'De gylne reglene',
+      cards:[
+        {t:'Slik oppfører vi oss på døra', b:'- **Skryt av dagens leverandør.** Kunden valgte den av en grunn\n- **Snakk aldri ned andre**\n- **Sammenlign totalverdi over tid**, ikke bare første faktura\n- **Snakk aldri om kundens bindingstid.** Tar kunden det opp selv, er svaret at oppstart kan utsettes i inntil 12 måneder\n- **Aldri press.** Et nei i dag kan bli et ja om en uke'},
+        {t:'«Jeg vil ikke ha TV»', b:'Ingen kan tvinges til å ta TV. Tilby **kun bredbånd**.\n\nMen vis gjerne regnestykket: Standard **med** TV koster 899 kr, mens kun bredbånd 500/500 koster 1 009 kr i kampanjen.'},
+        {t:'«Viken er dyre»', b:'Lytt først, ikke argumenter. Vis deretter tilbudet:\n\n- Fri etablering\n- Bare 12 måneders binding\n- Sammenlign med konkurrentens pris **etter** kampanjen, ikke bare de første månedene'}
+      ],
+      quiz:[
+        ['Hva sier du om kundens nåværende leverandør?', ['At de er dårlige','Noe positivt, kunden valgte dem av en grunn','Ingenting','At de snart går konkurs'],1,'Skryt av dagens leverandør, og snakk aldri ned andre.'],
+        ['Kunden har binding hos en annen leverandør og tar det opp selv. Hva er svaret?', ['Bryt bindingen','Oppstart kan utsettes i inntil 12 måneder','Vi betaler bruddgebyret','Ignorer det'],1,'Oppstart kan utsettes i inntil 12 måneder.'],
+        ['Kunden vil ikke ha TV. Hva gjør du?', ['Insisterer på TV','Tilbyr kun bredbånd, og kan vise at Standard med TV er billigere','Går videre','Selger TV likevel'],1,'Ingen kan tvinges til TV. Tilby kun bredbånd og vis regnestykket.'],
+        ['Hvordan sammenligner du pris med en konkurrent?', ['Bare første måned','Totalverdi over tid, også etter kampanjen','Bare etableringsprisen','Ikke i det hele tatt'],1,'Sammenlign totalverdi over tid.'],
+        ['Kunden sier «Viken er dyre». Hva gjør du først?', ['Argumenterer imot','Lytter','Går','Gir rabatt'],1,'Lytt først, vis deretter tilbudet.']
+      ]},
+    { id:'v-konk', title:'Konkurrentene',
+      cards:[
+        {t:'Telia', b:'Fiber eller hybridfiber med 12 måneders avtale. Prisen stiger i to trinn: etter 6 og etter 12 måneder.\n\nEksempel: Telia Medium (500 + 60 poeng) koster 1 556 kr etter 12 måneder, mot Viken Standard 899 kr det første året og 1 389 kr etter.\n\n> Velkomstrabatten hos Telia forsvinner etter 6 måneder.'},
+        {t:'Telenor', b:'Prisene varierer fra adresse til adresse (teknologi, kampanjer og rabatter). Mange kunder har hybridfiber uten å vite det: samme pris, men bare 10–50 Mbit/s opp.\n\nNy kabel koster 4 990 kr for fiber.\n\n> Åpningsspørsmål: «Vet du om du har fiber eller hybridfiber hos Telenor?»'},
+        {t:'5G, GlobalConnect og Starlink', b:'- **Trådløst 5G** (Telenor og Telia): billig å starte, men avhenger av dekning og belastning\n- **GlobalConnect:** privatkundene flyttes til Telenor\n- **Starlink:** rundt 460 kr/mnd inkludert utstyrsleie, 80–200 Mbit/s\n\n> Fiber slår alle på stabilitet og hastighet opp.'}
+      ],
+      quiz:[
+        ['Hva er et godt åpningsspørsmål til en Telenor-kunde?', ['«Hvorfor valgte du Telenor?»','«Vet du om du har fiber eller hybridfiber hos Telenor?»','«Er du misfornøyd?»','«Hva betaler du?»'],1,'Mange vet ikke om de har hybridfiber.'],
+        ['Hva skjer med prisen hos Telia?', ['Den går ned','Den stiger etter 6 og etter 12 måneder','Den er fast i 3 år','Den er gratis'],1,'Telia-prisen stiger i to trinn.'],
+        ['Hva skjer med GlobalConnect sine privatkunder?', ['De flyttes til Telenor','De flyttes til Altibox','Ingenting','De mister nettet'],0,'Privatkundene flyttes til Telenor.'],
+        ['Hva er en svakhet med trådløst 5G?', ['Avhenger av dekning og belastning','Det er ulovlig','Det har ingen TV','Ingen'],0,'5G avhenger av dekning og hvor mange som bruker masten.'],
+        ['Hva koster ny fiberkabel hos Telenor?', ['Gratis','990 kr','4 990 kr','9 000 kr'],2,'Ny fiberkabel hos Telenor koster 4 990 kr.']
+      ]}
+    ]},
+  { id:'rutiner', title:'Interne rutiner', icon:'clipboard',
+    desc:'Tilbud, eierskap til adresser, kreve salg og leads.',
+    chapters:[
+    { id:'r-tilbud', title:'Tilbud og oppfølging',
+      cards:[
+        {t:'Når kunden ikke bestemmer seg', b:'Sier kunden «jeg må tenke på det», gir du et **tilbud** eller avtaler **personlig oppfølging**. Tilbudstypene i Cube:\n\n- **SMS Tilbud m/purring** og **SMS Tilbud u/purring**\n- **SMS Tilbud sendt**\n- **Mail Tilbud**\n- **Muntlig Tilbud**\n- **Personlig oppfølging:** du avtaler å komme tilbake\n\n> Avtal alltid et konkret tidspunkt for oppfølgingen.'},
+        {t:'21-dagersregelen', b:'Et tilbud eller en oppfølging **tilhører deg i 21 dager** fra siste statusendring.\n\n- **Dag 14–20:** siste uke. Du får varsel på e-post mandag\n- **Dag 21:** adressen refordeles til en annen aktiv, lokal selger, eller går til telefon\n\nForrige selger får ingen del av krediteringen etter refordeling.\n\n! Følg opp innen 21 dager, ellers mister du kunden.'},
+        {t:'Salgssjefen styrer', b:'Det er salgssjefen som flytter adresser mellom selgere i Cube.\n\nNimbus og partneren har **styringsrett**: felt kan stenges, gjenåpnes eller brukes til andre salgsaktiviteter i henhold til årshjulet.\n\nFølger du opp kundene dine, beholder du dem.'}
+      ],
+      quiz:[
+        ['Hvor lenge tilhører et tilbud deg?', ['7 dager','14 dager','21 dager fra siste statusendring','For alltid'],2,'21 dager fra siste statusendring.'],
+        ['Hva skjer på dag 21?', ['Ingenting','Adressen refordeles','Kunden blir slettet','Du får bonus'],1,'På dag 21 refordeles adressen.'],
+        ['Når får du varsel om tilbud som snart refordeles?', ['Fredag','Mandag, for tilbud på dag 14–20','Aldri','Hver dag'],1,'Mandag får du varsel om tilbud i siste uke.'],
+        ['Hvem flytter adresser mellom selgere i Cube?', ['Selgeren selv','Salgssjefen','Kunden','Altibox'],1,'Salgssjefen flytter adressene.'],
+        ['Får forrige selger kreditering etter refordeling?', ['Ja, halvparten','Nei','Ja, alt','Bare hvis kunden ber om det'],1,'Forrige selger får ingen del av krediteringen.']
+      ]},
+    { id:'r-kreve', title:'Kreve salg og leads',
+      cards:[
+        {t:'Kreve salg', b:'Noen ganger bestiller kunden selv, for eksempel hos kundesenteret, **etter** at du har snakket med dem på døra.\n\nHadde du kundekontakt før kunden bestilte, kan du **kreve salget**. Da logger du **«Kreve salg eksternt»** i Cube.\n\n- Kreve salg eksternt teller som 1 salg når det er godkjent\n- «Kreve salg internt» teller ikke som salg'},
+        {t:'Når kan du kreve?', todo:true, b:'Du kan kreve salget når det finnes spor av at du hadde kontakt med kunden før de bestilte selv, for eksempel en logg i Cube eller et tilbud.\n\nKrav uten spor i Cube blir ikke godkjent.'},
+        {t:'Leads', todo:true, b:'Leads er kunder som har vist interesse, for eksempel via nettside, kundesenter eller nabotips. De ligger som egne lister i Cube (for eksempel «Leads» eller «Feltleads»).\n\n- Følg opp leads raskt, helst samme dag\n- Logg utfallet i Cube som på en vanlig adresse'},
+        {t:'Oppsigelseslister', b:'Kunder som har sagt opp, havner etter hvert på **oppsigelseslister** i Cube. Disse åpnes av salgssjefen etter årshjulet, ikke av selgeren selv.'}
+      ],
+      quiz:[
+        ['Når kan du kreve et salg?', ['Alltid','Når du hadde kundekontakt før kunden bestilte selv','Når naboen kjøpte','Aldri'],1,'Du må ha hatt kontakt med kunden før de bestilte selv.'],
+        ['Hva logger du når du krever et salg kunden bestilte hos kundesenteret?', ['Salg - Med SMS','Kreve salg eksternt','Nei','Ikke hjemme'],1,'Logg «Kreve salg eksternt».'],
+        ['Teller «Kreve salg internt» som salg?', ['Ja','Nei','Halvt','Dobbelt'],1,'Bare Kreve salg eksternt teller.'],
+        ['Hvor raskt bør du følge opp et lead?', ['Neste måned','Raskt, helst samme dag','Aldri','Når du har tid'],1,'Følg opp leads raskt.'],
+        ['Hvem åpner oppsigelseslistene?', ['Selgeren','Salgssjefen etter årshjulet','Kunden','Altibox'],1,'Salgssjefen åpner oppsigelseslistene etter årshjulet.']
+      ]}
+    ]}
+  ]},
+/* ------------------------------------------------------------------ */
+{ id:'cube', title:'Cube', icon:'cube', color:'#2a8a6e',
+  desc:'Finn lista, forstå statusene, logg riktig og send tilbud.',
+  courses:[
+  { id:'cube-liste', title:'Lista i Cube', icon:'list',
+    desc:'Slik finner du lista di og forstår hva den viser.',
+    chapters:[
+    { id:'c-finn', title:'Finn lista di',
+      cards:[
+        {t:'Logg inn', b:'Cube for Villa ligger på **nimbusvilla.headshed.com**. Logg inn med brukeren du har fått.\n\n> Legg siden på hjemskjermen på telefonen eller nettbrettet, så har du den klar på døra.'},
+        {t:'Kampanjer er felt', b:'I Cube heter lister **kampanjer**. Navnet forteller segment, sted og dato, for eksempel:\n\n**ILP - Rykkinn // 090726**\n\n- **ILP** = segmentet\n- **Rykkinn** = feltet\n- **090726** = datoen feltet ble åpnet (9. juli 2026)'},
+        {t:'Slik åpner du feltet ditt', todo:true, b:'Velg kampanjen du er satt på, og åpne adresselista. Spør salgssjefen hvis du ikke ser feltet ditt.'},
+        {t:'Kundekortet', b:'Hver adresse har et **kundekort** i Cube med adresse, kontaktinfo og historikk: hvem som har vært der, og hva som ble logget.\n\n> Les historikken før du ringer på. Har noen gitt et tilbud før, starter du samtalen med det.'}
+      ],
+      quiz:[
+        ['Hva er adressen til Cube for Villa?', ['cube.no','nimbusvilla.headshed.com','altibox.no','closer.altibox.net'],1,'Cube for Villa ligger på nimbusvilla.headshed.com.'],
+        ['Hva kalles et felt i Cube?', ['Et team','En kampanje','En kunde','En ordre'],1,'Felt ligger som kampanjer i Cube.'],
+        ['Hva betyr «ILP - Rykkinn // 090726»?', ['ILP-felt i Rykkinn, åpnet 9. juli 2026','Kunde nr. 090726','Et salg','En selger'],0,'Segment, sted og åpningsdato.'],
+        ['Hva bør du lese før du ringer på?', ['Ingenting','Historikken på kundekortet','Avisen','Lønnsslippen'],1,'Historikken viser hva som har skjedd før.'],
+        ['Hva gjør du hvis du ikke finner feltet ditt i Cube?', ['Velger et annet felt','Spør salgssjefen','Drar hjem','Lager et nytt felt'],1,'Spør salgssjefen.']
+      ]},
+    { id:'c-status', title:'Slik fungerer lista',
+      cards:[
+        {t:'Hver adresse har en status', b:'Statusen viser hvor kunden står:\n\n- **Ready:** ikke bearbeidet ennå\n- **Ikke hjemme:** prøv igjen\n- **Nei:** kunden har takket nei\n- **Tilbud / Personlig oppfølging:** kunden tenker på det\n- **Salg:** kunden har bestilt\n- **Ukurant:** adressen kan ikke selges til (for eksempel ubebodd eller feil adresse)'},
+        {t:'Hva som er igjen i feltet', b:'Salgsmulighetene som gjenstår, er adressene med **Ready** og **Ikke hjemme**.\n\nNår omtrent 80 % av feltet er avklart og restene ligger spredt, går de gjenværende ofte videre til telefon i stedet for å sende selgere.'},
+        {t:'Statusen endres når du logger', b:'Hver gang du logger et utfall, oppdateres statusen. Den siste loggen er den som gjelder.\n\n! Logg derfor riktig utfall hver gang. Et feilaktig «Nei» kan bety at ingen besøker kunden igjen.'}
+      ],
+      quiz:[
+        ['Hva betyr status Ready?', ['Kunden har kjøpt','Adressen er ikke bearbeidet ennå','Kunden sa nei','Ugyldig adresse'],1,'Ready = ikke bearbeidet.'],
+        ['Hvilke adresser er gjenstående salgsmuligheter?', ['Nei og Salg','Ready og Ikke hjemme','Bare Salg','Ukurant'],1,'Ready og Ikke hjemme er det som gjenstår.'],
+        ['Hva betyr Ukurant?', ['Kunden er sint','Adressen kan ikke selges til','Kunden har kjøpt','Kunden er ikke hjemme'],1,'Ukurant = ikke salgbar adresse.'],
+        ['Hvilken logg gjelder for statusen?', ['Den første','Den siste','Den lengste','Ingen'],1,'Den siste loggen bestemmer statusen.'],
+        ['Hva skjer ofte med restene når feltet er ca. 80 % avklart?', ['Ingenting','De går videre til telefon','De slettes','Kundene får brev'],1,'Spredte rester går ofte til telefon.']
+      ]}
+    ]},
+  { id:'cube-logg', title:'Logging og tilbud', icon:'pen',
+    desc:'Hvordan du logger hver dør og sender tilbud fra Cube.',
+    chapters:[
+    { id:'c-logg', title:'Slik logger du',
+      cards:[
+        {t:'Logg hver dør, med en gang', b:'Logg utfallet **mens du står der**, eller rett etter. Venter du til kvelden, glemmer du detaljene og blander adressene.\n\n- Minst 5 logger = aktiv arbeidsdag\n- Ikke hjemme skal også logges'},
+        {t:'Utfallene du bruker', b:'- **Salg - Med SMS** og **Salg - Uten SMS**\n- **Nei:** skriv gjerne årsaken i kommentarfeltet\n- **Ikke hjemme**\n- **Tilbud** (SMS, mail eller muntlig) og **Personlig oppfølging**\n- **Ukurant** og **IH - Ingen kontaktinfo**\n- **Kreve salg eksternt**\n\nAngring og minusordre registreres av backoffice, ikke av deg.'},
+        {t:'Med SMS eller uten SMS', todo:true, b:'Velg «Salg - Med SMS» når kunden skal bekrefte på SMS, og «Salg - Uten SMS» når bestillingen er fullført uten SMS-bekreftelse. Spør salgssjefen hvis du er usikker på hvilken du skal velge.'},
+        {t:'Kommentaren er gull', b:'Skriv en kort kommentar på nei, tilbud og oppfølging: hvorfor kunden sa nei, hva de har i dag, når de vil bli kontaktet.\n\n> Neste selger, og du selv om tre uker, takker deg.'},
+        {t:'Slik logger du i Cube', todo:true, b:'Åpne kundekortet, velg utfall, skriv eventuell kommentar og lagre.'}
+      ],
+      quiz:[
+        ['Når skal du logge utfallet?', ['På kvelden','Mens du står der eller rett etter','Neste dag','Bare når det blir salg'],1,'Logg med en gang.'],
+        ['Skal Ikke hjemme logges?', ['Ja','Nei','Bare noen ganger','Bare på fredag'],0,'Alle dører logges, også Ikke hjemme.'],
+        ['Hvem registrerer angring og minusordre?', ['Selgeren','Backoffice','Kunden','Altibox'],1,'Backoffice registrerer angring og minusordre.'],
+        ['Hva skriver du i kommentaren på et nei?', ['Ingenting','Årsaken, og hva kunden har i dag','Kundens personnummer','Et vitsespørsmål'],1,'Årsak og situasjon hjelper neste selger.'],
+        ['Hvor mange logger trengs for en aktiv arbeidsdag?', ['1','3','5','20'],2,'Minst 5 logger.']
+      ]},
+    { id:'c-tilbud', title:'Send tilbud fra Cube',
+      cards:[
+        {t:'Velg riktig tilbudstype', b:'- **SMS Tilbud m/purring:** kunden får tilbudet på SMS og en påminnelse senere\n- **SMS Tilbud u/purring:** kunden får tilbudet på SMS uten påminnelse\n- **Mail Tilbud:** tilbudet sendes på e-post\n- **Muntlig Tilbud:** du har gitt tilbudet muntlig på døra'},
+        {t:'Slik sender du', todo:true, b:'Åpne kundekortet, velg tilbudstype, kontroller mobilnummer eller e-post, og send.'},
+        {t:'Etter at tilbudet er sendt', b:'- Tilbudet tilhører deg i 21 dager\n- Følg opp innen en uke, mens kunden husker deg\n- Logg den nye statusen hver gang du har snakket med kunden\n\n> De fleste tilbud blir salg i oppfølgingen, ikke på første dør.'}
+      ],
+      quiz:[
+        ['Hva er forskjellen på SMS Tilbud m/purring og u/purring?', ['Ingen','Med purring får kunden en påminnelse senere','Uten purring er dyrere','Med purring er på e-post'],1,'Med purring sendes en påminnelse senere.'],
+        ['Hva sjekker du før du sender et SMS-tilbud?', ['Været','At mobilnummeret er riktig','Kundens lønn','Ingenting'],1,'Kontroller mobilnummeret.'],
+        ['Hvor lenge tilhører tilbudet deg?', ['7 dager','21 dager','90 dager','Ett år'],1,'21 dager fra siste statusendring.'],
+        ['Når bør du følge opp et tilbud?', ['Innen en uke','Etter tre måneder','Aldri','Når kunden ringer'],0,'Følg opp innen en uke.'],
+        ['Hvilken type bruker du når du har gitt tilbudet på døra?', ['Mail Tilbud','Muntlig Tilbud','Nei','Salg'],1,'Muntlig Tilbud.']
+      ]}
+    ]}
+  ]}
+];
+
+</script>
+<script>
+{
+const SUPA_URL = 'https://lunsyggmyttbfluoqsro.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bnN5Z2dteXR0YmZsdW9xc3JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDk1MDYsImV4cCI6MjExMjIyNTUwNn0.QsFvC28XhLEsErP5rGa46vKaBwveoFbe8LIz3OZTLO4';
+const PASS = 80;
+
+/* ---------- ikoner ---------- */
+const P = {
+  building:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/>',
+  laptop:'<rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  tablet:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
+  fiber:'<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 7c3-4 6-4 9 0M12 17c3 4 6 4 9 0"/><circle cx="12" cy="12" r="1.5"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 17v4M14 17v4"/>',
+  scale:'<path d="M12 3v18M5 21h14M6 7h12"/><path d="m6 7-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/>',
+  clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h4"/>',
+  cube:'<path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/>',
+  pen:'<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m14 6 4 4"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M10 17h4v4h-4z"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 8 5-3 5 3-2-8"/>',
+  shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  back:'<path d="M15 5 8 12l7 7"/>',
+  next:'<path d="m9 5 7 7-7 7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+  nimbus:'<circle cx="12" cy="12" r="10"/><path d="M8 16V8l8 8V8"/>'
+};
+const ico = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.target}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo = (c='currentColor') => `<span class="logo" style="color:${c}">${ico('nimbus')}<span>nimbus</span></span>`;
+
+/* ---------- tekstformat ---------- */
+function md(src){
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  return String(src||'').split(/\n\s*\n/).map(block => {
+    const lines = block.split('\n').filter(l => l.trim());
+    if (!lines.length) return '';
+    if (lines.every(l => /^\s*-\s+/.test(l))) return '<ul>' + lines.map(l => '<li>'+inl(l.replace(/^\s*-\s+/,''))+'</li>').join('') + '</ul>';
+    if (lines.every(l => /^\s*\d+\.\s+/.test(l))) return '<ol>' + lines.map(l => '<li>'+inl(l.replace(/^\s*\d+\.\s+/,''))+'</li>').join('') + '</ol>';
+    if (lines[0].startsWith('> ')) return '<div class="tip">'+lines.map(l=>inl(l.replace(/^>\s?/,''))).join('<br>')+'</div>';
+    if (lines[0].startsWith('! ')) return '<div class="warnbox">'+lines.map(l=>inl(l.replace(/^!\s?/,''))).join('<br>')+'</div>';
+    return '<p>' + lines.map(inl).join('<br>') + '</p>';
+  }).join('');
+}
+
+/* ---------- indeks over innholdet ---------- */
+const COURSES = {}, CHAPTERS = {};
+PACKAGES.forEach(p => p.courses.forEach(c => { c.pkg = p; COURSES[c.id] = c;
+  c.chapters.forEach((ch, i) => { ch.course = c; ch.idx = i; CHAPTERS[ch.id] = ch; }); }));
+const ALL_CH = Object.values(CHAPTERS);
+const minutes = c => Math.max(3, Math.round(c.chapters.reduce((s,ch) => s + ch.cards.length*0.8 + 2.5, 0)));
+
+/* ---------- tilstand ---------- */
+const S = { token:null, me:null, prog:{}, content:{}, modal:null, quiz:null, admin:null, adminFilter:'alle', adminQ:'', open:null, lb:null, editing:false };
+try { S.token = localStorage.getItem('va_token'); } catch(e) {}
+const app = document.getElementById('app');
+
+async function rpc(fn, args){
+  const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, { method:'POST',
+    headers:{ apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify(args||{}) });
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch(e) {}
+  if (!r.ok) {
+    const msg = (j && (j.message || j.hint)) || 'Noe gikk galt. Prøv igjen.';
+    if (/Ikke innlogget/.test(msg)) { logoutLocal(); }
+    throw new Error(msg);
+  }
+  return j;
+}
+function saveToken(t){ S.token = t; try { t ? localStorage.setItem('va_token', t) : localStorage.removeItem('va_token'); } catch(e) {} }
+function logoutLocal(){ saveToken(null); S.me = null; S.prog = {}; render(); }
+async function loadMe(){
+  const d = await rpc('va_me', { p_token:S.token });
+  S.me = d.user; S.prog = {}; (d.progress||[]).forEach(p => S.prog[p.chapter_id] = p);
+  S.content = {}; (d.content||[]).forEach(c => S.content[c.card_key] = c);
+}
+function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+
+/* ---------- fremdrift ---------- */
+const isAdmin = () => S.me && S.me.role === 'admin';
+const passed = id => !!(S.prog[id] && S.prog[id].passed);
+const unlocked = ch => isAdmin() || ch.idx === 0 || passed(ch.course.chapters[ch.idx-1].id);
+const courseDone = c => c.chapters.filter(ch => passed(ch.id)).length;
+const pkgChapters = p => p.courses.flatMap(c => c.chapters);
+const pkgDone = p => pkgChapters(p).filter(ch => passed(ch.id)).length;
+const totalPct = () => Math.round(100 * ALL_CH.filter(ch => passed(ch.id)).length / ALL_CH.length);
+const certified = () => ALL_CH.every(ch => passed(ch.id));
+function ring(pct, size=86){ const r = 40, c = 2*Math.PI*r;
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#e7eeec" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${pct>=PASS?'#3ccf9e':'#00524B'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}"/></svg><b>${pct} %</b></div>`; }
+const initials = n => esc(String(n||'').split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase());
+
+/* ---------- ruting ---------- */
+function route(){ const h = location.hash.slice(1) || 'trening'; const [v, ...rest] = h.split('-'); return { v, id: rest.join('-') }; }
+window.addEventListener('hashchange', () => { S.quiz = null; S.modal = null; render(); window.scrollTo(0,0); });
+const go = h => { if (location.hash === '#'+h) render(); else location.hash = h; };
+
+/* ---------- visninger ---------- */
+function render(){
+  if (!S.token) return renderLogin();
+  if (!S.me) { app.innerHTML = '<div style="padding:40px;text-align:center" class="muted">Laster …</div>';
+    loadMe().then(render).catch(e => { if (S.token) app.innerHTML = `<div class="empty">${esc(e.message)}<br><br><button class="btn" data-act="retry">Prøv igjen</button></div>`; });
+    return; }
+  const r = route();
+  let main = '', wide = false, profile = true;
+  if (r.v === 'pakke' && PACKAGES.find(p=>p.id===r.id)) main = viewPackage(PACKAGES.find(p=>p.id===r.id));
+  else if (r.v === 'kurs' && COURSES[r.id]) { main = viewCourse(COURSES[r.id]); wide = true; profile = false; }
+  else if (r.v === 'toppliste') main = viewLeaderboard();
+  else if (r.v === 'kursbevis') { main = viewCert(); profile = false; wide = true; }
+  else if (r.v === 'admin' && isAdmin()) { main = viewAdmin(); wide = true; profile = false; }
+  else main = viewHome();
+  const navItems = [['trening','Min trening','target'],['toppliste','Toppliste','trophy'],['kursbevis','Kursbevis','award']].concat(isAdmin() ? [['admin','Ledelse','shield']] : []);
+  const cur = ['pakke','kurs'].includes(r.v) ? 'trening' : r.v;
+  const nav = navItems.map(([h,l,i]) => `<a href="#${h}" class="${cur===h?'on':''}">${ico(i)}<span>${l}</span></a>`).join('');
+  app.innerHTML = `
+  <div class="mobtop">${logo('#fff')}<button data-act="logout">Logg ut</button></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">${logo()}<small>Villa-akademiet</small></div>
+      <nav class="nav">${nav}</nav>
+      <div class="who"><b>${esc(S.me.name)}</b><span class="muted">${isAdmin()?'Salgsledelse':'Selger'}</span><br><button class="btn ghost small" style="margin-top:10px" data-act="logout">${ico('logout')} Logg ut</button></div>
+    </aside>
+    <main class="main ${wide?'wide':''}"><div>${main}</div>${profile ? viewProfile() : ''}</main>
+  </div>
+  <nav class="bottomnav">${nav}</nav>
+  ${S.modal ? viewModal() : ''}`;
+  if (r.v === 'toppliste' && !S.lb) loadLb();
+  if (r.v === 'admin' && isAdmin() && !S.admin) loadAdmin();
+}
+
+function renderLogin(err=''){
+  const reg = S.loginTab === 'reg';
+  app.innerHTML = `
+  <div class="login">
+    <section class="hero">
+      ${logo('#fff')}
+      <div style="position:relative;z-index:1">
+        <h1>Villa-akademiet</h1>
+        <p>Opplæringen og sertifiseringen for alle selgere på Villa. Lær Nimbus, systemene, fiberen og Cube – kapittel for kapittel – og bli sertifisert Villa-selger.</p>
+      </div>
+      <svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="rgba(255,255,255,.06)"/>
+        <circle cx="200" cy="200" r="130" fill="rgba(255,255,255,.07)"/>
+        <g fill="none" stroke="#3ccf9e" stroke-width="10" stroke-linecap="round"><path d="M40 210c50-90 110-90 160 0s110 90 160 0"/></g>
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M40 160c50-60 110-60 160 0M200 260c50 60 110 60 160 0"/></g>
+        <circle cx="200" cy="210" r="22" fill="#fff"/><path d="m189 210 8 8 15-16" fill="none" stroke="#00524B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+    <section class="pane">
+      <form id="loginForm" novalidate>
+        <div class="tabs" role="tablist"><button type="button" class="${reg?'':'on'}" data-act="tab-login">Logg inn</button><button type="button" class="${reg?'on':''}" data-act="tab-reg">Ny bruker</button></div>
+        <label class="field"><span>Fullt navn</span><input id="f_name" autocomplete="username" placeholder="Fornavn Etternavn" required></label>
+        <label class="field"><span>Passord${reg?' (minst 6 tegn)':''}</span><input id="f_pw" type="password" autocomplete="${reg?'new-password':'current-password'}" required></label>
+        ${reg ? '<label class="field"><span>Kurskode fra salgssjefen</span><input id="f_code" autocapitalize="characters" autocomplete="off" required></label>' : ''}
+        <div class="err" id="f_err">${esc(err)}</div>
+        <button class="btn" style="width:100%;margin-top:6px" id="f_btn">${reg?'Opprett bruker og start':'Logg inn'}</button>
+        <p class="muted" style="font-size:14px;margin-top:16px">${reg?'Har du allerede bruker? Velg «Logg inn».':'Glemt passordet? Salgssjefen kan gi deg et nytt.'}</p>
+      </form>
+    </section>
+  </div>`;
+}
+
+function viewProfile(){
+  const pct = totalPct();
+  return `<aside class="card profile">
+    <div class="top">${ring(pct)}<div><div class="muted" style="font-size:13px;font-weight:700">Total fremdrift</div><b style="font-size:18px">${esc(S.me.name)}</b><div class="muted" style="font-size:13px">${certified()?'Sertifisert Villa-selger':ALL_CH.filter(ch=>passed(ch.id)).length+' av '+ALL_CH.length+' kapitler'}</div></div></div>
+    ${PACKAGES.map(p => { const d = pkgDone(p), t = pkgChapters(p).length, q = Math.round(100*d/t);
+      return `<div class="pkgline"><div><span>${esc(p.title)}</span><span>${q} %</span></div><div class="bar"><i style="width:${q}%"></i></div></div>`; }).join('')}
+  </aside>`;
+}
+
+function viewHome(){
+  const done = PACKAGES.filter(p => pkgDone(p) === pkgChapters(p).length).length;
+  return `<div class="pagehead"><span class="chip">Villa-sertifisering <i>${done}/${PACKAGES.length}</i></span></div>
+  <div class="list">${PACKAGES.map(p => { const d = pkgDone(p), t = pkgChapters(p).length;
+    return `<button class="card pkg" data-go="pakke-${p.id}"><div class="pic" style="background:${p.color}">${ico(p.icon)}</div>
+      <div class="body"><b>${esc(p.title)}</b><p>${esc(p.desc)}</p>
+      <div class="meta"><span>${p.courses.length} kurs · ${t} kapitler</span><span>${d===t?'Fullført ✓':Math.round(100*d/t)+' %'}</span></div><div class="bar"><i style="width:${100*d/t}%"></i></div></div></button>`; }).join('')}</div>
+  ${certified() ? `<div class="card" style="padding:20px;margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1"><b style="font-size:18px">Du er sertifisert Villa-selger!</b><div class="muted">Kursbeviset ditt er klart.</div></div><a class="btn" href="#kursbevis" style="text-decoration:none">Se kursbevis</a></div>` : ''}`;
+}
+
+function viewPackage(p){
+  return `<div class="pagehead"><button class="back" data-go="trening" aria-label="Tilbake">${ico('back')}</button><h1>${esc(p.title)}</h1></div>
+  <div class="list">${p.courses.map(c => { const d = courseDone(c), t = c.chapters.length;
+    return `<button class="row" data-modal="${c.id}"><span class="ic" style="background:${p.color}">${ico(c.icon)}</span>
+      <span class="tx"><b>${esc(c.title)}</b><small>${ico('clock').replace('<svg','<svg style="width:14px;height:14px"')} ${minutes(c)} min · ${t} kapitler${d&&d<t?` · ${d}/${t} bestått`:''}</small></span>
+      ${d===t?`<span class="ok">${ico('check')}</span>`:''}</button>`; }).join('')}</div>`;
+}
+
+function viewModal(){
+  const c = COURSES[S.modal]; if (!c) return '';
+  const d = courseDone(c);
+  return `<div class="modal" data-act="closemodal"><div class="box" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
+    <div class="head"><button class="x" data-act="closemodal" aria-label="Lukk">✕</button><div class="ic" style="background:${c.pkg.color}">${ico(c.icon)}</div><h3>${esc(c.title)}</h3><div class="muted" style="font-size:14px;font-weight:700;margin-top:4px">${minutes(c)} min · ${c.chapters.length} kapitler</div></div>
+    <div class="desc"><b>Beskrivelse</b><br>${esc(c.desc)}</div>
+    <div class="foot"><button class="btn" data-go="kurs-${c.id}">${d===0?'Start':d===c.chapters.length?'Se igjen':'Fortsett'}</button></div>
+  </div></div>`;
+}
+
+/* ---------- kurs: kort og quiz ---------- */
+function firstOpen(c){ const ch = c.chapters.find(ch => !passed(ch.id) && unlocked(ch)); return ch || c.chapters[0]; }
+function viewCourse(c){
+  if (!S.cur || S.cur.course !== c.id) S.cur = { course:c.id, ch:firstOpen(c).id, card:0 };
+  const ch = CHAPTERS[S.cur.ch];
+  const steps = c.chapters.map(x => { const lock = !unlocked(x), dn = passed(x.id), on = x.id === ch.id;
+    const p = S.prog[x.id];
+    return `<li class="${dn?'done':''} ${on?'cur':''}"><span class="dot">${dn?ico('check'):lock?ico('lock'):x.idx+1}</span>
+      <button ${lock?'disabled':''} data-ch="${x.id}">${esc(x.title)}<small>${dn?`Bestått · ${p.best_score} %`:lock?'Låst – bestå forrige kapittel':p?`Beste: ${p.best_score} %`:`${x.cards.length} kort + quiz`}</small></button></li>`; }).join('');
+  let stage;
+  if (S.quiz && S.quiz.ch === ch.id) stage = S.quiz.done ? viewResult(ch) : viewQuestion(ch);
+  else stage = viewCard(ch);
+  return `<div class="pagehead"><button class="back" data-go="pakke-${c.pkg.id}" aria-label="Tilbake">${ico('back')}</button><h1>${esc(c.title)}</h1></div>
+  <div class="course">
+    <aside class="card chap"><div class="hd"><div class="ic" style="background:${c.pkg.color}">${ico(c.icon)}</div><div><h2>${esc(c.title)}</h2><div class="muted" style="font-size:13px;font-weight:700">${courseDone(c)} av ${c.chapters.length} bestått</div></div></div><ol class="steps">${steps}</ol></aside>
+    <section class="card stage" id="stage">${stage}</section>
+  </div>`;
+}
+
+function cardData(ch, i){ const base = ch.cards[i], o = S.content[ch.id+':'+i];
+  return { t: (o && o.title) || base.t, b: (o && o.body) || base.b, todo: !!base.todo && !o, edited: !!o, base }; }
+
+function viewCard(ch){
+  const n = ch.cards.length, i = Math.min(S.cur.card, n-1), cd = cardData(ch, i);
+  const last = i === n-1, c = ch.course;
+  if (S.editing) return `<div class="art" style="background:${c.pkg.color};min-height:110px"><span class="num">Rediger kort ${i+1} av ${n}</span></div>
+    <div class="txt"><label class="field"><span>Tittel</span><input id="e_t" value="${esc(cd.t)}"></label>
+    <label class="field"><span>Tekst</span><textarea id="e_b" rows="12">${esc(cd.b)}</textarea></label>
+    <p class="muted" style="font-size:13px">Format: tom linje = nytt avsnitt · «- » = punkt · **fet** · «> » = tips · «! » = viktig</p></div>
+    <div class="ctl"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="savecard">Lagre</button><button class="btn ghost" data-act="canceledit">Avbryt</button></div>
+    ${cd.edited?'<button class="btn ghost small" data-act="resetcard">Tilbakestill til original</button>':''}</div>`;
+  const blobs = `<span class="blob" style="width:260px;height:260px;right:-60px;top:-90px"></span><span class="blob" style="width:160px;height:160px;left:-40px;bottom:-70px"></span>`;
+  return `<div class="art" style="background:${c.pkg.color}">${blobs}<span class="num">${esc(ch.title)} · ${i+1}/${n}</span>${ico(c.icon,'big')}</div>
+    <div class="txt">${isAdmin() && cd.todo ? '<div class="todo">Utkast: dette kortet bør fylles inn eller bekreftes av salgsledelsen før selgerne starter. Trykk «Rediger kort».</div>' : ''}<h2>${esc(cd.t)}</h2>${md(cd.b)}</div>
+    <div class="ctl"><button class="btn ghost" data-act="prev" ${i===0?'disabled':''}>${ico('back').replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')} Forrige</button>
+      <div class="dots">${ch.cards.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}<i style="background:${last?'var(--mint)':'var(--line)'}"></i></div>
+      <button class="btn" data-act="${last?'startquiz':'next'}">${last?'Ta quizen':'Neste'} ${ico('next').replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')}</button></div>
+    ${isAdmin() ? `<div class="editbar"><button class="btn ghost small" data-act="editcard">${ico('edit').replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Rediger kort${cd.edited?' (endret)':''}</button></div>` : ''}`;
+}
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(ch){
+  const qs = shuffle(ch.quiz).map(([q, opts, a, e]) => { const order = shuffle(opts.map((o,k)=>k)); return { q, opts: order.map(k=>opts[k]), a: order.indexOf(a), e }; });
+  S.quiz = { ch: ch.id, qs, i:0, picked:null, right:0, done:false, saving:false, res:null };
+}
+function viewQuestion(ch){
+  const Q = S.quiz, q = Q.qs[Q.i], ans = Q.picked !== null;
+  return `<div class="art" style="background:${ch.course.pkg.color};min-height:64px"><span class="num">Quiz · ${esc(ch.title)}</span></div>
+  <div class="quiz"><div class="qn">Spørsmål ${Q.i+1} av ${Q.qs.length}</div><h2>${esc(q.q)}</h2>
+    <div class="opts">${q.opts.map((o,k) => { let cls=''; if (ans){ if (k===q.a) cls='right'; else if (k===Q.picked) cls='wrong'; }
+      return `<button class="opt ${cls}" data-pick="${k}" ${ans?'disabled':''}><span class="l">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
+    ${ans ? `<div class="explain ${Q.picked===q.a?'ok':'no'}"><b>${Q.picked===q.a?'Riktig!':'Ikke helt.'}</b> ${esc(q.e)}</div>
+      <div style="margin-top:16px;text-align:right"><button class="btn" data-act="nextq">${Q.i===Q.qs.length-1?'Se resultatet':'Neste spørsmål'}</button></div>` : ''}
+  </div>`;
+}
+function viewResult(ch){
+  const Q = S.quiz, pct = Math.round(100*Q.right/Q.qs.length), ok = pct >= PASS, c = ch.course;
+  const nextCh = c.chapters[ch.idx+1];
+  return `<div class="result">${ring(pct,150)}
+    <h2>${ok?'Bestått!':'Ikke bestått ennå'}</h2>
+    <p>${Q.right} av ${Q.qs.length} riktige. ${ok ? (nextCh ? 'Neste kapittel er låst opp.' : 'Du har fullført hele kurset. Sterkt jobbet!') : `Du trenger minst ${PASS} %. Les kortene en gang til og prøv igjen – du klarer det.`}</p>
+    ${Q.saving ? '<p class="muted">Lagrer resultatet …</p>' : Q.err ? `<p class="err">${esc(Q.err)}</p><div class="acts"><button class="btn" data-act="resave">Prøv å lagre igjen</button></div>` : `
+    <div class="acts">${ok ? (nextCh ? `<button class="btn" data-ch="${nextCh.id}">Neste kapittel</button>` : `<button class="btn" data-go="pakke-${c.pkg.id}">Tilbake til ${esc(c.pkg.title)}</button>`) : `<button class="btn" data-act="startquiz">Prøv igjen</button>`}
+      <button class="btn ghost" data-act="rereadch">Les kortene igjen</button></div>`}
+  </div>`;
+}
+async function saveResult(){
+  const Q = S.quiz, ch = CHAPTERS[Q.ch], pct = Math.round(100*Q.right/Q.qs.length);
+  Q.saving = true; Q.err = null; render();
+  try {
+    const r = await rpc('va_submit', { p_token:S.token, p_course:ch.course.id, p_chapter:ch.id, p_score:pct });
+    const old = S.prog[ch.id] || {};
+    S.prog[ch.id] = { ...old, chapter_id:ch.id, course_id:ch.course.id, passed:r.passed, best_score:r.best_score, attempts:r.attempts, passed_at: old.passed_at || (r.passed ? new Date().toISOString() : null) };
+    S.lb = null; S.admin = null;
+  } catch(e) { Q.err = e.message; }
+  Q.saving = false; render();
+}
+
+/* ---------- toppliste ---------- */
+async function loadLb(){ try { S.lb = await rpc('va_leaderboard', { p_token:S.token }) || []; } catch(e){ S.lb = { err:e.message }; } if (route().v==='toppliste') render(); }
+function viewLeaderboard(){
+  const head = `<div class="pagehead"><h1>Toppliste</h1></div><p class="muted" style="margin-top:-8px">Poeng = summen av beste quizresultat på kapitlene du har bestått.</p>`;
+  if (!S.lb) return head + '<div class="card empty">Henter topplista …</div>';
+  if (S.lb.err) return head + `<div class="card empty">${esc(S.lb.err)}</div>`;
+  if (!S.lb.length) return head + '<div class="card empty">Ingen selgere har startet ennå. Bli den første!</div>';
+  return head + `<div class="card lb">${S.lb.map((r,i) => `<div class="r ${r.name===S.me.name?'me':''}"><span class="pos">${i+1}</span><span class="nm">${esc(r.name)}<br><small class="muted">${r.chapters} av ${ALL_CH.length} kapitler</small></span><span class="pt">${r.points} p</span></div>`).join('')}</div>`;
+}
+
+/* ---------- kursbevis ---------- */
+function viewCert(){
+  const dates = ALL_CH.map(ch => S.prog[ch.id] && S.prog[ch.id].passed_at).filter(Boolean).sort();
+  const when = dates.length ? new Date(dates[dates.length-1]).toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'}) : '';
+  const badges = PACKAGES.map(p => { const d = pkgDone(p), t = pkgChapters(p).length, ok = d===t;
+    return `<div class="badge ${ok?'':'off'}"><div class="ic" style="background:${ok?p.color:'#c9d2cf'}">${ico(ok?'check':p.icon)}</div><b>${esc(p.title)}</b><small>${ok?'Bestått':d+' av '+t+' kapitler'}</small></div>`; }).join('');
+  if (!certified()) return `<div class="pagehead"><h1>Kursbevis</h1></div>
+    <div class="card" style="padding:24px"><b style="font-size:18px">Fullfør alle pakkene for å bli sertifisert</b><p class="muted">Du har bestått ${ALL_CH.filter(ch=>passed(ch.id)).length} av ${ALL_CH.length} kapitler. Hver pakke gir et merke, og når alle fire er på plass, får du kursbeviset.</p><div class="badges">${badges}</div></div>`;
+  return `<div class="pagehead noprint"><h1>Kursbevis</h1><button class="btn ghost small" data-act="print" style="margin-left:auto">Skriv ut / lagre som PDF</button></div>
+  <div class="cert">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#00524B"/><circle cx="60" cy="60" r="46" fill="none" stroke="#3ccf9e" stroke-width="4" stroke-dasharray="4 6"/><path d="m40 61 13 13 27-29" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    ${logo('#00524B')}
+    <h2>Sertifisert Villa-selger</h2>
+    <div class="muted" style="font-weight:600">Dette bekrefter at</div>
+    <div class="name">${esc(S.me.name)}</div>
+    <div class="muted" style="font-weight:600">har fullført og bestått Villa-akademiet hos Nimbus${when?` · ${esc(when)}`:''}</div>
+    <div class="badges">${badges}</div>
+  </div>`;
+}
+
+/* ---------- ledelse ---------- */
+async function loadAdmin(){ try { S.admin = await rpc('va_admin_overview', { p_token:S.token }); } catch(e){ S.admin = { err:e.message }; } if (route().v==='admin') render(); }
+function userStats(u){ const pm = {}; (u.progress||[]).forEach(p => pm[p.chapter_id] = p);
+  const per = PACKAGES.map(p => { const chs = pkgChapters(p); return Math.round(100 * chs.filter(ch => pm[ch.id] && pm[ch.id].passed).length / chs.length); });
+  const done = ALL_CH.filter(ch => pm[ch.id] && pm[ch.id].passed).length;
+  const status = !u.active ? 'off' : done === ALL_CH.length ? 'ok' : (u.progress||[]).length ? 'go' : 'no';
+  const certAt = status==='ok' ? ALL_CH.map(ch=>pm[ch.id].passed_at).filter(Boolean).sort().pop() : null;
+  return { pm, per, done, status, certAt }; }
+const fmtD = d => d ? new Date(d).toLocaleDateString('nb-NO',{day:'2-digit',month:'2-digit',year:'2-digit'}) : '–';
+function viewAdmin(){
+  const head = `<div class="pagehead"><h1>Ledelse – sertifisering</h1></div>`;
+  if (!S.admin) return head + '<div class="card empty">Henter oversikten …</div>';
+  if (S.admin.err) return head + `<div class="card empty">${esc(S.admin.err)}</div>`;
+  const sellers = S.admin.users.filter(u => u.role === 'selger').map(u => ({ ...u, st: userStats(u) }));
+  const n = k => sellers.filter(u => u.st.status === k).length;
+  const todoLeft = ALL_CH.reduce((s,ch) => s + ch.cards.filter((cd,i) => cd.todo && !S.content[ch.id+':'+i]).length, 0);
+  const q = S.adminQ.toLowerCase();
+  const rows = sellers.filter(u => (S.adminFilter==='alle' || u.st.status===S.adminFilter) && (!q || u.name.toLowerCase().includes(q)))
+    .sort((a,b) => b.st.done - a.st.done || a.name.localeCompare(b.name,'nb'));
+  const lbl = { ok:'Sertifisert', go:'Under arbeid', no:'Ikke startet', off:'Deaktivert' };
+  const table = rows.length ? `<div class="scroll"><table class="t"><thead><tr><th>Selger</th>${PACKAGES.map(p=>`<th class="hide-s">${esc(p.title.replace('Introduksjon til ',''))}</th>`).join('')}<th>Totalt</th><th>Status</th><th class="hide-s">Sist aktiv</th></tr></thead><tbody>
+    ${rows.map(u => `<tr class="u" data-user="${esc(u.id)}"><td><b>${esc(u.name)}</b></td>${u.st.per.map(v=>`<td class="hide-s"><div class="pct"><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div></td>`).join('')}
+      <td><b>${u.st.done}/${ALL_CH.length}</b></td><td><span class="pill ${u.st.status}">${lbl[u.st.status]}${u.st.certAt?' '+fmtD(u.st.certAt):''}</span></td><td class="hide-s">${fmtD(u.last_seen)}</td></tr>
+      ${S.open===u.id ? `<tr><td colspan="${PACKAGES.length+4}" class="detail">${viewUserDetail(u)}</td></tr>` : ''}`).join('')}
+    </tbody></table></div>` : '<div class="empty">Ingen selgere her ennå.</div>';
+  return head + `<div class="admin">
+    <div class="kpis"><div class="card kpi"><b>${sellers.length}</b><span>Registrerte selgere</span></div><div class="card kpi"><b>${n('ok')}</b><span>Sertifisert</span></div><div class="card kpi"><b>${n('go')}</b><span>Under arbeid</span></div><div class="card kpi"><b>${n('no')}</b><span>Ikke startet</span></div></div>
+    <div class="card" style="padding:16px 18px;margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px"><b>Kurskode for nye selgere</b><div class="muted" style="font-size:14px">Gi selgerne lenken og denne koden. De velger «Ny bruker» og registrerer seg med fullt navn.</div></div>
+      <span class="code">${esc(S.admin.join_code)}</span><button class="btn ghost small" data-act="copycode">Kopier</button><button class="btn ghost small" data-act="newcode">Ny kode</button>
+    </div>
+    ${todoLeft ? `<div class="todo" style="margin-bottom:16px">${todoLeft} kort er merket som utkast og bør fylles inn eller bekreftes før selgerne starter. Åpne kursene under «Min trening» og trykk «Rediger kort» der du ser den gule merkingen.</div>` : ''}
+    <div class="tools"><input placeholder="Søk etter selger" value="${esc(S.adminQ)}" id="a_q"><div class="seg">${[['alle','Alle'],['ok','Sertifisert'],['go','Under arbeid'],['no','Ikke startet'],['off','Deaktivert']].map(([k,l])=>`<button class="${S.adminFilter===k?'on':''}" data-filter="${k}">${l}</button>`).join('')}</div><button class="btn ghost small" data-act="reloadadmin">Oppdater</button></div>
+    <div class="card" style="padding:6px">${table}</div>
+  </div>`;
+}
+function viewUserDetail(u){
+  return `<div class="grid">${ALL_CH.map(ch => { const p = u.st.pm[ch.id];
+    return `<div><span>${esc(ch.course.title)} · ${esc(ch.title)}</span><b style="white-space:nowrap">${p ? (p.passed?'✓ ':'✗ ')+p.best_score+' % ('+p.attempts+' forsøk)' : '–'}</b></div>`; }).join('')}</div>
+    <div class="acts"><span class="muted" style="font-size:13px">Registrert ${fmtD(u.created_at)}</span>
+      <input type="text" id="pw_${esc(u.id)}" placeholder="Nytt passord (min. 6 tegn)" autocomplete="off"><button class="btn small" data-reset="${esc(u.id)}">Sett nytt passord</button>
+      <button class="btn ghost small" data-active="${esc(u.id)}" data-val="${u.active?'0':'1'}">${u.active?'Deaktiver':'Aktiver igjen'}</button></div>`;
+}
+
+/* ---------- hendelser ---------- */
+function toStage(){ if (innerWidth <= 900) document.getElementById('stage')?.scrollIntoView({block:'start'}); }
+app.addEventListener('submit', async e => {
+  if (e.target.id !== 'loginForm') return;
+  e.preventDefault();
+  const reg = S.loginTab === 'reg', btn = document.getElementById('f_btn'), errEl = document.getElementById('f_err');
+  const name = document.getElementById('f_name').value, pw = document.getElementById('f_pw').value, code = reg ? document.getElementById('f_code').value : '';
+  btn.disabled = true; errEl.textContent = '';
+  try {
+    const r = reg ? await rpc('va_register', { p_name:name, p_password:pw, p_code:code }) : await rpc('va_login', { p_name:name, p_password:pw });
+    saveToken(r.token); S.me = null; location.hash = 'trening'; render();
+  } catch(err) { errEl.textContent = err.message; btn.disabled = false; }
+});
+app.addEventListener('input', e => { if (e.target.id === 'a_q') { S.adminQ = e.target.value; const pos = e.target.selectionStart; render(); const el = document.getElementById('a_q'); if (el) { el.focus(); el.setSelectionRange(pos,pos); } } });
+app.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act],[data-go],[data-modal],[data-ch],[data-pick],[data-filter],[data-user],[data-reset],[data-active]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.go) { S.modal = null; if (d.go.startsWith('kurs-')) S.cur = null; go(d.go); return; }
+  if (d.modal) { S.modal = d.modal; render(); return; }
+  if (d.ch) { S.cur.ch = d.ch; S.cur.card = 0; S.quiz = null; S.editing = false; render(); document.getElementById('stage')?.scrollIntoView({block:'start',behavior:'smooth'}); return; }
+  if (d.pick !== undefined) { const Q = S.quiz; if (Q.picked !== null) return; Q.picked = +d.pick; if (Q.picked === Q.qs[Q.i].a) Q.right++; render(); return; }
+  if (d.filter) { S.adminFilter = d.filter; S.open = null; render(); return; }
+  if (d.reset) { const inp = document.getElementById('pw_'+d.reset); try { await rpc('va_admin_reset_password', { p_token:S.token, p_user:d.reset, p_password:inp.value }); inp.value=''; toast('Nytt passord er satt. Gi det til selgeren.'); } catch(err){ toast(err.message); } return; }
+  if (d.active) { try { await rpc('va_admin_set_active', { p_token:S.token, p_user:d.active, p_active:d.val==='1' }); S.admin = null; render(); } catch(err){ toast(err.message); } return; }
+  if (d.user) { if (e.target.closest('.detail')) return; S.open = S.open === d.user ? null : d.user; render(); return; }
+  const ch = S.cur && CHAPTERS[S.cur.ch];
+  switch (d.act) {
+    case 'tab-login': S.loginTab = 'login'; renderLogin(); break;
+    case 'tab-reg': S.loginTab = 'reg'; renderLogin(); break;
+    case 'logout': try { await rpc('va_logout', { p_token:S.token }); } catch(err){} S.admin = S.lb = null; logoutLocal(); break;
+    case 'retry': S.me = null; render(); break;
+    case 'closemodal': if (e.target === t) { S.modal = null; render(); } break;
+    case 'prev': S.cur.card = Math.max(0, S.cur.card-1); render(); toStage(); break;
+    case 'next': S.cur.card++; render(); toStage(); break;
+    case 'startquiz': startQuiz(ch); render(); toStage(); break;
+    case 'nextq': { const Q = S.quiz; if (Q.i < Q.qs.length-1) { Q.i++; Q.picked = null; render(); } else { Q.done = true; saveResult(); } break; }
+    case 'resave': saveResult(); break;
+    case 'rereadch': S.quiz = null; S.cur.card = 0; render(); break;
+    case 'editcard': S.editing = true; render(); break;
+    case 'canceledit': S.editing = false; render(); break;
+    case 'savecard': case 'resetcard': {
+      const key = ch.id+':'+S.cur.card, reset = d.act === 'resetcard';
+      const title = reset ? null : document.getElementById('e_t').value.trim(), body = reset ? null : document.getElementById('e_b').value.trim();
+      try { await rpc('va_admin_save_card', { p_token:S.token, p_key:key, p_title:title, p_body:body });
+        if (reset) delete S.content[key]; else S.content[key] = { card_key:key, title, body };
+        S.editing = false; toast(reset ? 'Kortet er tilbakestilt' : 'Kortet er lagret for alle'); render(); } catch(err){ toast(err.message); }
+      break; }
+    case 'copycode': try { await navigator.clipboard.writeText(S.admin.join_code); toast('Koden er kopiert'); } catch(err){ toast('Kunne ikke kopiere'); } break;
+    case 'newcode': try { const c = await rpc('va_admin_new_join_code', { p_token:S.token }); S.admin.join_code = c; toast('Ny kode laget. Den gamle virker ikke lenger.'); render(); } catch(err){ toast(err.message); } break;
+    case 'reloadadmin': S.admin = null; render(); break;
+    case 'print': window.print(); break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.modal) { S.modal = null; render(); }
+  if (route().v !== 'kurs' || S.quiz || S.editing || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  const ch = S.cur && CHAPTERS[S.cur.ch]; if (!ch) return;
+  if (e.key === 'ArrowRight' && S.cur.card < ch.cards.length-1) { S.cur.card++; render(); }
+  if (e.key === 'ArrowLeft' && S.cur.card > 0) { S.cur.card--; render(); }
+});
+render();
+const _r = render;
+}
+</script>
+</body>
+</html>
