@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Viken Fiber salgsguide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig og trygg – selgeren viser naboen hva fiber gir, uten mas
+   IDEA: et produktark fra Viken Fiber i iPad-form – store priser, tydelige kampanjer
+   PICTURE: pakkekortene og tilbudsoppsummeringen
+   COLOUR and TYPE: vikenfiber.no – rød #EE4238, mørk #2C2C2C, lys grå #ECECEC; GT Walsheim-erstatning DM Sans + Roboto
+   LAYOUT: mørkt sidepanel på liggende iPad, fanelinje nederst på stående */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#2c2c2c,#f2f2f2);--mute:light-dark(#5e5e5e,#a8a8a8);--card:light-dark(#ececec,#232323);--line:light-dark(#d9d9d9,#353535);--side:#2c2c2c;--acc:#ee4238;--hi:light-dark(#c8261d,#ff6a5f);--acc2:light-dark(#fdecea,#3a1a18);--ok:light-dark(#2c622c,#7fd07f);--no:light-dark(#c8261d,#ff6a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,Arial,sans-serif;overflow-x:clip}
+.H{font-family:GT-Walsheim,'DM Sans',Arial,sans-serif}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--side);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 16px 24px calc(16px + env(safe-area-inset-left));position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font:700 22px/1.1 GT-Walsheim,'DM Sans',sans-serif;padding:0 12px 20px}.brand b{color:var(--acc)}.brand small{display:block;font:400 13px Roboto,sans-serif;color:rgba(255,255,255,.75);margin-top:4px}
+.tab{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:12px;color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;font-size:17px}
+.tab svg{width:22px;height:22px;flex:none}.tab[aria-current=page]{background:var(--acc);color:#fff}
+.side .foot{margin-top:auto;font-size:13px;color:rgba(255,255,255,.7);padding:0 12px}
+main{padding:calc(28px + env(safe-area-inset-top)) max(4vw,18px) 120px;max-width:1180px;width:100%}
+h1{font:700 clamp(30px,4vw,44px)/1.05 GT-Walsheim,'DM Sans',sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 22px/1.2 GT-Walsheim,'DM Sans',sans-serif;margin:36px 0 14px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--ink);font:500 16px Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--side);color:#fff}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.plan{border:2px solid transparent;background:var(--card);border-radius:18px;padding:22px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.plan:active{transform:scale(.98)}.plan[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.plan .gb{font:700 26px/1.1 GT-Walsheim,'DM Sans',sans-serif}.tag{align-self:flex-start;background:var(--acc);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.price{font:700 44px/1 GT-Walsheim,'DM Sans',sans-serif;white-space:nowrap;margin-top:10px}.price small{font:400 16px Roboto,sans-serif;color:var(--mute)}
+.was{color:var(--mute);text-decoration:line-through;font-size:15px;white-space:nowrap}
+.sub{color:var(--mute);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pill{font-size:13px;font-weight:500;border:1.5px solid var(--line);padding:2px 9px;border-radius:99px;white-space:nowrap}.pill.r{border-color:var(--hi);color:var(--hi)}
+.panel{background:var(--card);border-radius:20px;padding:22px;margin-top:18px}
+.big{font:700 clamp(48px,7vw,76px)/1 GT-Walsheim,'DM Sans',sans-serif;white-space:nowrap}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 22px}
+ul.chk li{padding-left:28px;position:relative}ul.chk li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:9px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{background:var(--card);border:0;border-radius:18px;padding:20px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:140px;display:flex;flex-direction:column;gap:6px}
+.tile .v{font:700 30px/1.05 GT-Walsheim,'DM Sans',sans-serif;color:var(--hi)}.tile .n{font-weight:700;font-size:18px}
+table{width:100%;border-collapse:collapse}td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{background:var(--acc2);border-radius:14px;padding:14px 18px;margin-top:14px}
+.say{border-left:4px solid var(--acc);padding:6px 0 6px 16px;margin:10px 0;font-size:17px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}.sheet.open{display:flex}
+.sheet .box{background:var(--bg);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 26px calc(30px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+.sheet .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.view{display:none}.view.on{display:block}
+.kunde .s{display:none!important}body:not(.kunde) .k{display:none!important}
+.mode{margin-top:10px;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:none;color:#fff;font:500 15px Roboto,sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;overflow:hidden}
+.mode i{position:absolute;inset:0;background:rgba(238,66,56,.45);transform:scaleX(0);transform-origin:left}.mode.hold i{transform:scaleX(1);transition:transform .8s linear}.mode span{position:relative}
+.ctl{background:var(--acc2);border:1.5px dashed var(--hi);border-radius:16px;padding:14px 16px;margin-bottom:20px}.ctl .lab{font-size:14px;font-weight:700;color:var(--hi);margin-bottom:8px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--side);color:#fff;font:500 16px Roboto,sans-serif;cursor:pointer}.btn.alt{background:var(--acc);color:#fff}.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+select,input{font:16px Roboto,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.addons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.addon{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px}.addon span{flex:1}.addon b{min-width:1.5ch;text-align:center}
+.addon button{width:40px;height:40px;border-radius:50%;border:0;background:var(--side);color:#fff;font:700 20px Roboto;cursor:pointer}
+.offer-box{background:var(--side);color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);margin-top:18px}.offer-box .big{color:#fff}
+.offer-box ul.rows{list-style:none;margin:16px 0;padding:0}.offer-box ul.rows li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15)}.offer-box li b{white-space:nowrap}
+.offer-box .sv{background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;font-size:18px;margin-top:14px}.offer-box .mut{color:rgba(255,255,255,.75);font-size:15px}
+.offer-box ul.chk li::before{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Roboto;cursor:pointer}.chips button[aria-pressed=true]{background:var(--side);color:#fff;border-color:var(--side)}
+.bc{background:var(--card);border-radius:22px;padding:clamp(18px,2.5vw,28px)}.bc h2{margin:0 0 4px;font-size:30px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}.cols h3{margin:0 0 8px;font-size:17px}
+.warn{background:#fff1c2;color:#3d2d00;border-radius:14px;padding:14px 18px;margin-top:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.sv-i{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.sv-i b{font:700 17px/1.2 GT-Walsheim,'DM Sans',sans-serif}.sv-i span{font-size:14px;color:var(--mute)}.sv-i[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}.sv-i[aria-pressed=true] span{color:var(--hi);font-weight:700}
+.meter{position:sticky;top:0;z-index:5;background:var(--side);color:#fff;border-radius:18px;padding:16px 20px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.meter .num{font:700 34px/1 GT-Walsheim,'DM Sans',sans-serif;white-space:nowrap}.bar{flex:1;min-width:180px;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:99px}
+.bar .t60{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.meter .fit{font-weight:700}.chan{columns:3 200px;column-gap:24px;font-size:15px}.chan div{break-inside:avoid;padding:3px 0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+details.v{background:var(--card);border-radius:16px;margin-bottom:10px;overflow:hidden}details.v summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;font:700 19px GT-Walsheim,'DM Sans',sans-serif}
+details.v summary::-webkit-details-marker{display:none}details.v summary::after{content:"+";font-size:26px;color:var(--hi)}details.v[open] summary::after{content:"–"}details.v .in{padding:0 20px 18px}details.v ul{margin:0;padding-left:20px}details.v li{margin:6px 0}details.v.hl{background:var(--acc2)}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.sg{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sg .code{align-self:flex-start;background:var(--side);color:#fff;font:700 15px GT-Walsheim,'DM Sans',sans-serif;padding:4px 12px;border-radius:99px}.sg h3{margin:0;font:700 22px/1.15 GT-Walsheim,'DM Sans',sans-serif}
+.sg h4{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--hi)}.sg ul{margin:0;padding-left:18px}.sg li{margin:4px 0}.sg .say{margin:4px 0 0;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.step{background:var(--card);border-radius:16px;padding:16px}.step b{display:block;font:700 28px GT-Walsheim,'DM Sans',sans-serif;color:var(--hi)}
+@media(max-width:900px){.seg3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stamp{font-size:13px;color:var(--mute);margin-top:40px}
+@media all{.app{grid-template-columns:minmax(0,1fr)}main{margin:0 auto}nav.side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10;gap:2px}
+.brand,.side .foot>span{display:none}.side .foot{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;padding:0;margin:0}.mode{margin:0;background:var(--side);min-height:44px;font-size:13px}
+.tab{flex-direction:column;gap:2px;font-size:12px;min-height:56px;padding:6px 6px;flex:1;justify-content:center}}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.price{font-size:36px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.sheet .box{animation:none}.plan{transition:none}.mode.hold i{transition:none}}
+</style>
+</head>
+<body class="kunde">
+<div class="app">
+<nav class="side" aria-label="Hovedmeny">
+  <div class="brand">Viken <b>Fiber</b><small class="s">Salgsguide · Nimbus Direct</small><small class="k">Nimbus Direct selger for Viken Fiber</small></div>
+  <a class="tab" href="#pakker" data-v="pakker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Pakker</a>
+  <a class="tab" href="#tv" data-v="tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>TV-innhold</a>
+  <a class="tab" href="#tilbud" data-v="tilbud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg>Tilbud</a>
+  <a class="tab" href="#fordeler" data-v="fordeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 7 7s5 1 5 1 4 2 5-1-3-3-5 1"/></svg>Fordeler</a>
+  <a class="tab" href="#tillegg" data-v="tillegg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Tillegg</a>
+  <a class="tab" href="#vilkar" data-v="vilkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Vilkår</a>
+  <a class="tab s" href="#konk" data-v="konk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Konkurrenter</a>
+  <a class="tab s" href="#segment" data-v="segment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M16 17v3M8 17v3"/></svg>Segmenter</a>
+  <div class="foot"><span class="s">Priser: vikenfiber.no og kampanje per 1.12.2026.</span><span class="k">Priser per desember 2026, med forbehold om endringer.</span>
+  <button class="mode" id="mode"><i></i><span id="modetxt">Kundevisning</span></button></div>
+</nav>
+
+<main>
+<section class="view" id="v-pakker">
+  <h1>Fiber fra Viken Fiber</h1>
+  <p class="lead">Like rask opp som ned, med TV og strømming fra Altibox. Nå med fri etablering. Trykk på en pakke for å se hva som er med.</p>
+  <div class="row"><div class="seg" id="kind" role="group" aria-label="Type">
+    <button aria-pressed="true" data-k="tv">TV + internett</button><button aria-pressed="false" data-k="bb">Kun bredbånd</button></div></div>
+  <div class="grid" id="cards"></div>
+  <div class="note"><b>Fri etablering nå.</b> Etableringen koster vanligvis ulikt fra område til område – i denne kampanjen betaler du ingenting for å komme i gang. Kampanjeprisene gjelder i 12 måneder med 12 måneders binding.</div>
+  <div class="note"><b>Bundet hos dagens leverandør?</b> Du kan utsette oppstarten i inntil 12 måneder fra bestilling – bestill nå, så sikrer du deg kampanjen og starter når det passer deg.</div>
+  <div class="note">Etter 12 måneder gjelder veiledende pris fra vikenfiber.no: Standard 1 389,–, Extra 2 009,– og Kun bredbånd fra 899,–. Opplevd hastighet kan ligge under oppgitt linjehastighet.</div>
+</section>
+
+<section class="view" id="v-tv">
+  <h1>Velg innholdet selv</h1>
+  <p class="lead">Med Altibox TV får du faste kanaler pluss poeng du bruker på strømmetjenester, sport og kanaler. Standard har 60 poeng, Extra har 110. Bytt så ofte du vil – på TV-en, i appen eller på Mine sider.</p>
+  <div class="meter" aria-live="polite"><div><div style="font-size:14px;opacity:.8">Valgt innhold</div><div class="num" id="pnum">0 poeng</div></div><div class="bar"><i id="pbar"></i><span class="t60" style="left:54.5%"></span></div><div><div class="fit" id="pfit"></div><div class="s" id="pdirect" style="font-size:14px;opacity:.85"></div></div><button class="btn ghost" id="preset" style="color:#fff;border-color:rgba(255,255,255,.35)">Nullstill</button></div>
+  <h2 style="margin-top:0">Strømmetjenester</h2><div class="svc" id="sv-st"></div>
+  <p class="sub">Netflix er inkludert i Altibox Extra uten å bruke poeng. Netflix krever dekoder Modell A eller Strømmebox og er låst i 30 dager etter første innvalg. SkyShowtime velges for minst 30 dager.</p>
+  <h2>Sport</h2><div class="svc" id="sv-sp"></div>
+  <p class="sub">Max Sport krever HBO Max Basis, Standard eller Premium.</p>
+  <h2>Kanaler med strømmearkiv</h2><div class="svc" id="sv-ka"></div>
+  <h2>Enkeltkanaler</h2><div class="svc" id="sv-li"></div>
+  <h2>Alltid med – uten poeng</h2>
+  <div class="panel" style="margin-top:0"><div class="chan" id="always"></div></div>
+  <h2>Kan kjøpes i tillegg</h2>
+  <div class="panel" style="margin-top:0"><table><tbody id="buy"></tbody></table></div>
+  <h2>Samle strømmingen hos Altibox</h2>
+  <ul class="chk"><li>Én faktura for TV og alle strømmetjenester</li><li>Bytt tjenester så ofte du vil – unntatt Netflix (30 dager første gang) og SkyShowtime (30 dager hver gang)</li><li>Noen tjenester får du bare hos Altibox: Nordisk Film+, Filmfavoritter, BBC Nordic+, Love Nature og Altibox X</li><li>Én leverandør å ringe hvis noe ikke virker</li></ul>
+  <div class="panel s"><b>Selger – hva koster det kjøpt direkte?</b> (Altibox Akademiet, priser per 1.1.2025 – kan ha endret seg)
+    <table style="margin-top:8px"><thead><tr><th>Tjeneste</th><th class="n">Direkte</th><th class="n">Hos Altibox</th></tr></thead><tbody>
+    <tr><td>Netflix</td><td class="n">129,–</td><td class="n">60 poeng</td></tr><tr><td>Viaplay film og serier</td><td class="n">159,–</td><td class="n">50 poeng</td></tr><tr><td>TV 2 Play Basis</td><td class="n">109,–</td><td class="n">10 poeng</td></tr><tr><td>HBO Max Basis (med reklame)</td><td class="n">89,–</td><td class="n">20 poeng</td></tr><tr><td>SkyShowtime</td><td class="n">59,–</td><td class="n">30 poeng</td></tr><tr><td>Amazon Prime Video</td><td class="n">79,–</td><td class="n">kjøpes for 79,–</td></tr><tr><td><b>Alle tjenestene samlet</b></td><td class="n"><b>624,–</b></td><td class="n">203 poeng + Prime</td></tr></tbody></table>
+    <p class="sub" style="margin-bottom:0">Kursets regnestykke: Standard (60 poeng) + 150 ekstrapoeng (269,–) gir alt – kunden sparer ca. 276,–/mnd mot å kjøpe direkte. Ekstrapoeng: 10 = 25,– · 25 = 59,– · 50 = 99,– · 75 = 139,– · 100 = 179,– · 150 = 269,– · 200 = 349,–</p></div>
+  <h2>Strømmeboxen</h2>
+  <div class="seg3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="sg"><h3>Alt på ett sted</h3><ul><li>Strømmebox eller Modell A samler alt innhold og alle funksjoner – i topp kvalitet</li><li>Alltid oppdatert med strømmetjenestene</li><li>Kreves for Netflix</li><li>Én fjernkontroll kan styre både boksen og TV-en</li></ul></div>
+    <div class="sg"><h3>Ta den med deg</h3><ul><li>Bruk den på hytta, i leid hus, i campingvognen – eller på hotell i EU</li><li>Koble til wifi der du er, og knytt den til kontoen din med mobilen</li><li>Står det allerede Altibox TV i huset du besøker, kobles boksen til det kundeforholdet – kontakt Altibox-leverandøren ved behov</li></ul></div>
+    <div class="sg"><h3>Enkel oppkobling</h3><ul><li><b>Kablet anbefales</b> – gir det mest stabile bildet</li><li>Trådløst gir fri plassering, men svakt signal kan gi dårligere bilde</li><li>Plasser boksen nær TV-en og nær hjemmesentral eller wifi-punkt</li><li>Bruk medfølgende HDMI-kabel – lengre kabel må være Premium High Speed HDMI eller bedre</li></ul></div>
+  </div>
+  <div class="panel"><table><thead><tr><th></th><th>Strømmebox</th><th>Modell A</th><th>Q22 (gammel)</th></tr></thead><tbody>
+    <tr><td><b>Solgt</b></td><td>Fra 2026</td><td>2021–2026</td><td>2017–2021</td></tr>
+    <tr><td><b>Netflix</b></td><td>Ja</td><td>Ja</td><td>Nei</td></tr>
+    <tr><td><b>Ta med på hytta</b></td><td>Ja</td><td>Ja</td><td>Nei – må stå koblet til hjemmesentralen</td></tr>
+    <tr><td><b>Apper og Google</b></td><td>Google Play, Cast og Assistent</td><td>Google Play, Cast og Assistent</td><td>Begrenset</td></tr>
+    <tr><td><b>Bilde og lyd</b></td><td>Wifi 6, HDR10+, Dolby Vision og Atmos</td><td>Dolby Atmos</td><td>Dolby Digital</td></tr>
+    <tr><td><b>Optisk lydutgang</b></td><td>Nei – lyd via TV eller HDMI</td><td>Ja</td><td>Ja</td></tr></tbody></table>
+    <p class="sub" style="margin-bottom:0">Strømmeboxen leies per enhet, er laget av 100 % resirkulert plast og leveres med HDMI-kabel (røde kontakter), nettverkskabel og USB-C-strømadapter. Har kunden Q22, anbefaler Altibox å oppgradere på Mine sider.</p></div>
+  <div class="note s"><b>Selger:</b> Strømmeboxen kan ikke kobles i TV-porten på en hjemmesentral i bromodus – bruker kunden egen router, kobles boksen med kabel til den routeren. Bruk alltid medfølgende HDMI- og strømkabel. ILP-kunder med Q22 bør oppgradere – de får ikke Netflix og kan ikke ta boksen med seg. Strømmeboxen har <b>ingen optisk lydutgang</b>: har kunden et eldre lydanlegg koblet med optisk kabel til dagens boks, må lyden gå via TV-en eller HDMI – avklar før du lover sømløst bytte.</div>
+  <div class="note s"><b>Selger – integrert eller egen app?</b> Altibox X, Nordisk Film+, Filmfavoritter, BBC Nordic+, Love Nature og SkyShowtime er integrert – ingen egen bruker. Netflix, Viaplay, HBO Max, TV 2 Play, Prime Video, NRK TV og Rakuten har egen konto. En ekstern SkyShowtime-konto virker ikke i Altibox-versjonen. HBO Max: poeng og kjøp kan ikke kombineres. Prime Video kjøpes alltid hos Amazon (7 dagers prøvetid).</div>
+  <h2>Har kunden Netflix fra før?</h2>
+  <ul class="chk"><li>Kunden kan overføre sin eksisterende Netflix-konto til Altibox – profiler og historikk beholdes, og alt kommer på én faktura</li><li>Eller beholde kontoen separat og bare logge inn på boksen</li><li>Netflix Standard er med for poeng (Standard) eller inkludert (Extra). Premium (4K, 4 skjermer) koster 60,– ekstra per måned</li><li>Netflix krever en pakke med poeng – det kan ikke kjøpes hos Altibox uten poeng</li><li>Aktiveres på Mine sider eller rett fra boksen</li></ul>
+
+  <p class="sub">Veiledning: <a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/44272358238097">Tilkobling og oppsett av Altibox TV</a></p>
+  <h2>Dette får du med Altibox TV</h2>
+  <ul class="chk"><li>4K og innebygd Chromecast</li><li>Start forfra, opptak og pause</li><li>Dekoderen kan flyttes – hjemme og på hytta</li><li>Trådløs tilkobling</li><li>Apper fra Google Play</li><li>TV-app på mobil og nettbrett, og Apple TV</li><li>NRK TV inkludert på alle dekodere</li><li>15 radiokanaler, bl.a. NRK P1–P3, P4 og Radio Norge</li></ul>
+</section>
+
+<section class="view" id="v-tilbud">
+  <h1 id="otitle">Ditt tilbud</h1>
+  <div class="s">
+    <p class="lead">Sett sammen tilbudet med kunden. Tilbudet lagres ikke – kopier det før du går til neste dør.</p>
+    <div class="row"><input id="oname" placeholder="Kundens fornavn (valgfritt)" autocomplete="off" style="flex:1;min-width:200px"><select id="opk" aria-label="Pakke" style="min-width:260px"></select></div>
+    <h2>Ekstrapoeng</h2>
+    <div class="row"><select id="oxp" aria-label="Ekstrapoeng" style="min-width:200px"><option value="0">Ingen ekstrapoeng</option><option value="10">+10 poeng – 25,–/mnd</option><option value="25">+25 poeng – 59,–/mnd</option><option value="50">+50 poeng – 99,–/mnd</option><option value="75">+75 poeng – 139,–/mnd</option><option value="100">+100 poeng – 179,–/mnd</option><option value="150">+150 poeng – 269,–/mnd</option><option value="200">+200 poeng – 349,–/mnd</option></select>
+    <label class="sub">Pris <input id="oxpp" type="number" inputmode="numeric" placeholder="kr/mnd" style="width:120px"> kr/mnd</label><span class="sub" id="oxphint"></span></div>
+    <p class="sub" style="margin-top:-8px">Prisen fylles inn automatisk (Altibox Akademiet). Bare én poengpakke av gangen – en ny erstatter den gamle. Ingen binding, oppsigelse ut måneden + 1 mnd.</p>
+    <h2>Utstyr og tjenester</h2>
+    <div class="addons" id="oadd"></div>
+    <h2>Hva betaler kunden i dag for TV og internett?</h2>
+    <div class="row"><input id="otoday" type="number" inputmode="numeric" placeholder="kr/mnd" style="width:160px"><span class="sub">Ta gjerne utgangspunkt i siste faktura.</span></div>
+    <div class="row"><button class="btn alt" id="ocopy">Kopier tilbudet</button><button class="btn ghost" id="oclear">Nytt tilbud</button></div>
+  </div>
+  <div class="offer-box" id="osum" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-fordeler">
+  <h1>Det du får med fiber</h1>
+  <p class="lead">Fiber er en kabel helt inn i huset ditt – ikke delt med naboene på masta, og ikke påvirket av vær. Trykk på en fordel for å lese mer.</p>
+  <div class="tiles" id="tiles"></div>
+  <h2>Fiber mot trådløst</h2>
+  <div class="panel" style="margin-top:0"><table><thead><tr><th></th><th>Fiber</th><th>Trådløst / 5G / satellitt</th></tr></thead><tbody>
+    <tr><td><b>Fart opp</b></td><td>Like rask som ned</td><td>Ofte mye lavere enn ned</td></tr>
+    <tr><td><b>Stabilitet</b></td><td>Kabel helt inn</td><td>Påvirkes av vær, hindringer og antall brukere</td></tr>
+    <tr><td><b>Kveldstid</b></td><td>Samme fart</td><td>Kan gå ned når mange er på</td></tr>
+    <tr><td><b>TV</b></td><td>Altibox TV med valgpoeng</td><td>Egen strømmeløsning</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="view" id="v-tillegg">
+  <h1>Tillegg og utstyr</h1>
+  <p class="lead">Ekstra TV-er i huset? Ta med flere dekodere fra start.</p>
+  <div class="panel" style="margin-top:0"><table><thead><tr><th>Hva</th><th>Hva det er</th><th class="n">Pris</th></tr></thead><tbody id="addtab"></tbody></table></div>
+  <h2>Mer om tjenestene</h2>
+  <div class="seg3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="sg"><h3>Altibox Trygg – 149,–/mnd</h3><ul><li>Svindelbeskyttelse, ID-overvåking, VPN og passordhvelv på 10 enheter</li><li>Forsikring for hele husstanden – også barn under 29 år som har flyttet ut</li><li>Juridisk hjelp ved svindel, ID-tyveri, kortmisbruk og digitale krenkelser</li><li>Netthandel: erstatning for varer som ikke kommer, ved kjøp fra 500 til 10 000 kr (ikke kjøretøy eller auksjon)</li><li>Inntil 30 timer advokatrådgivning per år, og advokathjelp ved tvist inntil 3 mill. kr per sak (maks 2 tvister per år)</li><li>Saker meldes direkte til HELP: 22 99 99 99</li></ul></div>
+    <div class="sg"><h3>Altibox Wifi Overalt – fra 49,–/mnd</h3><ul><li>Mesh med wifi 6 – sterkt wifi i alle rom</li><li>299,– i oppstart, 60 dagers prøvetid med pengene tilbake</li><li>Har kunden eldre hjemmesentral, følger det med et ekstra wifi-punkt uten ekstra kostnad</li><li>Det første punktet kobles med kabel til hjemmesentralen</li><li>Leveres hjem på døra, normalt på ca. ett døgn</li><li>Antall punkter kan justeres når som helst</li></ul></div>
+    <div class="sg"><h3>Altibox Hjem-appen – gratis</h3><ul><li>Gratis for alle med bredbånd fra Altibox</li><li>Foreldrekontroll med tidsplaner per barn</li><li>Se og blokker enheter, del wifi med QR-kode</li><li>Nettboost, Barnas nettfilter og Nettvern</li><li>Styr hjemme og hytta i samme app</li><li class="s"><b>Selger:</b> ikke gjestenett ennå, og med egen router i bromodus mister appen det meste – den fungerer fullt bare med Altibox-utstyr</li></ul></div>
+  </div>
+  <div class="note s"><b>Selger – Wifi Overalt:</b> Mange kunder får for få punkter. Anbefal ett ekstra punkt ved 80–170 m² og to ved over 170 m², og ett per etasje. Det gratis ekstrapunktet for eldre hjemmesentral legges ikke alltid inn automatisk – sjekk ordren.</div>
+</section>
+
+<section class="view" id="v-vilkar">
+  <h1>Vilkår</h1>
+  <p class="lead">De viktigste vilkårene samlet. Trykk for å åpne. Fullstendige vilkår ligger hos Altibox, og din ordrebekreftelse gjelder alltid.</p>
+  <details class="v hl" open><summary>Kampanjen</summary><div class="in"><ul>
+    <li>Kampanjepris i 12 måneder: Altibox Standard 899,– (deretter 1 389,–), Altibox Extra 1 519,– (deretter 2 009,–), Kun bredbånd 100,– under ordinær pris</li>
+    <li>12 måneders bindingstid</li>
+    <li>Fri etablering – du betaler ingenting for tilknytningen</li>
+    <li>Etter 12 måneder gjelder veiledende pris: Altibox Standard 1 389,–, Altibox Extra 2 009,–, Fiberbredbånd 899–1 419,– etter hastighet</li>
+    <li>Oppstart kan utsettes inntil 12 måneder fra bestilling – avtal med kundeservice før installasjonsdato</li>
+    <li>Hastighetene er utstyrsbetinget</li>
+    <li>Opplevd hastighet kan ligge under oppgitt linjehastighet</li></ul></div></details>
+  <details class="v"><summary>Angrerett – 14 dager</summary><div class="in"><ul>
+    <li>Avtaler inngått på døra eller på telefon har 14 dagers angrerett</li>
+    <li>Fristen regnes fra dagen etter at avtalen er inngått (eller fra du fikk informasjon om angreretten). Ender fristen på helg eller helligdag, forlenges den til neste virkedag</li>
+    <li>Gi beskjed tydelig – med angreskjemaet, e-post eller brev. Send det skriftlig, så du kan dokumentere det</li>
+    <li>Har du selv bedt om å ta tjenesten i bruk før fristen er ute, betaler du for det du har brukt</li></ul></div></details>
+  <details class="v"><summary>Bindingstid og oppsigelse</summary><div class="in"><ul>
+    <li>Bindingstiden, start og slutt, står i ordrebekreftelsen</li>
+    <li>Sier du opp i bindingstiden, betaler du et avbruddsgebyr: en forholdsmessig del av rabatten du har fått</li>
+    <li>Etter bindingstiden fortsetter avtalen automatisk, med 1 måneds oppsigelse</li>
+    <li>Uten binding: 1 måneds oppsigelse, regnet fra utløpet av måneden oppsigelsen kom inn</li>
+    <li>Avbestiller du etter angrefristen, men før installasjon, kan det påløpe et avbestillingsgebyr (står i ordrebekreftelsen)</li></ul></div></details>
+  <details class="v"><summary>Pris- og vilkårsendringer</summary><div class="in"><ul>
+    <li>Du får varsel minst 1 måned før en endring</li>
+    <li>Er endringen til din ulempe, kan du si opp gratis innen 3 måneder fra varselet – også i bindingstid</li>
+    <li>Unntak: økte skatter og avgifter, og for avtaler uten binding også justering etter konsumprisindeksen</li>
+    <li>Senkes prisene i markedet mens du har binding, får du den nye prisen fra første termin etter bindingstiden</li></ul></div></details>
+  <details class="v"><summary>Utstyr</summary><div class="in"><ul>
+    <li>Utstyret eies av leverandøren og skal bare brukes i husstanden</li>
+    <li>Skadet, mistet eller stjålet utstyr erstattes med inntil 4 000,–</li>
+    <li>Ved oppsigelse returneres utstyret. Betalingen løper til utstyret er levert tilbake</li>
+    <li>Hjemmesentralen skal ikke returneres</li>
+    <li>Kvaliteten over trådløst nett kan ikke garanteres – lokale forhold og eget utstyr påvirker</li></ul></div></details>
+  <details class="v"><summary>Levering og installasjon</summary><div class="in"><ul>
+    <li>Fakturering starter når tjenesten kan tas i bruk</li>
+    <li>Er du ikke tilknyttet innen 9 måneder, og det skyldes leverandøren, kan du gå fra avtalen kostnadsfritt</li>
+    <li>Leverandøren har rett til å legge kabel over eiendommen frem til hjemmesentralen</li>
+    <li>Innvendig kabling fra hjemmesentralen til eget utstyr er ditt ansvar</li></ul></div></details>
+  <details class="v"><summary>Faktura og betaling</summary><div class="in"><ul>
+    <li>Fakturagebyr 9,58 – ikke med eFaktura, Digipost eller e-postfaktura</li>
+    <li>Ved for sen betaling: forsinkelsesrente og purregebyr</li>
+    <li>Tjenesten kan stenges tidligst 1 måned etter betalingspåminnelse og varsel om stenging</li>
+    <li>Mener du fakturaen er feil, klag til kundeservice før betalingsfristen</li></ul></div></details>
+  <details class="v"><summary>TV og innhold</summary><div class="in"><ul>
+    <li>Kanaler, strømmetjenester og poengberegning kan endres. Ved vesentlige endringer får du minst 1 måneds varsel og kan si opp gratis innen 30 dager</li>
+    <li>Netflix er låst i 30 dager etter første innvalg. SkyShowtime velges for minst 30 dager</li>
+    <li>Opptak kan ligge i inntil 3 år, men kan slettes uten varsel</li>
+    <li>Leie og kjøp av film har ingen angrerett</li>
+    <li>Flere TV-er i husstanden krever ekstra dekoder</li></ul></div></details>
+  <details class="v"><summary>Flytting</summary><div class="in"><ul>
+    <li>Flytter du til en adresse vi kan levere til, kan avtalen bli med deg</li>
+    <li>Det tilkommer flyttegebyr</li>
+    <li>Sier du opp på grunn av flytting i bindingstiden, gjelder de vanlige reglene for binding</li></ul></div></details>
+  <details class="v"><summary>Tilleggstjenester</summary><div class="in"><ul>
+    <li>Altibox Wifi Overalt: 60 dagers fornøyd-garanti – angrer du innen 60 dager, får du pengene tilbake</li>
+    <li>Altibox Trygg: egne vilkår for forsikringer, levert av forsikringsselskapet HELP</li>
+    <li>Nettvern er gratis og kan slås av på Mine sider</li></ul></div></details>
+  <details class="v"><summary>Feil og klage</summary><div class="in"><ul>
+    <li>Meld feil til kundeservice innen rimelig tid</li>
+    <li>Ved mangler kan du kreve forholdsmessig prisavslag – ikke hvis feilen skyldes eget utstyr eller kabling</li>
+    <li>Tvister om internett og TV kan bringes inn for Brukerklagenemnda for elektronisk kommunikasjon</li></ul></div></details>
+  <h2>Fullstendige vilkår</h2>
+  <ul class="chk" style="grid-template-columns:1fr">
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/12797790458129">Alle vilkår for Altibox privat</a></li>
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/10874190814353">Alminnelige vilkår for fiber- og bredbåndstjenester</a></li>
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/12798011510417">Spesielle vilkår for TV- og mediatjenester</a></li>
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/23929874714001">Spesielle vilkår for Altibox Wifi Overalt</a></li>
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/39173297451281">Spesielle vilkår for Altibox Trygg</a></li></ul>
+  <p class="sub">Oppsummert fra Altibox sine vilkår 1.12.2026. Ved uenighet gjelder de fullstendige vilkårene og ordrebekreftelsen.</p>
+</section>
+
+<section class="view s" id="v-konk">
+  <h1>Battlecards</h1>
+  <p class="lead">Kun for selger. Skryt av det kunden har i dag – snakk aldri ned andre leverandører. Sammenlign totalverdi, ikke bare månedspris.</p>
+  <div class="chips" id="kchips"></div>
+  <div id="kcard"></div>
+</section>
+
+<section class="view s" id="v-segment">
+  <h1>Vilkår per segment</h1>
+  <p class="lead">Kun for selger. Hva som er inkludert, hva kunden må gjøre og hva du skal avklare – for ILP, fortetting og nysalg/brownfield.</p>
+  <div class="seg3">
+    <div class="sg"><span class="code">ILP</span><h3>Fiber er allerede installert</h3>
+      <p class="sub" style="margin:0">Adressen har fiber og hjemmesentral fra før.</p>
+      <h4>INKLUDERT</h4><ul><li>Aktivering på eksisterende linje</li><li>Fri etablering</li><li>Normalt umiddelbar aktivering når status er «Tilkoblet»</li></ul>
+      <h4>HJEMMESENTRAL</h4><ul><li><b>EX5401, EX5601, VMG8825:</b> behold – byttes normalt ikke</li><li><b>FMG3542:</b> kunden kan bytte selv hvis innvendig FTU er registrert – spør om innvendig grensesnittboks fortsatt er montert</li><li><b>AGW, CPL4/5/7, Zyxel P2812 / P2812 AS</b> (har eller har hatt): nytt utstyr, montør må bestilles</li></ul>
+      <h4>PASS PÅ</h4><ul><li>Lov aldri montør uten vurdering fra Leveranse</li><li>Vil kunden ha ny hjemmesentral: avklar hvorfor dagens ikke kan brukes</li><li>Nyere utstyr / mulig selvoppkobling: begrunn montørbehovet tydelig i ordren</li><li>Brudd på «gjør det selv»-avtale: 500,– · bomtur: 750,–</li></ul>
+      <p class="say">«Du har allerede fiber i huset – vi skrur det bare på.»</p></div>
+    <div class="sg"><span class="code">FT</span><h3>Fortetting</h3>
+      <p class="sub" style="margin:0">Fibernettet ligger i området, men boligen er ikke koblet til.</p>
+      <h4>INKLUDERT I PRISEN</h4><ul><li>Vi graver til husveggen</li><li>Installasjon og montering av fiber</li><li>Hjemmesentral med wifi montert der kunden ønsker</li><li>Fri etablering</li></ul>
+      <h4>KUNDEN</h4><ul><li>Bestemmer plassering av hjemmesentral</li><li>Gir tilgang til eiendommen ved graving og montering</li></ul>
+      <h4>PASS PÅ</h4><ul><li>Avbestilling etter angrefristen, men før installasjon, kan gi avbestillingsgebyr</li><li>Faktura starter ved ønsket oppstart – oppstart kan utsettes inntil 12 mnd</li></ul>
+      <p class="say">«Naboene dine har allerede fiber. Vi graver helt frem til veggen og monterer alt – uten at du betaler noe for det.»</p></div>
+    <div class="sg"><span class="code">NS / BRF</span><h3>Nysalg (Brownfield)</h3>
+      <p class="sub" style="margin:0">Nytt utbyggingsområde. Utbyggingen avhenger av oppslutning – nok naboer må bestille før området bygges.</p>
+      <h4>INKLUDERT I PRISEN</h4><ul><li>Vi graver til husveggen</li><li>Installasjon og montering av fiber</li><li>Hjemmesentral med wifi montert der kunden ønsker</li><li>Fri etablering</li></ul>
+      <h4>KUNDEN</h4><ul><li>Bestemmer plassering av hjemmesentral</li><li>Gir tilgang til eiendommen ved graving og montering</li></ul>
+      <h4>PASS PÅ</h4><ul><li><b>Vi er avhengige av oppslutning</b> – hver bestilling teller for at området blir bygget</li><li>Leveransetid avhenger av utbyggingen – vis «Status utbygging» på vikenfiber.no</li><li>Ikke tilkoblet innen 9 mnd og det skyldes Viken: kunden kan gå fra avtalen gratis</li><li>Avbestilling i utbyggingsområde etter angrefristen kan gi avbestillingsgebyr</li></ul>
+      <p class="say">«Vi planlegger fiber i nabolaget ditt, og det blir bygget når nok naboer er med. Bestiller du nå, graver vi helt frem til huset og monterer alt – inkludert i prisen.»</p></div>
+  </div>
+  <h2>Slik foregår installasjonen (FT og NS/BRF)</h2>
+  <div class="steps"><div class="step"><b>1</b>Vi graver og legger rør helt frem til husveggen</div><div class="step"><b>2</b>Montøren fører røret inn i en utvendig grensesnittboks</div><div class="step"><b>3</b>En tynn fiberkabel trekkes inn til ønsket plassering</div><div class="step"><b>4</b>Hjemmesentral med wifi kobles til – kunden er på nett</div></div>
+  <h2>Råd om plassering av hjemmesentral</h2>
+  <ul class="chk"><li>Sentralt i huset, i etasjen med flest TV- og datapunkter</li><li>Nær strømuttak – over 1,5 m krever skjøteledning</li><li>Ikke fuktig, støvete eller kaldt: vaskerom, garasje, bod, kaldt loft</li><li>Ikke så lavt at støvsugeren kan skade den</li><li>Ikke bak TV eller inne i skap</li><li>Usikker? Montøren hjelper med plasseringen</li></ul>
+  <h2>Status i listen (ILP)</h2>
+  <div class="panel" style="margin-top:0"><table><tbody><tr><td><b>Tilkoblet</b></td><td>Montert og i strøm – normalt umiddelbar aktivering</td></tr><tr><td><b>Ikke tilkoblet</b></td><td>Hjemmesentralen står ikke i strøm</td></tr><tr><td><b>Mangler informasjon</b></td><td>Ikke oppdatert i listen</td></tr></tbody></table></div>
+  <div class="note">Spørsmål om ordre, leveranse eller Viken-saker går via partneransvarlig hos Nimbus – ikke direkte til Viken Fiber.</div>
+</section>
+
+<p class="stamp k">Priser per desember 2026. Med forbehold om endringer – endelig pris står i ordren. Hastighetene er utstyrsbetinget.</p>
+<p class="stamp s">Ordinærpriser fra vikenfiber.no/produkter og TV-innhold fra altibox.no 1.12.2026. Kampanjer fra Nimbus. Konkurrentpriser fra bytt.no (okt.–des. 2026) – sjekk før bruk.</p>
+</main>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box"><button class="x" id="close" aria-label="Lukk">×</button><div id="sbody"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const kr=n=>Math.round(n).toLocaleString('nb-NO')+',–';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TV=[
+ {id:'std',pts:60,n:'Altibox Standard',sp:'500/500 Mbit/s',d:['Fiber 500/500 Mbit/s','Altibox TV med 60 valgpoeng – nok til f.eks. Netflix','500 timer opptak','7 dagers programarkiv og start forfra','Faste kanaler som NRK, TV 2 Direkte, TVNorge og TV3'],c:899,o:1389,fav:1},
+ {id:'ext',pts:110,n:'Altibox Extra',sp:'1000/1000 Mbit/s',d:['Fiber 1000/1000 Mbit/s','Altibox TV med 110 valgpoeng','Netflix inkludert – i tillegg til poengene','500 timer opptak','Faste kanaler som NRK, TV 2 Direkte, TVNorge og TV3'],c:1519,o:2009}];
+const BB=[[150,899],[250,999],[500,1109],[750,1159],[1000,1419]].map(([s,o])=>({id:'bb'+s,n:'Fiberbredbånd '+s+'/'+s,sp:s+'/'+s+' Mbit/s',d:['Fiber '+s+'/'+s+' Mbit/s – like raskt opp og ned','Uten TV-pakke','Hjemmesentral fra Altibox'],c:o-100,o,fav:s===500}));
+const ALL=[...TV,...BB];
+const SEL=new Set();
+const XPP={10:25,25:59,50:99,75:139,100:179,150:269,200:349};
+const DIRECT={'Netflix':129,'HBO Max Basis':89,'SkyShowtime':59,'TV 2 Play':109,'Viaplay Basis':159};
+let kind='tv';
+const sheet=$('sheet'),sb=$('sbody');
+const open=h=>{sb.innerHTML=h;sheet.classList.add('open');$('close').focus()};
+const shut=()=>sheet.classList.remove('open');
+$('close').onclick=shut;sheet.onclick=e=>{if(e.target===sheet)shut()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+function card(p,i){return `<button class="plan" data-id="${p.id}">${p.fav?'<span class="tag">Anbefalt</span>':''}
+ <span class="gb">${p.n}</span><span class="sub">${p.sp}</span>
+ <span class="price">${kr(p.c)}<small> /mnd</small></span><span class="sub">Deretter ${kr(p.o)}/mnd (veiledende)</span>
+ <span class="pills"><span class="pill r">Fri etablering</span><span class="pill">12 mnd kampanje</span><span class="pill">12 mnd binding</span></span></button>`}
+function drawCards(){const L=kind==='tv'?TV:BB;$('cards').innerHTML=L.map(card).join('');
+ document.querySelectorAll('#cards .plan').forEach(b=>b.onclick=()=>pkSheet(b.dataset.id))}
+function pkSheet(id){const p=ALL.find(x=>x.id===id);
+ open(`<h1>${p.n}</h1><div class="big" style="margin:10px 0">${kr(p.c)}<span class="sub" style="font-size:18px"> /mnd</span></div>
+ <p class="sub">Kampanjepris i 12 måneder (12 mnd binding). Deretter veiledende pris ${kr(p.o)}/mnd. Du sparer ${kr((p.o-p.c)*12)} det første året.</p>
+ <ul class="chk" style="margin:18px 0;grid-template-columns:1fr">${p.d.map(x=>`<li>${x}</li>`).join('')}<li>Fri etablering</li></ul>
+ <button class="btn alt s" id="addsheet" style="margin-top:12px">Bruk i tilbud</button>`);
+ const a=$('addsheet');if(a)a.onclick=()=>{$('opk').value=id;shut();drawSum();location.hash='tilbud'}}
+document.querySelectorAll('#kind button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.k;drawCards()});
+
+// TILBUD
+$('opk').innerHTML='<optgroup label="TV + internett">'+TV.map(p=>`<option value="${p.id}">${p.n} – ${kr(p.c)}</option>`).join('')+'</optgroup><optgroup label="Kun bredbånd">'+BB.map(p=>`<option value="${p.id}">${p.n} – ${kr(p.c)}</option>`).join('')+'</optgroup>';
+const ADD=[['dek','Ekstra dekoder m/fjernkontroll','299,– oppstart + 69,–/mnd',299,69,1],['fj','Ekstra fjernkontroll','149,– engangs',149,0,1],['wifi','Altibox Wifi Overalt (wifi-punkt)','fra 49,–/mnd + 299,– oppstart',299,49,0]];
+const Q={dek:0,fj:0,wifi:0,trygg:0};
+function drawAdd(){$('oadd').innerHTML=ADD.map(a=>`<div class="addon"><span>${a[1]}<br><small class="sub">${a[2]}</small></span><button data-a="${a[0]}" data-s="-1" aria-label="Færre">−</button><b>${Q[a[0]]}</b><button data-a="${a[0]}" data-s="1" aria-label="Flere">+</button></div>`).join('');
+ document.querySelectorAll('#oadd button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;Q[a]=Math.max(0,Math.min(a==='trygg'?1:a==='wifi'?4:6,Q[a]+ +b.dataset.s));drawAdd();drawSum()})}
+function calc(){const p=ALL.find(x=>x.id===$('opk').value),isTV=!!TV.find(x=>x.id===p.id);
+ const dek=isTV?Q.dek:0,fj=isTV?Q.fj:0,wifi=Q.wifi,tr=Q.trygg?1:0,xp=isTV?+$('oxp').value:0,xpp=xp?(+$('oxpp').value||0):0,mnd=p.c+69*dek+49*wifi+149*tr+xpp,once=299*dek+149*fj+(wifi?299:0),y1=mnd*12+once,t=+$('otoday').value||0;
+ return{p,dek,fj,wifi,tr,xp,xpp,mnd,once,y1,t,them:t*12,isTV}}
+function drawSum(){if(typeof xpHint==='function')xpHint();const c=calc(),nm=$('oname').value.trim();$('otitle').textContent=nm?'Tilbud til '+nm:'Ditt tilbud';
+ const sav=c.them-c.y1;
+ $('osum').innerHTML=`<div class="mut">Per måned de første 12 månedene</div><div class="big">${kr(c.mnd)}</div>
+ <div class="mut">Du sparer ${kr((c.p.o-c.p.c)*12)} det første året · deretter veiledende ${kr(c.p.o+69*c.dek+49*c.wifi+149*c.tr)}/mnd</div>
+ <ul class="rows"><li><span>${esc(c.p.n)} <span class="mut">· ${c.p.sp}</span></span><b>${kr(c.p.c)}/mnd</b></li>
+ ${c.dek?`<li><span>Ekstra dekoder × ${c.dek}</span><b>${kr(69*c.dek)}/mnd</b></li>`:''}
+ ${c.wifi?`<li><span>Altibox Wifi Overalt × ${c.wifi} <span class="mut">· 60 dagers fornøyd-garanti</span></span><b>${kr(49*c.wifi)}/mnd</b></li>`:''}
+ ${c.tr?`<li><span>Altibox Trygg <span class="mut">· hele familien, 10 enheter</span></span><b>149,–/mnd</b></li>`:''}
+ ${c.xp?`<li><span>Ekstrapoeng +${c.xp} <span class="mut">· totalt ${c.p.pts+c.xp} poeng</span></span><b>${c.xpp?kr(c.xpp)+'/mnd':'pris avklares'}</b></li>`:''}
+ ${c.isTV&&SEL.size?`<li><span>Valgt TV-innhold <span class="mut">· ${esc(selNames())}</span></span><b>${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng</b></li>${selPts(c.p.id)>c.p.pts+c.xp?`<li><span class="mut">${selPts(c.p.id)-c.p.pts-c.xp} poeng mer enn pakken – velg Extra eller kjøp ekstrapoeng</span><b></b></li>`:''}`:''}
+ <li><span>Etablering</span><b>0,–</b></li>
+ ${c.once?`<li><span>Engangskostnad utstyr</span><b>${kr(c.once)}</b></li>`:''}</ul>
+ ${c.t?(sav>0?`<div class="sv">Du sparer ca. ${kr(sav)} det første året</div>`:`<div class="mut">Første år: i dag ca. ${kr(c.them)} · Viken Fiber ${kr(c.y1)}. Du får fiber like raskt opp som ned${c.isTV?' og Altibox TV':''}.</div>`):''}
+ 
+ <ul class="chk" style="margin:18px 0">${c.p.d.map(x=>`<li>${x}</li>`).join('')}<li>Fri etablering</li><li>Oppstart kan utsettes inntil 12 måneder</li></ul>
+ <div class="mut">Kampanjepris i 12 måneder med 12 måneders binding. Priser per desember 2026, med forbehold om endringer. Hastighetene er utstyrsbetinget.</div>`}
+['oname','otoday','opk','oxpp'].forEach(id=>$(id).addEventListener(id==='opk'?'change':'input',drawSum));
+function xpHint(){const p=ALL.find(x=>x.id===$('opk').value);if(!p.pts){$('oxphint').textContent='Ekstrapoeng krever TV-pakke';return}
+ const need=SEL.size?selPts(p.id)-p.pts:0;if(need<=0){$('oxphint').textContent=SEL.size?'Valgt innhold får plass i pakken':'';return}
+ const pk=[10,25,50,75,100,150,200].find(v=>v>=need);$('oxphint').textContent=pk?`Valgt innhold trenger ${need} poeng ekstra – foreslår +${pk} (${XP[pk]},–/mnd)`:`Trenger ${need} poeng ekstra – mer enn største pakke`}
+const XP={10:25,25:59,50:99,75:139,100:179,150:269,200:349};
+$('oxp').addEventListener('change',()=>{$('oxpp').value=XP[$('oxp').value]||'';drawSum()});
+$('opk').addEventListener('change',xpHint);
+$('oclear').onclick=()=>{$('oxp').value='0';$('oxpp').value='';Q.dek=0;Q.fj=0;$('oname').value='';$('otoday').value='';$('opk').selectedIndex=0;drawAdd();drawSum()};
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2c2c2c;color:#fff;padding:12px 20px;border-radius:12px;font-weight:500;z-index:30';document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+$('ocopy').onclick=async()=>{const c=calc(),nm=$('oname').value.trim();
+ const txt=[`Tilbud fra Viken Fiber${nm?' til '+nm:''}`,'',`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd i 12 mnd (deretter veiledende ${kr(c.p.o)}/mnd)`,c.dek?`• Ekstra dekoder × ${c.dek}: ${kr(69*c.dek)}/mnd + ${kr(299*c.dek)} oppstart`:'',c.fj?`• Ekstra fjernkontroll × ${c.fj}: ${kr(149*c.fj)}`:'',c.wifi?`• Altibox Wifi Overalt × ${c.wifi}: ${kr(49*c.wifi)}/mnd + 299,– oppstart`:'',c.tr?'• Altibox Trygg: 149,–/mnd':'',c.xp?`• Ekstrapoeng +${c.xp}${c.xpp?': '+kr(c.xpp)+'/mnd':''}`:'',c.isTV&&SEL.size?`• Valgt TV-innhold: ${selNames()} (${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng)`:'','• Etablering: 0,–','• Oppstart kan utsettes inntil 12 måneder fra bestilling','',`Totalt per måned: ${kr(c.mnd)}`,c.t&&c.them>c.y1?`Du sparer ca. ${kr(c.them-c.y1)} det første året.`:'','Kampanjepris i 12 måneder med 12 måneders binding. Priser per desember 2026, med forbehold om endringer.'].filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('Tilbudet er kopiert')}catch(e){open(`<h1>Kopier tilbudet</h1><p class="sub">Merk teksten og kopier den.</p><textarea style="width:100%;height:280px;font:16px Roboto;border-radius:10px;padding:12px">${esc(txt)}</textarea>`)}};
+drawAdd();drawSum();
+
+// FORDELER
+const perks=[
+ ['Kabel','Helt inn i huset','Samme fart hele døgnet','<li>Egen fiberkabel – ikke delt med naboene på masta</li><li>Påvirkes ikke av vær, hindringer eller kveldstrafikk</li><li>Klar for morgendagens behov</li>'],
+ ['0,–','Fri etablering','Ingen kostnad for å komme i gang nå','<li>Etablering koster vanligvis ulikt etter område</li><li>I kampanjen betaler du ingenting</li><li>Fiberen legges helt inn i huset</li>'],
+ ['1000/1000','Like raskt opp som ned','Symmetrisk fiber','<li>Last opp bilder, video og jobbfiler like raskt som du laster ned</li><li>Perfekt for hjemmekontor og videomøter</li><li>Velg fra 150/150 til 1000/1000</li>'],
+ ['60 / 110','Valgpoeng på TV','Bytt kanaler og strømmetjenester selv','<li>Standard: 60 valgpoeng – f.eks. Netflix</li><li>Extra: 110 valgpoeng</li><li>Bytt innhold når du vil</li><li>Ekstrapoeng kan kjøpes fra 25,–</li>'],
+ ['Netflix','Inkludert i Extra','Strømming uten egen regning','<li>Netflix er med i Altibox Extra</li><li>Bruker ikke av de 110 poengene</li>'],
+ ['500 t','Opptak og arkiv','Se når det passer deg','<li>500 timer opptak i både Standard og Extra</li><li>7 dagers programarkiv</li><li>Start de fleste programmer forfra</li><li>Se opptak både hjemme og ute</li>'],
+ ['12 t','Nettboost','Full fart når du trenger det','<li>Altibox spanderer 12 timer med maks fart på bredbåndet</li><li>Aktiveres i Altibox Hjem-appen når det passer</li><li>Perfekt for store nedlastinger og oppdateringer</li>'],
+ ['Trygt','Barnas nettfilter','Utviklet av politiet','<li>Filteret er utviklet av politiet og brukes allerede i grunnskolen</li><li>Nå tilgjengelig hjemme – kun for deg med nett fra Altibox</li><li>Slås på i Altibox Hjem-appen</li>'],
+ ['Valgfritt','Kun bredbånd','Trenger du ikke TV?','<li>Fiberbredbånd uten TV-pakke</li><li>Kampanje: 100,– lavere per måned i 12 mnd</li>'],
+ ['12 mnd','Start når det passer','Utsett oppstarten','<li>Oppstart kan utsettes inntil 12 måneder fra bestilling</li><li>Perfekt hvis du er bundet hos dagens leverandør</li><li>Bestill nå og sikre deg kampanjen</li><li>Avtal ny dato med kundeservice før installasjonsdato</li>'],
+ ['Gratis','Nettvern','Stopper svindel og virus','<li>Blokkerer falske nettsider og sider med virus</li><li>Automatisk aktivert for alle med internett fra Altibox</li><li>Koster ingenting ekstra</li>'],
+ ['App','Altibox Hjem','Kontroll på hjemmenettet','<li>Foreldrekontroll med tidsplaner</li><li>Se og blokker enheter på nettet</li><li>Del wifi-passord med QR-kode</li><li>Restart routeren med ett trykk</li><li>Slå på Barnas nettfilter og Nettboost</li>'],
+ ['99,99 %','Oppetid','Altibox oppgir 99,99 % oppetid','<li>Kabel helt inn i huset</li><li>Driftsmeldinger varsles i forkant</li>']];
+$('tiles').innerHTML=perks.map((p,i)=>`<button class="tile" data-i="${i}"><span class="v">${p[0]}</span><span class="n">${p[1]}</span><span class="sub">${p[2]}</span></button>`).join('');
+document.querySelectorAll('#tiles .tile').forEach(b=>b.onclick=()=>{const p=perks[+b.dataset.i];open(`<div class="big" style="color:var(--hi)">${p[0]}</div><h1 style="margin-top:8px">${p[1]}</h1><p class="lead">${p[2]}</p><ul class="chk" style="grid-template-columns:1fr">${p[3]}</ul>`)});
+$('addtab').innerHTML=[['Altibox Wifi Overalt','Mesh med wifi 6 – sterkt wifi i hele huset. 80–170 m²: ett ekstra punkt, over 170 m²: to. 60 dagers fornøyd-garanti','fra 49,–/mnd + 299,–'],['Altibox Trygg','Svindelbeskyttelse, ID-overvåking, VPN, passordhvelv, tre forsikringer og juridisk hjelp. 10 enheter, hele familien','149,–/mnd'],['Ekstra dekoder','Med fjernkontroll, til flere TV-er','299,– + 69,–/mnd'],['Ekstra fjernkontroll','Til dekoderen','149,–'],['Ekstrapoeng','10 / 25 / 50 / 75 / 100 / 150 / 200 poeng','25 / 59 / 99 / 139 / 179 / 269 / 349,–'],['Nettvern','Blokkerer falske og farlige nettsider','Gratis'],['Altibox Hjem-app','Foreldrekontroll, enheter, Nettboost','Gratis']].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td class="n">${a[2]}</td></tr>`).join('');
+
+
+// BATTLECARDS
+const K=[
+{n:'Telia',d:'telia.no 1.12.2026',h:['Fiber/hybridfiber (12 mnd avtale)','Første 6 mnd','Etter 6 / etter 12 mnd'],rows:[
+ ['Telia Mini · 100 Mbit/s + 60 TV-poeng','1 049,–','1 249,– / 1 456,–'],
+ ['Telia Medium · 500 Mbit/s + 60 TV-poeng','1 149,–','1 349,– / 1 556,–'],
+ ['Maks hastighet + 210 TV-poeng','1 449,–','1 649,– / 1 856,–'],
+ ['Bredbånd 100 Mbit/s','799,–','899,– / 958,–'],['Bredbånd 250 Mbit/s','899,–','999,– / 1 058,–'],['Bredbånd 500 Mbit/s','999,–','1 099,– / 1 158,–'],['Bredbånd 750 Mbit/s','1 099,–','1 199,– / 1 258,–'],['Bredbånd maks (opptil 2500)','1 299,–','1 399,– / 1 458,–']],
+ win:['Sammenlign likt: Telia Medium (500 + 60 poeng) koster 1 149,– i 6 mnd og 1 556,– etter 12 mnd – Viken Standard (500/500 + 60 poeng) er 899,– hele første år','Telias velkomstrabatt på 200,– forsvinner etter 6 mnd, og etter 12 mnd kommer utstyrsleie i tillegg','Fri etablering hos oss nå','Mange Telia-adresser er hybridfiber (kabel-TV-nett) – vi har fiber helt inn'],
+ hon:['Telia har opptil 2500 Mbit/s på enkelte adresser','Telia tilbyr Smart Wifi med innebygd mesh'],say:'«Telia er en god leverandør. Vet du hva du betaler etter de første seks månedene? La oss sette det opp mot hverandre for et helt år.»'},
+{n:'Telenor',d:'telenor.no, sparehjelp.no, privatabonnement.no, fornye.no og bytt.no (juni–nov. 2026)',h:['Telenor bredbånd','Kampanje / listepris','Deretter / merk'],rows:[
+ ['Fiberbredbånd 150 / 500 / 1000','1 048 / 1 148 / 1 398,–','listepris – kampanjer varierer per adresse'],
+ ['Fiber 150 + T-We & Streaming','1 397,– i 6 mnd','deretter ordinærpris'],
+ ['Fiber 500 + T-We & Streaming','1 497,– i 6 mnd','1 997,–'],
+ ['Bredbånd 1000 og TV','1 747,– i 6 mnd','2 247,–'],
+ ['Hybridfiber 150 / 500 / 1000','samme pris som fiber','opplasting bare 10 / 30–50 / 50 Mbit/s'],
+ ['Ny kabel inn (etablering)','fiber 4 990,– · hybridfiber 1 990,–','engangs'],
+ ['Bruddgebyr','1 000,– / 9 000,–','eksisterende kabel / etter prosjektutbygging']],
+ note:'<b>Hvorfor Telenors priser varierer:</b> Prisen avhenger av adressen – fiber, hybridfiber (kabel-TV-nett) eller trådløst gir ulike produkter under samme navn. Kampanjene gjelder ofte bare 6 mnd, med ekstra rabatt når kunden tar TV eller har Telenor-mobil. Etableringen varierer med om det ligger kabel fra før. Eksisterende kunder får ofte prisjusteringer, mens noen har fått forlengede kampanjer. I tillegg flyttes rundt 125 000 GlobalConnect-kunder over til Telenor fra høsten 2026.',
+ win:['Spør: «Har du fiber eller hybridfiber hos Telenor?» Hybridfiber koster det samme, men har bare 10–50 Mbit/s opp – Viken Standard er 500/500','Telenors kampanjer varer ofte bare 6 mnd – vår varer i 12 mnd','Fiber 500 + TV hos Telenor: 1 997,– etter 6 mnd – Viken Standard: 1 389,– etter 12 mnd','Ny kabel hos Telenor koster opptil 4 990,– – hos oss er etableringen gratis nå','Altibox Extra (1000/1000 + 110 poeng + Netflix) for 1 519,– mot Bredbånd 1000 og TV til 1 747 → 2 247,–'],
+ hon:['Prisene er forskjellige fra adresse til adresse – be om å se kundens faktura','Telenor gir pakkerabatt med Telenor-mobil','Telenor oppgir at de har de mest fornøyde bredbåndskundene (Norsk Kundebarometer 2026)','T-We & Streaming gir inntil 4 samtidige strømmetjenester'],
+ say:'«Telenor er solide. Vet du om du har fiber eller hybridfiber hos dem? Og hva skjer med prisen når kampanjen er over?»'},
+{n:'GlobalConnect',d:'globalconnect.no veil. prisliste + bytt.no',h:['Fiber (veiledende)','Pris/mnd','Merk'],rows:[
+ ['Fiber 100/100','749,–',''],['Fiber 200/200','829,–',''],['Fiber 600/600','899,–','kampanjer ned mot 549,– for 500 Mbit/s'],['Fiber 1000/1000','999,–',''],['Fiber 2500/2500','1 299,–',''],['Etablering (veiledende)','8 900,–','engangs'],['Oppsigelse i binding','gjenværende mnd','engangs']],
+ win:['Fri etablering hos oss – GlobalConnect har veiledende etablering på 8 900,–','TV med valgpoeng er med i pakken – hos GlobalConnect velger kunden TV-leverandør selv','GlobalConnects privatkunder flyttes til Telenor fra høsten 2026 – kunden kan få nye vilkår'],
+ hon:['Billigere rent bredbånd på listepris','Kampanjepriser ned mot 549,– for 500 Mbit/s'],say:'«Hvordan blir det for deg nå som GlobalConnect-kundene flyttes over til Telenor?»'},
+{n:'Trådløst 5G (Telenor/Telia)',d:'telenor.no / telia.no 1.12.2026',h:['Trådløst bredbånd','Kampanje','Deretter'],rows:[
+ ['Telenor 50 / 100','698 / 798,– i 6 mnd','898 / 998,–'],['Telenor 250 / 500','898 / 1 048,– i 6 mnd','1 098 / 1 248,–'],
+ ['Telia 50 / 100','689 / 739,– i 12 mnd','798 / 848,–'],['Telia 250 / 500','839 / 1 039,– i 12 mnd','948 / 1 148,–'],['Telia montering','1 999,–','eller gjør det selv']],
+ win:['Fiber 500/500 for 899,– med TV – trådløst 500 koster 1 048–1 148,– uten TV','Kabel helt inn – ikke delt kapasitet på basestasjonen','Påvirkes ikke av vær eller kveldstrafikk','Fri etablering nå – ingen monteringskostnad'],
+ hon:['Trådløst krever ingen graving','Telenor gir ekstra rabatt med T-We & Streaming'],say:'«Trådløst er en grei løsning. Hvordan fungerer det på kvelden når alle i huset er på samtidig?»'},
+{n:'Starlink',d:'bytt.no okt. 2026',h:['Satellitt','Pris/mnd','Merk'],rows:[['Starlink Bolig 100 Mbit/s','370,–','+ 90,– utstyrsleie = 460,–/mnd'],['Hastighet','80–200 Mbit/s','varierer']],
+ win:['Fiber er stabil uten hindringer, snø eller kø på satellitten','500/500 – Starlink er langt tregere opp','TV-pakke med valgpoeng','Fri etablering nå'],
+ hon:['Starlink er billigere per måned','Ingen bindingstid'],say:'«Starlink er imponerende teknologi. Har du merket forskjell på farten når det er tungt vær eller mye trafikk?»'}];
+let ki=0;
+function drawK(){$('kchips').innerHTML=K.map((k,i)=>`<button aria-pressed="${i===ki}" data-i="${i}">${k.n}</button>`).join('');
+ document.querySelectorAll('#kchips button').forEach(b=>b.onclick=()=>{ki=+b.dataset.i;drawK()});
+ const k=K[ki];$('kcard').innerHTML=`<div class="bc"><h2>${k.n}</h2>
+ <table><thead><tr><th>${k.h[0]}</th><th class="n">${k.h[1]}</th><th>${k.h[2]}</th></tr></thead><tbody>${k.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="sub">${r[2]}</td></tr>`).join('')}</tbody></table>
+ ${k.note?`<div class="note" style="margin-top:14px">${k.note}</div>`:''}<div class="cols"><div><h3>Slik vinner vi</h3><ul class="chk" style="grid-template-columns:1fr">${k.win.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+ <div><h3>Vær ærlig om</h3><ul style="margin:0;padding-left:20px">${k.hon.map(w=>`<li>${w}</li>`).join('')}</ul></div></div><p class="say">${k.say}</p><p class="sub" style="margin-bottom:0">Kilde: ${k.d}. Konkurrentpriser endres ofte og kan variere med adresse.</p></div>`}
+drawK();
+
+// TV-INNHOLD
+const C={st:[['Netflix',60],['Viaplay Standard',150],['Viaplay Basis',50],['Viaplay Start',0],['HBO Max Basis',20],['HBO Max Standard',60],['HBO Max Premium',80],['TV 2 Play',10],['SkyShowtime',30],['FilmFavoritter',15],['Nordisk Film+',10],['Rakuten TV',0],['Altibox X',0]],
+ sp:[['V sport',40],['Max Sport',25],['TV 2 Sport 1 & 2',5],['Eurosport',5]],
+ ka:[['BBC Nordic+',5],['Cartoonito',2],['Love Nature',3],['Disney Channel',3]],
+ li:[['TV6',1],['TV 2 Livsstil',1],['VOX',3],['Discovery Channel',2],['BBC News',1],['CNN International',1],['Cartoon Network',1],['Nickelodeon',2],['Nick Junior',2],['Nicktoons',2],['The HISTORY Channel',2],['HISTORY2',2],['Mezzo',2],['Mezzo Live HD',2],['MTV',2],['National Geographic',2],['National Geographic Wild',2],['VGTV',1],['SVT1',2],['SVT2',2],['TV4 HD',2],['DR 1 HD',2],['DR 2',2],['TV 2 DK',2],['ARD Das Erste',1],['3 Sat',1],['Sat.1',1],['RTL Television',1],['Al-Jazeera',1],['Al Jazeera English',1],['CNBC Europe',1],['TVE Internacional',1],['Euronews',1],['Sky News',1],['TVE 24',1],['Rai Uno',1],['FIGHT SPORTS',3],['Investigation Discovery',1],['Discovery Science',1],['Animal Planet',1],['Visjon Norge',1],['Kanal 10',1],['GOD TV',1],['TV5MONDE',1],['France 2 HD',1],['France 3',1],['Extreme Sports Channel',2],['Nautical Channel HD',3],['Travel Channel',3],['TV Polonia',1],['Norway Live',1],['Viasat Explore',2],['Viasat History HD',2],['Viasat Nature HD',2],['TLC Norge',2],['MyZen TV',2],['Museum TV',2]]};
+const ALWAYS=['NRK1','NRK2','NRK3','TV 2 Direkte','TV 2 Nyheter','TV 2 Zebra','TVNorge','FEM','REX','TV3','TV3+','Heim','Naturkanal1','UATV','Nickelodeon Global','NRK1 Oslo og Viken','NRK1 Vestfold og Telemark','NRK1 Innlandet','NRK1 Tegnspråk','NRK1–3 HD Lydtekst','TV Østfold','TV1ø','Lokal-TV fra hele landet','Peis','Akvarium','Altibox X','Rakuten TV','Viaplay Start'];
+const BUY=[['Prime Video','79,–/mnd'],['Viaplay Standard (uten poeng)','399,–/mnd'],['Viaplay Premium – all sport inkl. Premier League','799,–/mnd'],['V premium – fem Premier League-kanaler + V sport','799,–/mnd'],['Viaplay Premium Pluss – inkl. Mer fotball fra TV 2','849,–/mnd'],['Rikstoto Direkte','195,–/mnd'],['Ekstrapoeng 10 / 25 / 50 / 75 / 100 / 150 / 200','25 / 59 / 99 / 139 / 179 / 269 / 349,–']];
+const allC=Object.values(C).flat();
+const selPts=(pk)=>[...SEL].reduce((s,n)=>s+(pk==='ext'&&n==='Netflix'?0:(allC.find(c=>c[0]===n)||[0,0])[1]),0);
+const selNames=()=>[...SEL].join(', ');
+function drawTV(){for(const k in C){$('sv-'+k).innerHTML=C[k].map(c=>`<button class="sv-i" aria-pressed="${SEL.has(c[0])}" data-n="${esc(c[0])}"><b>${esc(c[0])}</b><span>${c[1]?c[1]+' poeng':'0 poeng – gratis'}</span></button>`).join('')}
+ document.querySelectorAll('.sv-i').forEach(b=>b.onclick=()=>{const n=b.dataset.n;SEL.has(n)?SEL.delete(n):SEL.add(n);drawTV();drawSum()});
+ const p=selPts('std'),pe=selPts('ext'),nf=SEL.has('Netflix');$('pnum').textContent=p+' poeng';$('pbar').style.width=Math.min(100,p/110*100)+'%';
+ $('pfit').textContent=p===0?'Trykk for å velge':p<=60?'Får plass i Standard (60)':(()=>{const n=p-60,pk=[10,25,50,75,100,150,200].find(v=>v>=n),alt=pk?` – eller Standard + ${pk} ekstrapoeng (${XPP[pk]},–/mnd)`:'';return pe<=110?(nf?`Extra: Netflix inkludert, resten ${pe} av 110 poeng`:'Passer i Extra (110)')+alt:`${pe-110} poeng over Extra – kjøp ekstrapoeng`+alt})();
+ $('pdirect').textContent=SEL.size?`Kjøpt direkte ca. ${[...SEL].reduce((s,n)=>s+(DIRECT[n]||0),0)},–/mnd`:''}
+$('always').innerHTML=ALWAYS.map(a=>`<div>${a}</div>`).join('');
+$('buy').innerHTML=BUY.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td></tr>`).join('');
+$('preset').onclick=()=>{SEL.clear();drawTV();drawSum()};
+drawTV();
+
+// MODUS + RUTING
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const mb=$('mode');let kunde=st.get('vf-mode')!=='selger',ht;
+function setMode(k){kunde=k;document.body.classList.toggle('kunde',k);$('modetxt').textContent=k?'Kundevisning · hold for selger':'Selgervisning · trykk for kunde';st.set('vf-mode',k?'kunde':'selger');if(k&&['#konk','#segment'].includes(location.hash))location.hash='pakker'}
+const stop=()=>{clearTimeout(ht);mb.classList.remove('hold')};
+mb.addEventListener('pointerdown',()=>{if(!kunde){setMode(true);return}mb.classList.add('hold');ht=setTimeout(()=>{stop();setMode(false)},800)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>mb.addEventListener(ev,stop));
+mb.addEventListener('contextmenu',e=>e.preventDefault());
+const views=['pakker','tv','tilbud','fordeler','tillegg','vilkar','konk','segment'];
+function route(){const h=location.hash.slice(1);let v=views.includes(h)?h:'pakker';if(kunde&&(v==='konk'||v==='segment'))v='pakker';
+ views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+setMode(kunde);drawCards();route();
+}
+</script>
+</body>
+</html>
