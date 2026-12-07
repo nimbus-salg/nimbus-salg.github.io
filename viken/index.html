@@ -93,7 +93,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
 .brand,.side .foot>span{display:none}.side .foot{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;padding:0;margin:0}.mode{margin:0;background:var(--side);min-height:44px;font-size:13px}main{padding-top:calc(70px + env(safe-area-inset-top))}
 .tab{flex-direction:column;gap:2px;font-size:12px;min-height:56px;padding:6px 6px;flex:1;justify-content:center}}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.price{font-size:36px}table{font-size:14px}}
+@media(max-width:600px){.price{font-size:36px}table{font-size:14px}td,th{padding:10px 6px}td.n,th.n{white-space:normal}.panel{padding:16px 12px;overflow-x:auto}nav.side{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav.side::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:68px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sheet .box{animation:none}.plan{transition:none}.mode.hold i{transition:none}}
 </style>
 </head>
@@ -496,7 +496,7 @@ mb.addEventListener('contextmenu',e=>e.preventDefault());
 const views=['pakker','tv','tilbud','fordeler','tillegg','vilkar','konk','segment'];
 function route(){const h=location.hash.slice(1);let v=views.includes(h)?h:'pakker';if(kunde&&(v==='konk'||v==='segment'))v='pakker';
  views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
- document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});window.scrollTo(0,0)}
+ document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v){t.setAttribute('aria-current','page');const n=t.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:t.offsetLeft-(n.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}else t.removeAttribute('aria-current')});window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 setMode(kunde);drawCards();route();
 }
