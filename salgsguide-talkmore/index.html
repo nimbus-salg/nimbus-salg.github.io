@@ -384,7 +384,7 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
   <div class="note s">Si <b>«nedjustert hastighet»</b> om ubegrenset etter 100 GB – aldri «struping». Kunden kan fortsatt surfe, bare saktere.</div>
 </section>
 
-<p class="stamp k">Priser per desember 2026. Med forbehold om endringer – endelig pris står i bestillingen.</p><p class="stamp s">Listepriser sjekket mot talkmore.no 1. desember 2026. Rabattnivåer fra Nimbus-porteføljen. Rabattpriser er avrundet for muntlig bruk – bestillingsløsningen gjelder.</p>
+<p class="stamp k">Priser per desember 2026. Med forbehold om endringer – endelig pris står i bestillingen.</p><p class="stamp s">Listepriser sjekket mot talkmore.no 1. desember 2026. Rabattnivåer fra Nimbus-porteføljen. Rabattpriser vises med øre, slik som i salgsportalen – bestillingsløsningen gjelder.</p>
 </main>
 </div>
 
@@ -392,7 +392,7 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
 
 <script>
 {
-const kr=n=>n.toLocaleString('nb-NO',{maximumFractionDigits:0})+',–';
+const kr=n=>{n=Math.round(n*100)/100;return Number.isInteger(n)?n.toLocaleString('nb-NO')+',–':n.toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2})};
 const plans=[
  {n:'1 GB',p:249,b:'5 GB',bp:'1 GB',x:2},
  {n:'5 GB',p:299,b:'25 GB',bp:'5 GB',x:3},
@@ -404,7 +404,7 @@ const plans=[
 const fam=[
  {n:'5 GB',p:219,b:'0,5 GB',x:2},{n:'10 GB',p:319,b:'1 GB',x:4},{n:'20 GB',p:439,b:'2 GB',x:4,fav:1},
  {n:'40 GB',p:589,b:'4 GB',x:5},{n:'80 GB',p:689,b:'8 GB',x:10},{n:'Ubegrenset',p:839,unl:1}];
-const MEM=210,R=(p,d)=>Math.round(p*(1-d));
+const MEM=210,R=(p,d)=>Math.round(p*(1-d)*100)/100;
 let disc=0,fi=2,cnt=2,fdisc=0,xg=0,fxg=0;
 const $=id=>document.getElementById(id);
 const sheet=$('sheet'),sb=$('sbody');
