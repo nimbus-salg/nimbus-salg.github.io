@@ -117,7 +117,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
 <section class="view" id="v-pakker">
   <h1>Fiber fra Viken Fiber</h1>
   <p class="lead">Like rask opp som ned, med TV og strømming fra Altibox. Nå med fri etablering. Trykk på en pakke for å se hva som er med.</p>
-  <div class="ctl s"><div class="lab">Selger: velg kampanjen du vil vise kunden – Altibox Standard</div><div class="seg stdc" role="group" aria-label="Kampanje Altibox Standard"><button aria-pressed="true" data-c="899">899,–</button><button aria-pressed="false" data-c="999">999,–</button><button aria-pressed="false" data-c="1099">1 099,–</button></div></div>
+  <div class="ctl s"><div class="lab">Selger: velg kampanjen du vil vise kunden – Standard / Extra</div><div class="seg stdc" role="group" aria-label="Kampanje Standard og Extra"><button aria-pressed="true" data-c="0">899 / 1 519</button><button aria-pressed="false" data-c="100">999 / 1 619</button><button aria-pressed="false" data-c="200">1 099 / 1 719</button></div></div>
   <div class="row"><div class="seg" id="kind" role="group" aria-label="Type">
     <button aria-pressed="true" data-k="tv">TV + internett</button><button aria-pressed="false" data-k="bb">Kun bredbånd</button></div></div>
   <div class="grid" id="cards"></div>
@@ -175,7 +175,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
   <div class="s">
     <p class="lead">Sett sammen tilbudet med kunden. Tilbudet lagres ikke – kopier det før du går til neste dør.</p>
     <div class="row"><input id="oname" placeholder="Kundens fornavn (valgfritt)" autocomplete="off" style="flex:1;min-width:200px"><select id="opk" aria-label="Pakke" style="min-width:260px"></select></div>
-    <div class="ctl s" id="ostdctl" style="margin:4px 0 14px"><div class="lab">Kampanje på Altibox Standard</div><div class="seg stdc" role="group" aria-label="Kampanje Altibox Standard"><button aria-pressed="true" data-c="899">899,–</button><button aria-pressed="false" data-c="999">999,–</button><button aria-pressed="false" data-c="1099">1 099,–</button></div></div>
+    <div class="ctl s" id="ostdctl" style="margin:4px 0 14px"><div class="lab">Kampanje – Standard / Extra</div><div class="seg stdc" role="group" aria-label="Kampanje Standard og Extra"><button aria-pressed="true" data-c="0">899 / 1 519</button><button aria-pressed="false" data-c="100">999 / 1 619</button><button aria-pressed="false" data-c="200">1 099 / 1 719</button></div></div>
     <h2>Ekstrapoeng</h2>
     <div class="row"><select id="oxp" aria-label="Ekstrapoeng" style="min-width:200px"><option value="0">Ingen ekstrapoeng</option><option value="10">+10 poeng – 25,–/mnd</option><option value="25">+25 poeng – 59,–/mnd</option><option value="50">+50 poeng – 99,–/mnd</option><option value="75">+75 poeng – 139,–/mnd</option><option value="100">+100 poeng – 179,–/mnd</option><option value="150">+150 poeng – 269,–/mnd</option><option value="200">+200 poeng – 349,–/mnd</option></select>
     <label class="sub">Pris <input id="oxpp" type="number" inputmode="numeric" placeholder="kr/mnd" style="width:120px"> kr/mnd</label><span class="sub" id="oxphint"></span></div>
@@ -219,7 +219,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
   <h1>Vilkår</h1>
   <p class="lead">De viktigste vilkårene samlet. Trykk for å åpne. Fullstendige vilkår ligger hos Altibox, og din ordrebekreftelse gjelder alltid.</p>
   <details class="v hl" open><summary>Kampanjen</summary><div class="in"><ul>
-    <li>Kampanjepris i 12 måneder: Altibox Standard fra 899,– (deretter 1 389,–), Altibox Extra 1 519,– (deretter 2 009,–), Kun bredbånd 100,– under ordinær pris</li>
+    <li>Kampanjepris i 12 måneder: Altibox Standard fra 899,– (deretter 1 389,–), Altibox Extra fra 1 519,– (deretter 2 009,–), Kun bredbånd 100,– under ordinær pris</li>
     <li>12 måneders bindingstid</li>
     <li>Fri etablering – du betaler ingenting for tilknytningen</li>
     <li>Etter 12 måneder gjelder veiledende pris: Altibox Standard 1 389,–, Altibox Extra 2 009,–, Fiberbredbånd 899–1 419,– etter hastighet</li>
@@ -500,15 +500,15 @@ function route(){const h=location.hash.slice(1);let v=views.includes(h)?h:'pakke
  views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v){t.setAttribute('aria-current','page');const n=t.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:t.offsetLeft-(n.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}else t.removeAttribute('aria-current')});window.scrollTo(0,0)}
 addEventListener('hashchange',route);
-const STDC=[899,999,1099];
+const STDC=[0,100,200];
 function optPk(){const v=$('opk').value;$('opk').innerHTML='<optgroup label="TV + internett">'+TV.map(p=>`<option value="${p.id}">${p.n} – ${kr(p.c)}</option>`).join('')+'</optgroup><optgroup label="Kun bredbånd">'+BB.map(p=>`<option value="${p.id}">${p.n} – ${kr(p.c)}</option>`).join('')+'</optgroup>';if(v)$('opk').value=v}
-function stdVis(){$('ostdctl').style.display=$('opk').value==='std'?'':'none'}
-function setStd(v,init){if(!STDC.includes(v))v=899;TV[0].c=v;st.set('vf-std',v);
+function stdVis(){$('ostdctl').style.display=['std','ext'].includes($('opk').value)?'':'none'}
+function setStd(v,init){if(!STDC.includes(v))v=0;TV[0].c=899+v;TV[1].c=1519+v;st.set('vf-camp',v);
  document.querySelectorAll('.stdc button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===v));
  optPk();drawCards();if(!init)try{drawSum()}catch(e){}}
 document.querySelectorAll('.stdc button').forEach(b=>b.onclick=()=>setStd(+b.dataset.c));
 $('opk').addEventListener('change',stdVis);
-setStd(+st.get('vf-std')||899,1);stdVis();
+setStd(+st.get('vf-camp')||0,1);stdVis();
 setMode(kunde);drawCards();route();
 }
 </script>
