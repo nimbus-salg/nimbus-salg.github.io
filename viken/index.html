@@ -220,7 +220,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
 <section class="view" id="v-vilkar">
   <h1>Vilkår</h1>
   <p class="lead">De viktigste vilkårene samlet. Trykk for å åpne. Fullstendige vilkår ligger hos Altibox, og din ordrebekreftelse gjelder alltid.</p>
-  <details class="v hl" open><summary>Kampanjen</summary><div class="in"><ul>
+  <details class="v hl" open><summary>Kampanjen</summary><div class="in"><ul id="vkamp">
     <li>Kampanjepris i 12 måneder: Altibox Standard fra 899,– (deretter 1 389,–), Altibox Extra fra 1 519,– (deretter 2 009,–), Kun bredbånd 100,– under ordinær pris</li>
     <li>12 måneders bindingstid</li>
     <li>Fri etablering – du betaler ingenting for tilknytningen</li>
@@ -372,6 +372,16 @@ const Q={dek:0,fj:0,wifi:0,trygg:0};
 function drawAdd(){$('oadd').innerHTML=ADD.map(a=>`<div class="addon"><span>${a[1]}<br><small class="sub">${a[2]}</small></span><button data-a="${a[0]}" data-s="-1" aria-label="Færre">−</button><b>${Q[a[0]]}</b><button data-a="${a[0]}" data-s="1" aria-label="Flere">+</button></div>`).join('');
  document.querySelectorAll('#oadd button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;Q[a]=Math.max(0,Math.min(a==='trygg'?1:a==='wifi'?4:6,Q[a]+ +b.dataset.s));drawAdd();drawSum()})}
 const EST={ft:1990,ns:9990};
+function drawVilkar(){const el=$('vkamp');if(!el)return;let g={s:'ft',fri:1,egen:1};try{g=SEG}catch(e){}
+ const d=BB[0].o-BB[0].c,ev=estVal(),L=[];
+ L.push(`Kampanjepris i 12 måneder: Altibox Standard ${kr(TV[0].c)} (deretter ${kr(TV[0].o)}), Altibox Extra ${kr(TV[1].c)} (deretter ${kr(TV[1].o)})`);
+ L.push(d?`Kun bredbånd: ${kr(d)} under veiledende pris i 12 måneder`:'Kun bredbånd: veiledende pris – ingen kampanjerabatt');
+ L.push('12 måneders bindingstid');
+ L.push(g.fri?`Fri etablering – du betaler ingenting for tilknytningen${ev?' (ordinært '+kr(ev)+')':''}`:(ev?`Etablering: ${kr(ev)} engangs`:'Etablering: pris etter område'));
+ if(g.s!=='ilp')L.push(g.egen?'Ingen egeninnsats – vi graver til husveggen, installerer og monterer':'Egeninnsats: Viken Fiber legger kabel frem til tomtegrensen – du graver selv inn til husveggen');
+ L.push(`Etter 12 måneder gjelder veiledende pris: Altibox Standard ${kr(TV[0].o)}, Altibox Extra ${kr(TV[1].o)}, Fiberbredbånd ${kr(BB[0].o).replace(',–','')}–${kr(BB[BB.length-1].o)} etter hastighet`);
+ L.push('Oppstart kan utsettes inntil 12 måneder fra bestilling – avtal med kundeservice før installasjonsdato','Hastighetene er utstyrsbetinget','Opplevd hastighet kan ligge under oppgitt linjehastighet');
+ el.innerHTML=L.map(x=>`<li>${x}</li>`).join('')}
 function estVal(){try{return EST[SEG.s]||0}catch(e){return 0}}
 function estAmt(){try{return SEG.fri?0:estVal()}catch(e){return 0}}
 function calc(){const p=ALL.find(x=>x.id===$('opk').value),isTV=!!TV.find(x=>x.id===p.id);
@@ -508,11 +518,11 @@ function optPk(){const v=$('opk').value;$('opk').innerHTML='<optgroup label="TV 
 function stdVis(){const v=$('opk').value,tv=['std','ext'].includes(v);$('ostdctl').style.display='';$('ostdctl').querySelector('.stdc').style.display=tv?'':'none';$('ostdctl').querySelector('.bbc').style.display=tv?'none':''}
 function setBB(d,init){if(![0,100].includes(d))d=100;BB.forEach(p=>p.c=p.o-d);st.set('vf-bb',d);
  document.querySelectorAll('.bbc button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===d));
- optPk();drawCards();if(!init)try{drawSum()}catch(e){}}
+ optPk();drawCards();drawVilkar();if(!init)try{drawSum()}catch(e){}}
 document.querySelectorAll('.bbc button').forEach(b=>b.onclick=()=>setBB(+b.dataset.b));
 function setStd(v,init){if(!STDC.includes(v))v=0;TV[0].c=899+v;TV[1].c=1519+v;st.set('vf-camp',v);
  document.querySelectorAll('.stdc button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===v));
- optPk();drawCards();if(!init)try{drawSum()}catch(e){}}
+ optPk();drawCards();drawVilkar();if(!init)try{drawSum()}catch(e){}}
 document.querySelectorAll('.stdc button').forEach(b=>b.onclick=()=>setStd(+b.dataset.c));
 $('opk').addEventListener('change',stdVis);
 const SEGP={ilp:{fri:1,egen:0},ft:{fri:1,egen:1},ns:{fri:1,egen:1}};
@@ -520,7 +530,7 @@ let SEG={s:'ft',fri:1,egen:1};try{const v=JSON.parse(st.get('vf-seg')||'null');i
 function applySeg(init){document.body.classList.toggle('seg-ilp',SEG.s==='ilp');document.body.classList.toggle('nofri',!SEG.fri);document.body.classList.toggle('noegen',!SEG.egen);st.set('vf-seg',JSON.stringify(SEG));
  document.querySelectorAll('.segc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===SEG.s));
  document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-pressed',!!SEG[b.dataset.t]));
- if(!init){try{drawSum()}catch(e){}try{drawCards()}catch(e){}}}
+ try{drawVilkar()}catch(e){}if(!init){try{drawSum()}catch(e){}try{drawCards()}catch(e){}}}
 document.querySelectorAll('.segc button').forEach(b=>b.onclick=()=>{SEG={s:b.dataset.s,...SEGP[b.dataset.s]};applySeg()});
 document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{SEG[b.dataset.t]=SEG[b.dataset.t]?0:1;applySeg()});
 applySeg(1);
