@@ -186,8 +186,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
     <div class="addons" id="oadd"></div>
     <h2>Hva betaler kunden i dag for TV og internett?</h2>
     <div class="row"><input id="otoday" type="number" inputmode="numeric" placeholder="kr/mnd" style="width:160px"><span class="sub">Ta gjerne utgangspunkt i siste faktura.</span></div>
-    <div class="row"><input id="omail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="Kundens e-post (valgfritt)" style="flex:1;min-width:220px"><button class="btn alt" id="osend">Send på e-post</button></div>
-    <div class="row"><button class="btn" id="ocopy">Kopier tilbudet</button><button class="btn ghost" id="oclear">Nytt tilbud</button></div>
+    <div class="row"><button class="btn alt" id="ocopy">Kopier tilbudet</button><button class="btn ghost" id="oclear">Nytt tilbud</button></div>
   </div>
   <div class="offer-box" id="osum" aria-live="polite"></div>
 </section>
@@ -404,12 +403,8 @@ function xpHint(){const p=ALL.find(x=>x.id===$('opk').value);if(!p.pts){$('oxphi
 const XP={10:25,25:59,50:99,75:139,100:179,150:269,200:349};
 $('oxp').addEventListener('change',()=>{$('oxpp').value=XP[$('oxp').value]||'';drawSum()});
 $('opk').addEventListener('change',xpHint);
-$('oclear').onclick=()=>{$('omail').value='';$('oxp').value='0';$('oxpp').value='';Q.dek=0;Q.fj=0;$('oname').value='';$('otoday').value='';$('opk').selectedIndex=0;drawAdd();drawSum()};
+$('oclear').onclick=()=>{$('oxp').value='0';$('oxpp').value='';Q.dek=0;Q.fj=0;$('oname').value='';$('otoday').value='';$('opk').selectedIndex=0;drawAdd();drawSum()};
 function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2c2c2c;color:#fff;padding:12px 20px;border-radius:12px;font-weight:500;z-index:30';document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
-$('osend').onclick=()=>{const to=$('omail').value.trim();
- if(to&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){toast('Sjekk e-postadressen');$('omail').focus();return}
- const nm=$('oname').value.trim(),sub=`Tilbud fra Viken Fiber${nm?' til '+nm:''}`;
- location.href=`mailto:${encodeURIComponent(to).replace(/%40/g,'@')}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(offerTxt())}`};
 function offerTxt(){const c=calc(),nm=$('oname').value.trim();
  return [`Tilbud fra Viken Fiber${nm?' til '+nm:''}`,'',(c.p.c<c.p.o?`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd i 12 mnd (deretter veiledende ${kr(c.p.o)}/mnd)`:`• ${c.p.n} (${c.p.sp}): ${kr(c.p.c)}/mnd`),c.dek?`• Ekstra dekoder × ${c.dek}: ${kr(69*c.dek)}/mnd + ${kr(299*c.dek)} oppstart`:'',c.fj?`• Ekstra fjernkontroll × ${c.fj}: ${kr(149*c.fj)}`:'',c.wifi?`• Altibox Wifi Overalt × ${c.wifi}: ${kr(49*c.wifi)}/mnd + 299,– oppstart`:'',c.tr?'• Altibox Trygg: 149,–/mnd':'',c.xp?`• Ekstrapoeng +${c.xp}${c.xpp?': '+kr(c.xpp)+'/mnd':''}`:'',c.isTV&&SEL.size?`• Valgt TV-innhold: ${selNames()} (${selPts(c.p.id)} av ${c.p.pts+c.xp} poeng)`:'',(SEG.fri?'• Etablering: 0,–'+(estVal()?' (ordinært '+kr(estVal())+')':''):(c.est?'• Etablering: '+kr(c.est)+' engangs':'')),(SEG.egen?'• Ingen egeninnsats: vi graver til husveggen, installerer og monterer':'• Egeninnsats: Viken legger kabel frem til tomtegrensen – du graver selv inn til husveggen'),'• Oppstart kan utsettes inntil 12 måneder fra bestilling','',`Totalt per måned: ${kr(c.mnd)}`,c.t&&c.them>c.y1?`Du sparer ca. ${kr(c.them-c.y1)} det første året.`:'',(c.p.c<c.p.o?'Kampanjepris i 12 måneder med 12':'12')+' måneders binding. Priser per desember 2026, med forbehold om endringer.'].filter(Boolean).join('\n');}
 $('ocopy').onclick=async()=>{const txt=offerTxt();
