@@ -131,7 +131,6 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
     <button aria-pressed="false" data-r="0.15">−15 %</button>
     <button aria-pressed="false" data-r="0.25">−25 %</button>
     <button aria-pressed="false" data-r="0.3">U30 −30 %</button>
-    <button aria-pressed="false" data-r="0.2">OBOS / NAF −20 %</button>
   </div><div class="seg"><button id="xgb" aria-pressed="false">+ ekstra GB</button></div></div></div>
   <div class="grid" id="plans"></div>
   <h2>Alltid inkludert</h2>
@@ -151,7 +150,7 @@ select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;borde
       <div class="step"><button id="minus" aria-label="Færre">−</button><b id="cnt">2</b><button id="plus" aria-label="Flere">+</button></div>
       <div class="ctl s" style="margin:20px 0 0"><div class="lab">Selger: tilbud</div><div class="row" style="margin:0"><div class="seg" id="frab" role="group" aria-label="Familierabatt">
         <button aria-pressed="true" data-r="0">Ordinær</button>
-        <button aria-pressed="false" data-r="0.1">−10 % / OBOS / NAF</button>
+        <button aria-pressed="false" data-r="0.1">−10 %</button>
         <button aria-pressed="false" data-r="0.2">−20 %</button>
       </div><div class="seg"><button id="fxgb" aria-pressed="false">+ ekstra GB</button></div></div></div>
       <button class="btn alt s" id="faddo" style="margin-top:14px">Legg familien til i tilbud</button>
@@ -456,8 +455,7 @@ const perks=[
  {v:'4 %',n:'Trumf',t:'Av mobilfakturaen hver måned',d:`<li>Utbetales ca. den 6. hver måned</li><li>Faktura må betales innen 90 dager</li><li>Ett Trumf-medlemskap per faktura</li><li>Kobles i appen: Faktura → Bonus og rabatter</li></ul><h2>Velkomstgave 500,–</h2><ul class="chk"><li>Kunden må portere nummeret fra en annen operatør</li><li>Nummeret kan ikke ha vært hos Talkmore siste 3 mnd</li><li>Utbetales etter 2 måneder som kunde</li><li class="s">Må bestilles digitalt på talkmore.no/trumf – ikke via selger</li>`},
  {v:'3 %',n:'Norwegian Reward',t:'Tilbake i CashPoints hver måned',d:`<li>Velkomst: 500 CashPoints etter to betalte fakturaer</li><li>Medlemsnummer registreres i bestillingen</li><li>Kan ikke kombineres med Trumf</li>`},
  {v:'U30',n:'Under 30',t:'Lavere pris for deg under 30',d:`<li>Alle nye kunder under 30 år</li><li class="s">Dørsalgsporteføljen: 30 % – nettsiden: 20 %</li><li>Gjelder fast månedspris på enkeltabonnement</li><li>Gjelder ikke familie</li><li>Under 13: egen redusert pris på 1 GB</li>`},
- {v:'−20 / −10 %',n:'OBOS og NAF',t:'Enkelt −20 %, familie −10 %',d:`<li>Enkelt: 20 % på ett abonnement per medlemsnummer</li><li>Familie: 10 % av totalsummen</li><li>Medlemsnummer registreres ved bestilling</li><li>Kan ikke kombineres med U30 eller andre prisrabatter</li><li>Kan kombineres med Trumf eller Norwegian</li>`},
- {v:'500,–',n:'Verving',t:'Til både verver og vervet',d:`<li>Ingen grense på antall vervinger</li><li>Kun abonnement med fast månedspris</li><li>Kan kombineres med U30 og OBOS</li><li>Kan ikke kombineres med velkomstgaver</li>`},
+ {v:'500,–',n:'Verving',t:'Til både verver og vervet',d:`<li>Ingen grense på antall vervinger</li><li>Kun abonnement med fast månedspris</li><li>Kan kombineres med U30</li><li>Kan ikke kombineres med velkomstgaver</li>`},
  {v:'1000,–',n:'Mobilrabatt',t:'På ny mobil i nettbutikken',d:`<li>Gjelder alle Talkmore-kunder</li><li>Fri frakt, delbetaling med Klarna</li><li>Maks én telefon per år</li><li>Kan kjøpes så snart kunden har passord til appen</li>`},
  {v:'5×',n:'Databoost',t:'Gratis datapakker hvert år',d:`<li>Hver pakke = abonnementets datamengde, varer 7 dager</li><li>10 GB-abonnement gir 50 GB ekstra i året</li><li>Aktiveres i appen under «Få mer»</li><li>Nullstilles 1. januar</li><li>Gjelder ikke Ubegrenset eller Mobilt Bredbånd</li>`},
  {v:'12 mnd',n:'Data Rollover',t:'Ubrukt data blir med videre',d:`<li>Overføres den 1. hver måned</li><li>Maks like mye som abonnementets datamengde</li><li>Gyldig i 12 måneder</li><li>Tips: porter sent i måneden</li>`},
@@ -465,7 +463,7 @@ const perks=[
 $('tiles').innerHTML=perks.map((p,i)=>`<button class="tile" data-i="${i}"><span class="v">${p.v}</span><span class="n">${p.n}</span><span class="sub">${p.t}</span></button>`).join('');
 document.querySelectorAll('#tiles .tile').forEach(b=>b.onclick=()=>{const p=perks[+b.dataset.i];open(`<div class="big" style="color:var(--hi)">${p.v}</div><h1 style="margin-top:8px">${p.n}</h1><p class="lead">${p.t}</p><ul class="chk">${p.d}</ul>`)});
 
-const combo=[['Trumf 4 % + OBOS / NAF / U30',1],['Norwegian 3 % + OBOS / NAF / U30',1],['Verving + U30 eller OBOS',1],['Databoost + Trumf eller Norwegian',1],['Trumf + Norwegian',0],['OBOS + NAF',0],['OBOS / NAF + U30',0],['Verving + velkomstgave (f.eks. Trumf 500,–)',0],['To velkomstgaver',0],['Prisrabatt + Holdback-rabatt',0]];
+const combo=[['Trumf 4 % + U30',1],['Norwegian 3 % + U30',1],['Verving + U30',1],['Databoost + Trumf eller Norwegian',1],['Trumf + Norwegian',0],['Verving + velkomstgave (f.eks. Trumf 500,–)',0],['To velkomstgaver',0],['Prisrabatt + Holdback-rabatt',0]];
 $('combo').querySelector('tbody').innerHTML=combo.map(c=>`<tr><td>${c[0]}</td><td class="n ${c[1]?'yes':'nope'}">${c[1]?'Ja':'Nei'}</td></tr>`).join('');
 
 const addons=[['Digital Trygghet','Ekstra trygghet på nett','69,–/mnd'],['Data-SIM','Bruk dataen i iPad, PC eller ruter','79,–/mnd'],['Tvilling-SIM','Samme nummer på to telefoner','79,–/mnd'],['Ring til Europa','Fri tale/SMS fra Norge til 47+ land','99,–/mnd'],['Hastighetsreload','Full fart igjen på Ubegrenset enkelt','299,–'],['Fysisk SIM','Nytt kort, engangspris','99,–'],['eSIM','Digitalt SIM-kort','0,–'],['Full Kontroll','Sperrer og varsler, forutsigbar faktura','Gratis'],['Nettvern','Varsler om falske sider i Telenor-nettet','Gratis'],['WiFi-tale','Ring via WiFi ved dårlig innendørsdekning','Gratis']];
@@ -475,7 +473,7 @@ $('packs').innerHTML=[['1 GB',79],['3 GB',149],['10 GB',299]].map(p=>`<div class
 $('why').innerHTML=[['99 %','Telenor-dekning','Av befolkningen med 4G og 5G – over 8 000 basestasjoner, flest i Norge'],['#1','På Bytt.no','Norges største sammenligningstjeneste'],['0 mnd','Binding','Og ingen pris som hopper opp etter 12 måneder'],['Topp','Kundeservice','EPSI rangerer Talkmore øverst på enkelhet'],['Inkl.','Sikkerhet fra Telenor','Nettvern, Nettslett, Svindel- og nummervarsel'],['Appen','Full kontroll','Se forbruk, bytt abonnement og kjøp data selv']].map(w=>`<div class="tile" style="cursor:default"><span class="v">${w[0]}</span><span class="n">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('');
 
 // ---------- TILBUD ----------
-const EL=[['Ordinær',0],['−15 %',.15],['−25 %',.25],['U30 −30 %',.3],['OBOS/NAF −20 %',.2]],FL=[['Ordinær',0],['−10 % / OBOS / NAF',.1],['−20 %',.2]];
+const EL=[['Ordinær',0],['−15 %',.15],['−25 %',.25],['U30 −30 %',.3]],FL=[['Ordinær',0],['−10 %',.1],['−20 %',.2]];
 const ADD=[['dsim','Data-SIM',79],['tsim','Tvilling-SIM',79],['dt','Digital Trygghet',69],['eu','Ring til Europa',99]];
 let O={lines:[],add:{dsim:0,tsim:0,dt:0,eu:0}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -544,7 +542,7 @@ const K=[
  win:['Samme nett, lavere pris: 5 GB 299,– mot 399,–','Ubegrenset Maksimal 649,– mot Sikre Mobil 699,–','Familie med ekte datadeling i stedet for rabatt per abonnement'],
  hon:['Sikre Mobil har svindelforsikring, ID-vakt og kredittvakt'],say:'Kun aktuelt i husstander der flertallet hentes fra andre operatører.'},
 {n:'PlussMobil',net:'Telenor-nett',cov:0,d:'1.12.2026',rows:[['0,5 GB','98,–',''],['2 GB','148,–',''],['4 GB','168,–',''],['8 GB','198,–',''],['Fri Data Start · 10 Mbit/s','298,–',''],['Fri Data Smart · 50 Mbit/s','358,–',''],['Fri Data Standard · 150 Mbit/s','398,–',''],['Familie 10 / 25 GB (2 pers.)','428 / 528,–','+114 per ekstra medlem']],
- win:['Dekning er lik – selg fordelene: Trumf, Norwegian, OBOS/NAF, verving','Databoost og mobilrabatt 1000,–','Familie: personlig rollover, Full Kontroll og barnemodus','PlussMobil har «fri tale» med tak på 5000 min'],
+ win:['Dekning er lik – selg fordelene: Trumf, Norwegian, verving','Databoost og mobilrabatt 1000,–','Familie: personlig rollover, Full Kontroll og barnemodus','PlussMobil har «fri tale» med tak på 5000 min'],
  hon:['Skarpeste familiekonkurrent: delt pott på Telenor-nett, billigere per medlem','Billigere på ren pris'],say:'«PlussMobil går på samme nett som oss. Forskjellen er alt du får i tillegg – la meg vise deg fordelene.»'},
 {n:'Trøndermobil',net:'Telenor-nett',cov:0,d:'1.12.2026',rows:[['1 GB','99,–',''],['8 GB','197,–',''],['Fri data','297,–','']],
  win:['Dekning er lik – selg fordelene og familieløsningen','Databoost, Data Rollover og sikkerhetstjenester','Kundeservice og app med full kontroll'],hon:['Rangert billigst på bytt.no'],say:'«Trøndermobil er rimelige. Hos oss betaler du litt mer – og får mer tilbake.»'},
