@@ -90,7 +90,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
 @media(max-width:900px){.seg3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stamp{font-size:13px;color:var(--mute);margin-top:40px}
 @media all{.app{grid-template-columns:minmax(0,1fr)}main{margin:0 auto}nav.side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10;gap:2px}
-.brand,.side .foot>span{display:none}.side .foot{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;padding:0;margin:0}.mode{margin:0;background:var(--side);min-height:44px;font-size:13px}main{padding-top:calc(70px + env(safe-area-inset-top))}
+.brand,.side .foot>span,body>.foot>span{display:none}.side .foot,body>.foot{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;padding:0;margin:0;z-index:30}.mode{margin:0;background:var(--side);min-height:44px;font-size:13px}main{padding-top:calc(70px + env(safe-area-inset-top))}
 .tab{flex-direction:column;gap:2px;font-size:12px;min-height:56px;padding:6px 6px;flex:1;justify-content:center}}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.price{font-size:36px}table{font-size:14px}td,th{padding:10px 6px}td.n,th.n{white-space:normal}.panel{padding:16px 12px;overflow-x:auto}nav.side{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav.side::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:68px;font-size:11px}}
@@ -590,6 +590,7 @@ document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{SEG[b.dataset.t]=SEG[
 applySeg(1);
 setStd(+st.get('vf-camp')||0,1);{const b=st.get('vf-bb');setBB(b===null?100:+b,1)}stdVis();
 document.querySelectorAll('#kjump button').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.j);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})});
+(function(){const f=document.querySelector('.foot'),home=f&&f.parentElement,mq=matchMedia('(max-width:900px)');function place(){if(!f)return;if(mq.matches){if(f.parentElement!==document.body)document.body.appendChild(f)}else if(f.parentElement!==home)home.appendChild(f)}place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place)})();
 setMode(kunde);drawCards();route();
 }
 </script>
