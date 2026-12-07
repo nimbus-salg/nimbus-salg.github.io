@@ -505,7 +505,7 @@ function calcOffer(){const L=O.lines.map(lc),A=ADD.filter(a=>O.add[a[0]]).map(a=
  const them24=t?(lt&&ln?t*ln+lt*(24-ln):t*24):0;return{L,A,tot,ord,t,them24,us24:tot*24}}
 function drawSum(){const c=calcOffer(),nm=$('oname').value.trim();
  $('otitle').textContent=nm?'Tilbud til '+nm:'Ditt tilbud';
- if(!c.L.length&&!c.A.length){$('osum').innerHTML='<div class="mut">Selgeren setter sammen tilbudet ditt her.</div>';return}
+ if(!c.L.length&&!c.A.length){$('osum').innerHTML='<div class="mut k">Tomt tilbud – sett sammen tilbud i selgervisning</div><div class="mut s">Tomt tilbud – legg til abonnementer over.</div>';return}
  const sav=c.them24-c.us24;
  $('osum').innerHTML=`<div class="mut">Totalt per måned</div><div class="big">${kr(c.tot)}</div>${c.ord>c.tot?`<div class="mut">Ordinær pris ${kr(c.ord)} · du sparer ${kr((c.ord-c.tot)*12)} i året</div>`:''}
  <ul>${c.L.map(l=>`<li><span>${esc(l.name)}${l.x?` <span class="mut">· +${l.x} GB ekstra/mnd</span>`:''}</span><b>${kr(l.pr)}</b></li>`).join('')}${c.A.map(a=>`<li><span>${esc(a.name)}${a.eu?' <span class="mut">· første måned gratis</span>':''}</span><b>${kr(a.pr)}</b></li>`).join('')}</ul>
