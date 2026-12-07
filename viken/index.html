@@ -109,6 +109,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
   <a class="tab" href="#vilkar" data-v="vilkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Vilkår</a>
   <a class="tab s" href="#konk" data-v="konk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Konkurrenter</a>
   <a class="tab s" href="#segment" data-v="segment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M16 17v3M8 17v3"/></svg>Segmenter</a>
+  <a class="tab s" href="#komp" data-v="komp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Kompendium</a>
   <div class="foot"><span class="s">Priser: vikenfiber.no og kampanje per 1.12.2026.</span><span class="k">Priser per desember 2026, med forbehold om endringer.</span>
   <button class="mode" id="mode"><i></i><span id="modetxt">Kundevisning</span></button></div>
 </nav>
@@ -294,6 +295,44 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
   <div class="note" style="margin:0 0 18px"><b>Prisene kan variere.</b> Konkurrentprisene er hentet fra leverandørenes egne nettsider og bytt.no. Kampanjer og priser endres ofte og kan avhenge av adressen – be gjerne kunden vise siste faktura.</div>
   <div class="chips" id="kchips"></div>
   <div id="kcard"></div>
+</section>
+
+<section class="view s" id="v-komp">
+  <h1>Kompendium</h1>
+  <p class="lead">Kun for selger. Håndbok om fiber, Altibox, partnerskapet, ord og uttrykk – og hvordan installasjon og graving foregår.</p>
+  <h2>Fiber</h2>
+  <details class="v" open><summary>Hva er fiber?</summary><div class="in"><ul><li>Data sendes som lys gjennom tynne glasstråder – ikke som strøm i kobber</li><li>Like rask opp- som nedlastning (symmetrisk), f.eks. 500/500</li><li>Lav forsinkelse (ping) og stabilt – påvirkes ikke av vær eller hvor mange som bruker nettet i nabolaget</li><li>Kapasitet for fremtiden: hastigheten kan økes uten ny kabel</li></ul></div></details>
+
+  <details class="v"><summary>Fiber mot andre løsninger</summary><div class="in"><ul><li><b>Kobber/ADSL:</b> gammel telefonlinje – lav hastighet, fases ut</li><li><b>Hybridfiber (kabel-TV-nett):</b> fiber til området, koaks inn i huset – ofte høy nedlastning, men lav opplastning</li><li><b>Trådløst 4G/5G:</b> deler kapasitet med andre på basestasjonen, påvirkes av vegger, vær og kø</li><li><b>Satellitt:</b> høyere ping, påvirkes av vær og fri sikt</li><li>Spør kunden: «Er det fiber helt inn, eller kabel-TV-nett?» – svaret avgjør sammenligningen</li></ul></div></details>
+
+  <details class="v"><summary>Wifi – det kunden faktisk merker</summary><div class="in"><ul><li>Fiberen leverer hastigheten til hjemmesentralen – wifi avgjør hva kunden får ut i rommene</li><li>Tykke vegger, betong og etasjer svekker wifi</li><li>Store hus (ca. 80–170 m² og mer) trenger ofte ekstra punkt – Altibox Wifi Overalt</li><li>Kablet tilkobling gir best fart til TV, PC og spill</li></ul></div></details>
+
+  <h2>Altibox og partnerskapet</h2>
+  <details class="v"><summary>Hvem er Altibox?</summary><div class="in"><ul><li>Altibox er merkevaren for internett, TV og telefoni over fiber, levert siden 2002</li><li>Altibox er en del av Lyse-konsernet (Lyse Tele), sammen med ice</li><li>Altibox står for produktene: TV-plattform, strømmetjenester, apper og utstyr</li><li>Altibox er Norges største leverandør av fiberbredbånd</li></ul></div></details>
+
+  <details class="v"><summary>Altibox-partnerskapet</summary><div class="in"><ul><li>Nærmere 40 lokale og regionale fiberselskaper i Norge og Danmark leverer Altibox-tjenester</li><li>Partnerne bygger og eier fibernettet i sitt område – Altibox leverer tjenestene</li><li>Partnerskapet har over 900 000 aktive kunder</li></ul></div></details>
+
+  <details class="v"><summary>Viken Fiber</summary><div class="in"><ul><li>Viken Fiber bygger og drifter fibernett og leverer Altibox-tjenester på store deler av Østlandet</li><li>Kunden blir kunde hos Viken Fiber – med Altibox-produkter</li><li>Hovedkontor i Drammen</li></ul></div></details>
+
+  <details class="v"><summary>Hvem gjør hva</summary><div class="in"><ul><li><b>Viken Fiber:</b> bygger nettet, graver, installerer, eier kundeforholdet</li><li><b>Altibox:</b> produktene – TV, strømming, apper, utstyr</li><li><b>Nimbus Direct:</b> selger på døra på vegne av Viken Fiber</li><li>Spørsmål om ordre, leveranse eller Viken-saker går via partneransvarlig hos Nimbus – ikke direkte til Viken Fiber</li></ul></div></details>
+
+  <h2>Ord og uttrykk</h2>
+  <div class="panel" style="margin-top:0"><table><tbody><tr><td><b>Fiber / FTTH</b></td><td>«Fiber to the home» – fiberkabel helt inn i boligen. Signalet går som lys i en tynn glasstråd.</td></tr><tr><td><b>Hybridfiber (HFC)</b></td><td>Fiber frem til området, men koaksialkabel (kabel-TV-nett) det siste stykket inn. Ofte mye lavere opplastning.</td></tr><tr><td><b>Symmetrisk hastighet</b></td><td>Like rask opp- som nedlastning, f.eks. 500/500 Mbit/s.</td></tr><tr><td><b>Mbit/s og Gbit/s</b></td><td>Hastighet. 1000 Mbit/s = 1 Gbit/s.</td></tr><tr><td><b>Linjehastighet</b></td><td>Hastigheten linjen er levert med. Opplevd hastighet kan bli lavere, særlig over wifi.</td></tr><tr><td><b>Ping / latens</b></td><td>Hvor raskt signalet svarer, i millisekunder. Lavt er bra – viktig for spill og videosamtaler.</td></tr><tr><td><b>Hjemmesentral</b></td><td>Altibox-ruteren. Gir wifi og uttak for TV, data og telefon.</td></tr><tr><td><b>Grensesnittboks / FTU</b></td><td>Boksen der fiberen kommer inn. Utvendig på veggen, og noen steder også innvendig.</td></tr><tr><td><b>Trekkerør</b></td><td>Det oransje røret som legges i bakken. Fiberen blåses eller trekkes inn gjennom det.</td></tr><tr><td><b>Kabelpåvisning</b></td><td>Oppmerking av kabler og rør i bakken før graving.</td></tr><tr><td><b>Tomtegrense / eiendomsgrense</b></td><td>Der eiendommen begynner. Ved egeninnsats legger Viken Fiber kabel hit.</td></tr><tr><td><b>Egeninnsats</b></td><td>Kunden graver selv fra tomtegrensen til husveggen.</td></tr><tr><td><b>Etablering</b></td><td>Tilknytning av boligen til fibernettet – i kampanje ofte gratis.</td></tr><tr><td><b>Wifi 6 / mesh</b></td><td>Nyere wifi-standard / flere punkter som jobber sammen. Altibox Wifi Overalt er mesh.</td></tr><tr><td><b>Dekoder / Strømmebox</b></td><td>TV-boksen fra Altibox som kobles til TV-en.</td></tr><tr><td><b>Valgpoeng</b></td><td>Poeng i TV-pakken som brukes på kanaler og strømmetjenester.</td></tr><tr><td><b>ILP</b></td><td>Fiber er allerede installert på adressen – den skal bare aktiveres.</td></tr><tr><td><b>FT – fortetting</b></td><td>Fiber er bygget i området, men boligen er ikke koblet til.</td></tr><tr><td><b>Nysalg / Brownfield</b></td><td>Nytt utbyggingsområde – bygges bare hvis nok naboer bestiller.</td></tr><tr><td><b>Oppslutning</b></td><td>Hvor stor andel i et område som bestiller. Avgjør om nysalgsområder bygges.</td></tr><tr><td><b>Binding</b></td><td>Avtaleperiode med rabatt. Brytes den, betales en forholdsmessig del av rabatten.</td></tr><tr><td><b>Angrerett</b></td><td>14 dager for avtaler inngått på døra eller telefon.</td></tr></tbody></table></div>
+  <h2>Installasjon og graving</h2>
+  <details class="v" open><summary>Installasjon steg for steg</summary><div class="in"><ul><li>Fiberrøret legges frem til husveggen – av Viken Fiber eller av kunden ved egeninnsats</li><li>Montøren fører røret inn i en utvendig grensesnittboks på veggen</li><li>En tynn fiberkabel trekkes inn til der hjemmesentralen skal stå</li><li>Hjemmesentralen kobles til – den gir wifi og uttak for TV, data og telefon</li><li>Montøren kan hjelpe kunden å velge plassering</li></ul></div></details>
+
+  <details class="v"><summary>Plassering av hjemmesentral</summary><div class="in"><ul><li>Sentralt i huset, i etasjen med flest TV- og datapunkter</li><li>Nær strømuttak – over 1,5 m krever skjøteledning</li><li>Ikke fuktig, støvete eller kaldt: vaskerom, garasje, bod, kaldt loft</li><li>Ikke på gulvet der støvsugeren kan skade den, og ikke bak TV eller inne i skap</li></ul></div></details>
+
+  <details class="v"><summary>Egeninnsats – slik graver kunden</summary><div class="in"><ul><li>Viken Fiber legger kabel og oransje trekkerør frem til tomtegrensen</li><li>Kunden graver en grøft på ca. 30 cm frem til husveggen – en smal spade gjør lange grøfter raskere</li><li>Ikke kutt rørkveilen ved startpunktet – teknikeren tilpasser lengden</li><li>Ingen skarpe knekk på røret – det skal ikke bøyes krappere enn omkretsen av en CD</li><li>Fjern stein i bunnen av grøfta. Fyll igjen med massen. Er det steinete, legg sand eller grus over og under røret</li><li>Ingen fast frist, men gjør det kort tid etter at røret er levert, så nabolaget kan kobles til</li><li>Kunden må dokumentere hvor røret ligger (skjema på vikenfiber.no/egeninnsats) – krav etter ledningsregistreringsforskriften</li></ul></div></details>
+
+  <details class="v"><summary>Kabelpåvisning før graving</summary><div class="in"><ul><li>Kabler og rør i bakken må merkes før man graver</li><li>Bestilles hos Geomatikk – 915 09 146</li><li>Er kunden usikker på hvor eksisterende rør ligger: ta det med partneransvarlig</li></ul></div></details>
+
+  <h2>Nyttige lenker</h2>
+  <ul class="chk" style="grid-template-columns:1fr">
+    <li><a style="color:var(--hi)" href="https://www.vikenfiber.no/egeninnsats" target="_blank" rel="noopener">Viken Fiber – egeninnsats</a></li>
+    <li><a style="color:var(--hi)" href="https://www.vikenfiber.no" target="_blank" rel="noopener">Viken Fiber – status utbygging og priser</a></li>
+    <li><a style="color:var(--hi)" href="https://www.altibox.no" target="_blank" rel="noopener">Altibox – TV-pakker og strømming</a></li>
+  </ul>
 </section>
 
 <section class="view s" id="v-segment">
@@ -504,13 +543,13 @@ drawTV();
 // MODUS + RUTING
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const mb=$('mode');let kunde=st.get('vf-mode')!=='selger',ht;
-function setMode(k){kunde=k;document.body.classList.toggle('kunde',k);$('modetxt').textContent=k?'Kundevisning · hold for selger':'Selgervisning · trykk for kunde';st.set('vf-mode',k?'kunde':'selger');if(k&&['#konk','#segment'].includes(location.hash))location.hash='pakker'}
+function setMode(k){kunde=k;document.body.classList.toggle('kunde',k);$('modetxt').textContent=k?'Kundevisning · hold for selger':'Selgervisning · trykk for kunde';st.set('vf-mode',k?'kunde':'selger');if(k&&['#konk','#segment','#komp'].includes(location.hash))location.hash='pakker'}
 const stop=()=>{clearTimeout(ht);mb.classList.remove('hold')};
 mb.addEventListener('pointerdown',()=>{if(!kunde){setMode(true);return}mb.classList.add('hold');ht=setTimeout(()=>{stop();setMode(false)},800)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>mb.addEventListener(ev,stop));
 mb.addEventListener('contextmenu',e=>e.preventDefault());
-const views=['pakker','tv','tilbud','fordeler','tillegg','vilkar','konk','segment'];
-function route(){const h=location.hash.slice(1);let v=views.includes(h)?h:'pakker';if(kunde&&(v==='konk'||v==='segment'))v='pakker';
+const views=['pakker','tv','tilbud','fordeler','tillegg','vilkar','konk','segment','komp'];
+function route(){const h=location.hash.slice(1);let v=views.includes(h)?h:'pakker';if(kunde&&(v==='konk'||v==='segment'||v==='komp'))v='pakker';
  views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v){t.setAttribute('aria-current','page');const n=t.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:t.offsetLeft-(n.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}else t.removeAttribute('aria-current')});window.scrollTo(0,0)}
 addEventListener('hashchange',route);
