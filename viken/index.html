@@ -211,7 +211,6 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
   <div class="panel" style="margin-top:0"><table><thead><tr><th>Hva</th><th>Hva det er</th><th class="n">Pris</th></tr></thead><tbody id="addtab"></tbody></table></div>
   <h2>Mer om tjenestene</h2>
   <div class="seg3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-    <div class="sg"><h3>Altibox Trygg – 149,–/mnd</h3><ul><li>Svindelbeskyttelse, ID-overvåking, VPN og passordhvelv på 10 enheter</li><li>Forsikring for hele husstanden – også barn under 29 år som har flyttet ut</li><li>Juridisk hjelp ved svindel, ID-tyveri, kortmisbruk og digitale krenkelser</li><li>Netthandel: erstatning for varer som ikke kommer, ved kjøp fra 500 til 10 000 kr (ikke kjøretøy eller auksjon)</li><li>Inntil 30 timer advokatrådgivning per år, og advokathjelp ved tvist inntil 3 mill. kr per sak (maks 2 tvister per år)</li><li>Saker meldes direkte til HELP: 22 99 99 99</li></ul></div>
     <div class="sg"><h3>Altibox Wifi Overalt – fra 49,–/mnd</h3><ul><li>Mesh med wifi 6 – sterkt wifi i alle rom</li><li>299,– i oppstart, 60 dagers prøvetid med pengene tilbake</li><li>Har kunden eldre hjemmesentral, følger det med et ekstra wifi-punkt uten ekstra kostnad</li><li>Det første punktet kobles med kabel til hjemmesentralen</li><li>Leveres hjem på døra, normalt på ca. ett døgn</li><li>Antall punkter kan justeres når som helst</li></ul></div>
     <div class="sg"><h3>Altibox Hjem-appen – gratis</h3><ul><li>Gratis for alle med bredbånd fra Altibox</li><li>Foreldrekontroll med tidsplaner per barn</li><li>Se og blokker enheter, del wifi med QR-kode</li><li>Nettboost, Barnas nettfilter og Nettvern</li><li>Styr hjemme og hytta i samme app</li><li class="s"><b>Selger:</b> ikke gjestenett ennå, og med egen router i bromodus mister appen det meste – den fungerer fullt bare med Altibox-utstyr</li></ul></div>
   </div>
@@ -273,7 +272,6 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
     <li>Sier du opp på grunn av flytting i bindingstiden, gjelder de vanlige reglene for binding</li></ul></div></details>
   <details class="v"><summary>Tilleggstjenester</summary><div class="in"><ul>
     <li>Altibox Wifi Overalt: 60 dagers fornøyd-garanti – angrer du innen 60 dager, får du pengene tilbake</li>
-    <li>Altibox Trygg: egne vilkår for forsikringer, levert av forsikringsselskapet HELP</li>
     <li>Nettvern er gratis og kan slås av på Mine sider</li></ul></div></details>
   <details class="v"><summary>Feil og klage</summary><div class="in"><ul>
     <li>Meld feil til kundeservice innen rimelig tid</li>
@@ -284,8 +282,7 @@ details.v summary::-webkit-details-marker{display:none}details.v summary::after{
     <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/12797790458129">Alle vilkår for Altibox privat</a></li>
     <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/10874190814353">Alminnelige vilkår for fiber- og bredbåndstjenester</a></li>
     <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/12798011510417">Spesielle vilkår for TV- og mediatjenester</a></li>
-    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/23929874714001">Spesielle vilkår for Altibox Wifi Overalt</a></li>
-    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/39173297451281">Spesielle vilkår for Altibox Trygg</a></li></ul>
+    <li><a style="color:var(--hi)" href="https://kundeservice.altibox.no/hc/no/articles/23929874714001">Spesielle vilkår for Altibox Wifi Overalt</a></li></ul>
   <p class="sub">Oppsummert fra Altibox sine vilkår 1.12.2026. Ved uenighet gjelder de fullstendige vilkårene og ordrebekreftelsen.</p>
 </section>
 
@@ -490,9 +487,9 @@ const perks=[
  ['Gratis','Nettvern','Stopper svindel og virus','<li>Blokkerer falske nettsider og sider med virus</li><li>Automatisk aktivert for alle med internett fra Altibox</li><li>Koster ingenting ekstra</li>'],
  ['App','Altibox Hjem','Kontroll på hjemmenettet','<li>Foreldrekontroll med tidsplaner</li><li>Se og blokker enheter på nettet</li><li>Del wifi-passord med QR-kode</li><li>Restart routeren med ett trykk</li><li>Slå på Barnas nettfilter og Nettboost</li>'],
  ['99,99 %','Oppetid','Altibox oppgir 99,99 % oppetid','<li>Kabel helt inn i huset</li><li>Driftsmeldinger varsles i forkant</li>']];
-$('tiles').innerHTML=perks.map((p,i)=>`<button class="tile" data-i="${i}"><span class="v">${p[0]}</span><span class="n">${p[1]}</span><span class="sub">${p[2]}</span></button>`).join('');
+$('tiles').innerHTML=perks.map((p,i)=>`<button class="tile${p[1]==='Fri etablering'?' fri':''}" data-i="${i}"><span class="v">${p[0]}</span><span class="n">${p[1]}</span><span class="sub">${p[2]}</span></button>`).join('');
 document.querySelectorAll('#tiles .tile').forEach(b=>b.onclick=()=>{const p=perks[+b.dataset.i];open(`<div class="big" style="color:var(--hi)">${p[0]}</div><h1 style="margin-top:8px">${p[1]}</h1><p class="lead">${p[2]}</p><ul class="chk" style="grid-template-columns:1fr">${p[3]}</ul>`)});
-$('addtab').innerHTML=[['Altibox Wifi Overalt','Mesh med wifi 6 – sterkt wifi i hele huset. 80–170 m²: ett ekstra punkt, over 170 m²: to. 60 dagers fornøyd-garanti','fra 49,–/mnd + 299,–'],['Altibox Trygg','Svindelbeskyttelse, ID-overvåking, VPN, passordhvelv, tre forsikringer og juridisk hjelp. 10 enheter, hele familien','149,–/mnd'],['Ekstra dekoder','Med fjernkontroll, til flere TV-er','299,– + 69,–/mnd'],['Ekstra fjernkontroll','Til dekoderen','149,–'],['Ekstrapoeng','10 / 25 / 50 / 75 / 100 / 150 / 200 poeng','25 / 59 / 99 / 139 / 179 / 269 / 349,–'],['Nettvern','Blokkerer falske og farlige nettsider','Gratis'],['Altibox Hjem-app','Foreldrekontroll, enheter, Nettboost','Gratis']].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td class="n">${a[2]}</td></tr>`).join('');
+$('addtab').innerHTML=[['Altibox Wifi Overalt','Mesh med wifi 6 – sterkt wifi i hele huset. 80–170 m²: ett ekstra punkt, over 170 m²: to. 60 dagers fornøyd-garanti','fra 49,–/mnd + 299,–'],['Ekstra dekoder','Med fjernkontroll, til flere TV-er','299,– + 69,–/mnd'],['Ekstra fjernkontroll','Til dekoderen','149,–'],['Ekstrapoeng','10 / 25 / 50 / 75 / 100 / 150 / 200 poeng','25 / 59 / 99 / 139 / 179 / 269 / 349,–'],['Nettvern','Blokkerer falske og farlige nettsider','Gratis'],['Altibox Hjem-app','Foreldrekontroll, enheter, Nettboost','Gratis']].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td class="n">${a[2]}</td></tr>`).join('');
 
 
 // BATTLECARDS
@@ -502,7 +499,7 @@ const K=[
  ['Telia Medium · 500 Mbit/s + 60 TV-poeng','1 149,–','1 349,– / 1 556,–'],
  ['Maks hastighet + 210 TV-poeng','1 449,–','1 649,– / 1 856,–'],
  ['Bredbånd 100 Mbit/s','799,–','899,– / 958,–'],['Bredbånd 250 Mbit/s','899,–','999,– / 1 058,–'],['Bredbånd 500 Mbit/s','999,–','1 099,– / 1 158,–'],['Bredbånd 750 Mbit/s','1 099,–','1 199,– / 1 258,–'],['Bredbånd maks (opptil 2500)','1 299,–','1 399,– / 1 458,–']],
- win:['Sammenlign likt: Telia Medium (500 + 60 poeng) koster 1 149,– i 6 mnd og 1 556,– etter 12 mnd – Viken Standard (500/500 + 60 poeng) er 899,– hele første år','Telias velkomstrabatt på 200,– forsvinner etter 6 mnd, og etter 12 mnd kommer utstyrsleie i tillegg','Fri etablering hos oss nå','Mange Telia-adresser er hybridfiber (kabel-TV-nett) – vi har fiber helt inn'],
+ win:['Sammenlign likt: Telia Medium (500 + 60 poeng) koster 1 149,– i 6 mnd og 1 556,– etter 12 mnd – Viken Standard (500/500 + 60 poeng) er fra 899,– hele første år','Telias velkomstrabatt på 200,– forsvinner etter 6 mnd, og etter 12 mnd kommer utstyrsleie i tillegg','Fri etablering hos oss nå','Mange Telia-adresser er hybridfiber (kabel-TV-nett) – vi har fiber helt inn'],
  hon:['Telia har opptil 2500 Mbit/s på enkelte adresser','Telia tilbyr Smart Wifi med innebygd mesh'],say:'«Telia er en god leverandør. Vet du hva du betaler etter de første seks månedene? La oss sette det opp mot hverandre for et helt år.»'},
 {n:'Telenor',d:'telenor.no, sparehjelp.no, privatabonnement.no, fornye.no og bytt.no (juni–nov. 2026)',h:['Telenor bredbånd','Kampanje / listepris','Deretter / merk'],rows:[
  ['Fiberbredbånd 150 / 500 / 1000','1 048 / 1 148 / 1 398,–','listepris – kampanjer varierer per adresse'],
